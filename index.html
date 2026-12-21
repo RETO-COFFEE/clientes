@@ -1,0 +1,817 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E0809">
+<title>Clientes · RETO COFFEE</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Ocupación de Bahía 79 día por día y mensajes de desayuno de RETO COFFEE.">
+<meta property="og:title" content="Clientes · RETO COFFEE">
+<meta property="og:description" content="Cuántos huéspedes hay en Bahía 79 cada día y a quién escribirle.">
+<meta property="og:image" content="https://reto-coffee.github.io/clientes/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://reto-coffee.github.io/clientes/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="icono.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* RETO · Clientes — mismo lenguaje que BE CLIPPING (vidrio, píldoras, KPIs) con la paleta de RETO */
+:root{
+  --bg:#0E0809;--bg2:#170D0F;--card:rgba(255,236,224,.045);--card-solida:#1A1012;--line:rgba(255,232,214,.09);
+  --text:#F7EFE6;--muted:#A8958C;--suave:#D9C9BE;
+  --vino:#8E3A42;--vino-o:#4A1F23;--arena:#D6B89A;--crema:#F2E8DA;--ok:#3DDC84;--wa:#25D366;--azul:#7FB2E5;--rojo:#FF8A7A;
+  --degradado:linear-gradient(100deg,#6B2A31 0%,#A54B48 35%,#D6B89A 75%,#F2E8DA 100%);
+  --vidrio:rgba(30,18,20,.62);--brillo:inset 0 1px 0 rgba(255,240,230,.12),inset 0 0 0 1px rgba(255,240,230,.06);
+  --sombra:0 20px 60px -30px rgba(0,0,0,.7);--r:22px;--ease:cubic-bezier(.22,.8,.2,1);
+  --logo-simbolo:url(simbolo-crema.png);
+}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--bg:#F6F0E8;--bg2:#EDE4D9;--card:rgba(255,255,255,.72);--card-solida:#fff;--line:rgba(74,31,35,.1);--text:#2A1214;--muted:#86716A;--suave:#4E3A35;--vino:#4A1F23;--vidrio:rgba(255,252,248,.7);--brillo:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 1px rgba(74,31,35,.07);--sombra:0 20px 50px -30px rgba(74,31,35,.35);--ok:#1E9E5A;--azul:#2D6A9F;--rojo:#B23A2A;color-scheme:light}}
+:root[data-theme="light"]{--bg:#F6F0E8;--bg2:#EDE4D9;--card:rgba(255,255,255,.72);--card-solida:#fff;--line:rgba(74,31,35,.1);--text:#2A1214;--muted:#86716A;--suave:#4E3A35;--vino:#4A1F23;--vidrio:rgba(255,252,248,.7);--brillo:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 1px rgba(74,31,35,.07);--sombra:0 20px 50px -30px rgba(74,31,35,.35);--ok:#1E9E5A;--azul:#2D6A9F;--rojo:#B23A2A;color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;overflow-x:clip}
+body{background:radial-gradient(900px 520px at 100% -10%,rgba(165,75,72,.18),transparent 60%),radial-gradient(700px 520px at 0% 110%,rgba(214,184,154,.10),transparent 60%),var(--bg);color:var(--text);
+  font:15px/1.5 Inter,-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--arena);outline-offset:2px;border-radius:10px}
+.ic{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* Estructura: menú lateral + contenido (en celular: barra arriba + pestañas abajo) */
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+aside{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px;padding:22px 14px;border-right:1px solid var(--line)}
+.marca{display:flex;align-items:center;gap:12px;padding:2px 10px 24px}
+.marca i{width:40px;height:40px;border-radius:12px;background:var(--vino-o) center/62% no-repeat;background-image:url(simbolo-crema.png);box-shadow:var(--brillo);flex:none}
+.marca b{display:block;font-size:16px;letter-spacing:-.3px;line-height:1.1}.marca small{color:var(--muted);font-size:12px}
+.nv{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:14px;font-weight:600;font-size:15px;color:var(--muted);transition:background .2s,color .2s;width:100%;text-align:left}
+.nv:hover{background:var(--card);color:var(--text)}.nv.on{background:var(--card);color:var(--text);box-shadow:var(--brillo)}
+.nv .cuenta{margin-left:auto;font-size:12px;font-weight:700;min-width:24px;height:22px;padding:0 7px;border-radius:999px;display:grid;place-items:center;background:var(--vino);color:#fff}
+aside .pie{margin-top:auto;padding:14px;border-radius:18px;background:var(--card);box-shadow:var(--brillo);font-size:13px;color:var(--muted)}
+aside .pie b{display:block;font-size:14px;color:var(--text)}
+.tema{display:flex;gap:4px;margin-top:10px;padding:4px;border-radius:999px;background:var(--bg2)}
+.tema button{flex:1;height:30px;border-radius:999px;font-size:12px;font-weight:700;color:var(--muted)}.tema button.on{background:var(--card-solida);color:var(--text);box-shadow:var(--brillo)}
+main{padding:30px 34px 70px;min-width:0}
+.top-m,.tabs-m{display:none}
+
+/* Piezas comunes */
+.cab{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.cab h1{font-size:clamp(28px,4vw,40px);letter-spacing:-1.4px;margin:4px 0 0;line-height:1.05;text-wrap:balance}
+.cab small{color:var(--muted);font-size:14px}
+.sello{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 13px;border-radius:999px;font-size:12.5px;font-weight:700;background:var(--vidrio);box-shadow:var(--brillo);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.sello .punto{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);animation:latido 1.6s infinite}
+@keyframes latido{50%{opacity:.3}}
+.cap{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 22px;border-radius:999px;font-weight:700;font-size:15px;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s;white-space:nowrap}
+.cap:active{transform:scale(.96)}
+.cap.pri{background:var(--text);color:var(--bg)}
+/* Botón principal: vino RETO sólido con un brillo que lo cruza cada pocos segundos */
+.cap.color{position:relative;overflow:hidden;isolation:isolate;color:#F7EFE6;background:linear-gradient(180deg,#8E3A42,#6B2A31);
+  box-shadow:inset 0 1px 0 rgba(255,235,220,.28),inset 0 -2px 0 rgba(0,0,0,.25),0 10px 28px -12px rgba(142,58,66,.85)}
+.cap.color:before{content:"";position:absolute;inset:0 auto 0 -60%;width:45%;z-index:-1;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,240,228,.32),transparent);transform:skewX(-20deg);animation:brilla 3.8s var(--ease) infinite}
+@keyframes brilla{0%,55%{left:-60%}100%{left:130%}}
+.cap.color:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,235,220,.3),inset 0 -2px 0 rgba(0,0,0,.25),0 16px 36px -12px rgba(142,58,66,1)}
+:root[data-theme="light"] .cap.color{background:linear-gradient(180deg,#5C262C,#4A1F23)}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .cap.color{background:linear-gradient(180deg,#5C262C,#4A1F23)}}
+.cap.wa{background:var(--wa);color:#05290F}.cap.wa:hover{box-shadow:0 10px 30px -10px rgba(37,211,102,.7)}
+.cap.sec{background:var(--card);box-shadow:var(--brillo)}
+.cap.chica{height:36px;padding:0 15px;font-size:13.5px}
+.cap[disabled]{opacity:.4;pointer-events:none}
+.tarjeta{padding:22px;border-radius:26px;background:var(--card);box-shadow:var(--brillo);margin-bottom:18px;min-width:0}
+.tarjeta h2{font-size:19px;margin:0 0 4px;letter-spacing:-.4px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tarjeta>p{color:var(--muted);margin:0 0 16px;font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.kpi{padding:18px;border-radius:24px;background:var(--card);box-shadow:var(--brillo);min-width:0}
+.kpi span{color:var(--muted);font-size:13px;display:flex;align-items:center;gap:7px}
+.kpi b{display:block;font-size:34px;letter-spacing:-1.3px;margin-top:6px;line-height:1;font-variant-numeric:tabular-nums}
+.kpi small{color:var(--muted);font-size:12.5px}
+.kpi.destacado{background:linear-gradient(150deg,rgba(142,58,66,.55),rgba(74,31,35,.35)),var(--card)}
+:root[data-theme="light"] .kpi.destacado{background:linear-gradient(150deg,#4A1F23,#6B2A31);color:#F7EFE6}
+:root[data-theme="light"] .kpi.destacado span,:root[data-theme="light"] .kpi.destacado small{color:#E3CDB8}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .kpi.destacado{background:linear-gradient(150deg,#4A1F23,#6B2A31);color:#F7EFE6}:root:not([data-theme="dark"]) .kpi.destacado span,:root:not([data-theme="dark"]) .kpi.destacado small{color:#E3CDB8}}
+.filtros{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.filtros button{height:34px;padding:0 14px;border-radius:999px;background:var(--card);box-shadow:var(--brillo);font-size:13px;font-weight:600;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+.filtros button em{font-style:normal;font-size:11.5px;opacity:.75}
+.filtros button.on{background:var(--text);color:var(--bg)}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.chip.nuevo{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.chip.rec{background:color-mix(in srgb,var(--azul) 18%,transparent);color:var(--azul)}
+.chip.hecho{background:var(--bg2);color:var(--muted)}
+.chip.sin{background:color-mix(in srgb,var(--rojo) 14%,transparent);color:var(--rojo)}
+.chip.neutro{background:var(--bg2);color:var(--suave)}
+.vacio{padding:26px;text-align:center;color:var(--muted);font-size:14px}
+
+/* Resumen: semana en barras (es el calendario) + detalle del día */
+.semana{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.barras{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;align-items:end;height:250px;padding-top:8px}
+.dia{position:relative;display:grid;grid-template-rows:auto 1fr auto;gap:6px;height:100%;padding:8px 2px 10px;border-radius:16px;text-align:center;transition:background .25s}
+.dia:hover{background:var(--card)}
+.dia .n{font-weight:800;font-size:15px;font-variant-numeric:tabular-nums;letter-spacing:-.3px}
+.dia .col{position:relative;display:flex;align-items:flex-end;justify-content:center}
+.dia .col i{display:block;width:min(34px,72%);height:var(--h);min-height:6px;border-radius:10px 10px 6px 6px;background:color-mix(in srgb,var(--arena) 30%,transparent);transition:height .8s var(--ease),background .3s}
+.dia .d{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);line-height:1.2}
+.dia .d small{display:block;font-size:11px;letter-spacing:0;text-transform:none;font-weight:600}
+.dia.on{background:var(--card);box-shadow:var(--brillo)}
+:root[data-theme="light"] .dia .col i{background:rgba(74,31,35,.16)}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .dia .col i{background:rgba(74,31,35,.16)}}
+.dia.on .col i{position:relative;overflow:hidden;background:linear-gradient(180deg,#8E3A42,#6B2A31)!important;box-shadow:inset 0 1px 0 rgba(255,235,220,.28),0 10px 26px -10px rgba(142,58,66,.9)}
+.dia.on .col i:before{content:"";position:absolute;left:0;right:0;top:-60%;height:45%;background:linear-gradient(180deg,transparent,rgba(255,240,228,.28),transparent);animation:sube 3.8s var(--ease) infinite}
+@keyframes sube{0%,55%{top:110%}100%{top:-60%}}
+:root[data-theme="light"] .dia.on .col i{background:linear-gradient(180deg,#5C262C,#4A1F23)!important}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .dia.on .col i{background:linear-gradient(180deg,#5C262C,#4A1F23)!important}}
+.dia.on .d{color:var(--text)}
+.dia.pico .n:after{content:"pico";display:block;font-size:9.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--arena)}
+.detalle{display:flex;flex-direction:column;gap:14px;padding:22px;border-radius:24px;background:var(--bg2);box-shadow:var(--brillo);min-width:0}
+.detalle .eti{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--arena)}
+.detalle .grande{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.detalle .grande b{font-size:clamp(56px,8vw,84px);letter-spacing:-3px;line-height:.9;font-variant-numeric:tabular-nums}
+.detalle .grande span{color:var(--muted);font-size:15px;max-width:16ch;line-height:1.3}
+.mini4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mini4 div{padding:10px 12px;border-radius:14px;background:var(--card);box-shadow:var(--brillo)}
+.mini4 small{display:block;color:var(--muted);font-size:12px}.mini4 b{font-size:20px;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.gente{display:flex;flex-wrap:wrap;gap:3px}
+.gente span{width:9px;height:9px;border-radius:50%;background:var(--arena);opacity:0;transform:scale(.4);animation:entra .4s var(--ease) forwards}
+.gente span.nueva{background:var(--ok)}
+@keyframes entra{to{opacity:.9;transform:none}}
+.leyenda{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.leyenda i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:1px}
+
+/* Listas de personas */
+.lista{display:grid;gap:8px}
+.per{display:grid;grid-template-columns:auto 42px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;background:var(--bg2);transition:background .2s,box-shadow .2s}
+.per.sel{box-shadow:inset 0 0 0 1.5px var(--arena)}
+.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--card);box-shadow:var(--brillo);color:var(--arena);flex:none}
+.per b{display:block;font-size:15px;letter-spacing:-.2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.per small{display:block;color:var(--muted);font-size:12.5px}
+.per .der{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.caja{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px var(--line),var(--brillo);transition:background .2s}
+.caja.on{background:var(--arena);box-shadow:none}.caja.on:after{content:"";width:10px;height:6px;border:2.5px solid #1B0B0D;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.caja.no{opacity:.25;pointer-events:none}
+.lang{font-size:10.5px;font-weight:800;padding:2px 6px;border-radius:6px;background:var(--card);color:var(--suave);margin-left:6px;vertical-align:2px}
+.buscar{flex:1;min-width:180px;height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--card);box-shadow:var(--brillo);outline:0}
+.herr{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.herr select{height:40px;padding:0 14px;border-radius:999px;border:0;background:var(--card);box-shadow:var(--brillo)}
+
+/* Barra de selección (abajo) */
+.seleccion{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 18px;border-radius:999px;background:var(--vidrio);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);box-shadow:var(--brillo),var(--sombra);transform:translate(-50%,140%);transition:transform .4s var(--ease);max-width:calc(100vw - 32px)}
+.seleccion.on{transform:translate(-50%,0)}
+.seleccion b{white-space:nowrap}
+
+/* Mensajes: audiencias + reproductor de envío */
+.audiencias{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.aud{display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:24px;background:var(--card);box-shadow:var(--brillo);min-width:0}
+.aud .t{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px}
+.aud .t i{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--bg2)}
+.aud b.n{font-size:40px;letter-spacing:-1.5px;line-height:1;font-variant-numeric:tabular-nums}
+.aud p{margin:0;color:var(--muted);font-size:13.5px;flex:1}
+.anillo{display:flex;align-items:center;gap:16px}
+.modal{position:fixed;inset:0;z-index:70;display:none;place-items:center;padding:16px;background:rgba(10,4,5,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.modal.on{display:grid}
+.player{position:relative;width:min(560px,100%);max-height:94vh;overflow:auto;padding:24px;border-radius:30px;background:var(--card-solida);box-shadow:var(--brillo),var(--sombra);display:grid;gap:16px}
+.player .prog{height:8px;border-radius:8px;background:var(--bg2);overflow:hidden}.player .prog i{display:block;height:100%;background:linear-gradient(90deg,#6B2A31,#8E3A42);transition:width .5s var(--ease)}
+.player .quien{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center}
+.player .quien .av{width:52px;height:52px;font-size:17px}
+.player h3{margin:0;font-size:22px;letter-spacing:-.6px}
+.player pre{margin:0;white-space:pre-wrap;font:14px/1.55 Inter,system-ui,sans-serif;color:var(--suave);background:var(--bg2);padding:16px;border-radius:18px;max-height:34vh;overflow:auto}
+.player .acc{display:grid;grid-template-columns:1fr auto;gap:10px}
+.player .tipo{display:flex;gap:6px}
+.player .tipo button{flex:1;height:36px;border-radius:999px;font-size:13px;font-weight:700;background:var(--bg2);color:var(--muted)}.player .tipo button.on{background:var(--text);color:var(--bg)}
+.cerrar{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--bg2)}
+.fin{text-align:center;display:grid;gap:10px;justify-items:center;padding:10px 0}
+.fin .ok{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.fin .ok .ic{width:34px;height:34px;stroke-width:2.4}
+.nota{font-size:12.5px;color:var(--muted);margin:0}
+
+/* Métricas */
+.graf{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px;align-items:end;height:170px}
+.graf div{display:grid;grid-template-rows:auto 1fr auto;gap:4px;height:100%;text-align:center;font-size:11px;color:var(--muted)}
+.graf div b{font-size:12px;color:var(--text)}
+.graf div span{display:flex;align-items:flex-end;justify-content:center}
+.graf div i{display:block;width:70%;min-height:3px;height:var(--h);border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,#8E3A42,#6B2A31)}
+.graf div i.cero{background:var(--bg2)}
+.filas-m{display:grid;gap:10px}
+.fm{display:grid;grid-template-columns:120px minmax(0,1fr) 54px;gap:12px;align-items:center;font-size:14px}
+.fm .tr{height:10px;border-radius:10px;background:var(--bg2);overflow:hidden}.fm .tr i{display:block;height:100%;border-radius:10px;background:var(--arena)}
+.fm b{text-align:right;font-variant-numeric:tabular-nums}
+.dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.pronto{display:flex;gap:14px;align-items:center;padding:16px;border-radius:18px;background:var(--bg2);color:var(--muted);font-size:14px}
+.pronto b{color:var(--text)}
+/* Bot */
+.estado-bot{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:20px;border-radius:24px;margin-bottom:18px;background:linear-gradient(150deg,rgba(142,58,66,.35),rgba(74,31,35,.2)),var(--card);box-shadow:var(--brillo)}
+.estado-bot .luz{width:14px;height:14px;border-radius:50%;background:#E0A458;box-shadow:0 0 14px #E0A458;flex:none}
+.estado-bot b{font-size:18px;letter-spacing:-.3px}.estado-bot p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.flujo{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;counter-reset:f}
+.flujo div{position:relative;padding:16px 14px;border-radius:18px;background:var(--bg2);font-size:13.5px;color:var(--suave);counter-increment:f}
+.flujo div:before{content:counter(f);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;margin-bottom:10px;font-weight:800;font-size:13px;background:var(--vino);color:#F7EFE6}
+.flujo b{display:block;color:var(--text);font-size:14.5px;margin-bottom:2px}
+.resp{display:grid;gap:10px}
+.rp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;padding:16px;border-radius:18px;background:var(--bg2)}
+.rp .q{font-weight:700}.rp .q small{display:block;font-weight:500;color:var(--muted);font-size:12.5px}
+.rp .a{grid-column:1/-1;margin:0;white-space:pre-wrap;font-size:14px;color:var(--suave);padding:12px 14px;border-radius:14px;background:var(--card);box-shadow:var(--brillo)}
+.tg{width:44px;height:26px;border-radius:999px;background:var(--line);position:relative;flex:none;opacity:.6}
+.tg:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--muted)}
+/* Integraciones */
+.integ{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.in{display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:24px;background:var(--card);box-shadow:var(--brillo);min-width:0}
+.in .t{display:flex;align-items:center;gap:12px}
+.in .lg{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-weight:900;font-size:15px;color:#fff;flex:none}
+.in b{font-size:16px;letter-spacing:-.2px}.in p{margin:0;color:var(--muted);font-size:13.5px;flex:1}
+.in .sig{font-size:12.5px;color:var(--suave);padding:10px 12px;border-radius:12px;background:var(--bg2)}
+.chip.on{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.chip.proc{background:color-mix(in srgb,#E0A458 18%,transparent);color:#E0A458}
+.chip.off{background:var(--bg2);color:var(--muted)}
+.mas{display:grid;gap:10px}
+.mas button{display:flex;align-items:center;gap:14px;padding:18px;border-radius:20px;background:var(--card);box-shadow:var(--brillo);font-weight:700;font-size:16px;text-align:left}
+.mas button small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+/* Historial */
+.hdia{margin-bottom:16px}.hdia h3{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 8px;display:flex;gap:10px;align-items:center}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;visibility:hidden;background:var(--text);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:600;z-index:90;transition:all .3s var(--ease);max-width:90vw;font-size:14px}
+.toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.vista{display:none}.vista.on{display:block;animation:aparece .5s var(--ease)}
+@keyframes aparece{from{opacity:0;transform:translateY(10px)}}
+
+@media (max-width:1100px){.semana{grid-template-columns:1fr}.audiencias{grid-template-columns:1fr 1fr}.flujo{grid-template-columns:1fr 1fr}.dos{grid-template-columns:1fr}}
+@media (max-width:860px){
+  .app{grid-template-columns:1fr}aside{display:none}
+  main{padding:14px max(16px,env(safe-area-inset-right,0px)) 110px max(16px,env(safe-area-inset-left,0px))}
+  .top-m{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+  .top-m .marca{padding:0}
+  .tabs-m{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;justify-content:space-around;padding:8px max(8px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));background:var(--vidrio);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);box-shadow:inset 0 1px 0 var(--line)}
+  .tabs-m button{display:grid;justify-items:center;gap:3px;font-size:11px;font-weight:700;color:var(--muted);padding:4px 10px;border-radius:12px;position:relative}
+  .tabs-m button.on{color:var(--text)}
+  .tabs-m .cuenta{position:absolute;top:-2px;right:4px;font-size:10px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;display:grid;place-items:center;background:var(--vino);color:#fff}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .audiencias{grid-template-columns:1fr}.flujo{grid-template-columns:1fr}.graf{gap:2px}.fm{grid-template-columns:90px minmax(0,1fr) 44px}
+  .seleccion{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+  .toast{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:520px){
+  .barras{gap:3px;height:210px}.dia .d small{display:none}.dia .n{font-size:13px}
+  .per{grid-template-columns:auto 38px minmax(0,1fr);}.per .der{grid-column:2/-1;justify-content:flex-start}
+  .per .av{width:38px;height:38px}
+  .player{padding:20px}.player .acc{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.gente span{opacity:.9;transform:none}}
+
+.franja{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.franja .fric{font-size:34px;line-height:1;flex:none}
+.franja div{min-width:0;flex:1}
+.franja small{display:block;color:var(--muted);font-size:12.5px}
+.franja b{display:block;font-size:20px;letter-spacing:-.4px}
+.franja .viejo{flex-basis:100%;margin:4px 0 0;font-size:13px;color:var(--rojo)}
+</style>
+<style>
+.aviso-act{display:flex;align-items:center;gap:12px;margin:0 0 16px;padding:12px 16px;border-radius:14px;font-size:14px;line-height:1.35;border:1px solid}
+.aviso-act b{font-weight:700}.aviso-act .ic{font-size:20px;flex:none}
+.aviso-act.ok{background:rgba(61,220,132,.10);border-color:rgba(61,220,132,.35);color:var(--text)}
+.aviso-act.viejo{background:rgba(255,138,122,.14);border-color:rgba(255,138,122,.55);color:var(--text)}
+.aviso-act.viejo .ic{animation:latido 1.6s ease-in-out infinite}
+@keyframes latido{50%{transform:scale(1.15)}}
+.sello.viejo .punto{background:var(--rojo)!important;box-shadow:0 0 0 3px rgba(255,138,122,.25)!important}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-casa" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-gente" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.4 3.3-5.5 6.5-5.5s5.9 2.1 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.6c2.9-.3 5 1.6 5.5 4.4"/></symbol>
+  <symbol id="i-msj" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-3.9A8 8 0 1 1 20 12z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></symbol>
+  <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+  <symbol id="i-cama" viewBox="0 0 24 24"><path d="M3 18V7M3 14h18v4M21 14v-2.5A2.5 2.5 0 0 0 18.5 9H11v5"/><circle cx="7" cy="11" r="2"/></symbol>
+  <symbol id="i-entra" viewBox="0 0 24 24"><path d="M10 17l5-5-5-5M15 12H3M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"/></symbol>
+  <symbol id="i-sale" viewBox="0 0 24 24"><path d="M15 17l5-5-5-5M20 12H8M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5"/></symbol>
+  <symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-chispa" viewBox="0 0 24 24"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></symbol>
+  <symbol id="i-repite" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 9M20 4v5h-5M20 12a8 8 0 0 1-13.7 5.6L4 15M4 20v-5h5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5 10-11"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></symbol>
+  <symbol id="i-graf" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="4"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 17h5"/><circle cx="12" cy="3.5" r="1"/></symbol>
+  <symbol id="i-enchufe" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></symbol>
+  <symbol id="i-mas" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></symbol>
+  <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<div class="app">
+  <aside>
+    <div class="marca"><i></i><div><b>RETO COFFEE</b><small>Clientes · Bahía 79</small></div></div>
+    <button class="nv" data-ir="resumen"><svg class="ic"><use href="#i-casa"/></svg>Resumen</button>
+    <button class="nv" data-ir="huespedes"><svg class="ic"><use href="#i-gente"/></svg>Huéspedes<span class="cuenta" data-c="huespedes"></span></button>
+    <button class="nv" data-ir="mensajes"><svg class="ic"><use href="#i-msj"/></svg>Mensajes<span class="cuenta" data-c="mensajes"></span></button>
+    <button class="nv" data-ir="metricas"><svg class="ic"><use href="#i-graf"/></svg>Métricas</button>
+    <button class="nv" data-ir="bot"><svg class="ic"><use href="#i-bot"/></svg>Bot</button>
+    <button class="nv" data-ir="integraciones"><svg class="ic"><use href="#i-enchufe"/></svg>Integraciones</button>
+    <button class="nv" data-ir="historial"><svg class="ic"><use href="#i-reloj"/></svg>Historial</button>
+    <div class="pie"><b>Datos de LobbyPMS</b><span id="pieAct"></span>
+      <div class="tema" role="group" aria-label="Tema"><button data-tema="dark">Oscuro</button><button data-tema="light">Claro</button></div></div>
+  </aside>
+
+  <main>
+    <div class="aviso-act" id="avisoAct" hidden></div>
+    <div class="top-m"><div class="marca"><i></i><div><b>RETO COFFEE</b><small>Clientes · Bahía 79</small></div></div>
+      <span class="sello"><span class="punto"></span><span class="actCorta"></span></span></div>
+
+    <!-- RESUMEN -->
+    <section class="vista" id="v-resumen">
+      <div class="cab"><div><small id="saludo"></small><h1>¿Cuánta gente hay en Bahía 79?</h1></div>
+        <span class="sello"><span class="punto"></span>Actualizado <span class="actCorta"></span></span></div>
+      <div class="kpis">
+        <div class="kpi destacado"><span><svg class="ic"><use href="#i-cama"/></svg>Esta noche</span><b id="kNoche">0</b><small>personas en el hotel</small></div>
+        <div class="kpi"><span><svg class="ic"><use href="#i-entra"/></svg>Llegan hoy</span><b id="kLlegan">0</b><small id="kLleganH"></small></div>
+        <div class="kpi"><span><svg class="ic"><use href="#i-sale"/></svg>Salen mañana</span><b id="kSalen">0</b><small>escríbeles hoy</small></div>
+        <div class="kpi"><span><svg class="ic"><use href="#i-chispa"/></svg>Pico de la semana</span><b id="kPico">0</b><small id="kPicoD"></small></div>
+      </div>
+      <div class="tarjeta">
+        <h2>Próximos 8 días <span class="leyenda"><span><i style="background:var(--arena)"></i>ya en el hotel</span><span><i style="background:var(--ok)"></i>llegan ese día</span></span></h2>
+        <p>Toca un día para ver cuántas personas duermen esa noche y cuántas pasan por el hotel desde hoy.</p>
+        <div class="semana">
+          <div class="barras" id="barras" role="group" aria-label="Ocupación por día"></div>
+          <div class="detalle" id="detalle" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="tarjeta">
+        <h2>Mensajes de desayuno <button class="cap chica sec" data-ir="mensajes">Ir a mensajes <svg class="ic"><use href="#i-flecha"/></svg></button></h2>
+        <div class="anillo" id="anilloHoy"></div>
+      </div>
+    </section>
+
+    <!-- HUÉSPEDES -->
+    <section class="vista" id="v-huespedes">
+      <div class="cab"><div><small>Todas las reservas de LobbyPMS</small><h1>Huéspedes</h1></div>
+        <button class="cap chica sec" id="selTodos">Seleccionar los visibles</button></div>
+      <div class="filtros" id="filtrosH"></div>
+      <div class="herr">
+        <input class="buscar" id="buscar" type="search" placeholder="Buscar nombre o habitación" aria-label="Buscar">
+        <select id="diaSel" aria-label="Día"></select>
+      </div>
+      <div class="lista" id="listaH"></div>
+    </section>
+
+    <!-- MENSAJES -->
+    <section class="vista" id="v-mensajes">
+      <div class="cab"><div><small>WhatsApp de RETO COFFEE · +57 300 635 0364</small><h1>Mensajes</h1></div></div>
+      <div class="tarjeta franja" id="franja"></div>
+      <div class="audiencias" id="audiencias"></div>
+      <div class="tarjeta">
+        <h2>Cómo funciona</h2>
+        <p style="margin:0">Escoge a quién escribir y dale <b>Empezar</b>. Cada mensaje se abre en WhatsApp ya escrito: tú solo le das enviar y vuelves aquí; el siguiente queda listo. Todo queda en el historial. Abre esta página en el celular donde está el WhatsApp de RETO.</p>
+      </div>
+      <details class="tarjeta"><summary style="cursor:pointer;font-weight:700">Ver todos los mensajes por hora</summary><pre id="muestra" style="white-space:pre-wrap;font:14px/1.55 Inter,system-ui,sans-serif;color:var(--suave);margin:14px 0 0"></pre></details>
+    </section>
+
+    <!-- MÉTRICAS -->
+    <section class="vista" id="v-metricas">
+      <div class="cab"><div><small>Lo que pasa con los huéspedes y los mensajes</small><h1>Métricas</h1></div></div>
+      <div class="kpis" id="kpisM"></div>
+      <div class="tarjeta"><h2>Mensajes enviados · últimos 14 días</h2><p>Cada barra es un día. Sirve para ver si estamos escribiendo con constancia.</p><div class="graf" id="grafM"></div></div>
+      <div class="dos">
+        <div class="tarjeta"><h2>Idioma de los huéspedes</h2><p>De los que tienen WhatsApp en la lista de mensajes.</p><div class="filas-m" id="idiomasM"></div></div>
+        <div class="tarjeta"><h2>Contacto con la semana</h2><p>Reservas de los próximos 8 días.</p><div class="filas-m" id="contactoM"></div></div>
+      </div>
+      <div class="tarjeta"><h2>Pedidos y ventas</h2>
+        <div class="pronto"><svg class="ic" style="width:26px;height:26px"><use href="#i-enchufe"/></svg><span><b>Se activa al conectar Loggro.</b> Aquí vamos a ver cuántos huéspedes que recibieron mensaje terminaron pidiendo desayuno, cuánto vendimos y qué platos piden más.</span></div></div>
+    </section>
+
+    <!-- BOT -->
+    <section class="vista" id="v-bot">
+      <div class="cab"><div><small>WhatsApp de RETO COFFEE</small><h1>Bot de respuestas</h1></div></div>
+      <div class="estado-bot"><span class="luz"></span><div><b>Apagado · listo para encender</b><p>Se enciende cuando conectemos la API de WhatsApp al 300 635 0364 (coexistencia con un proveedor oficial). Las respuestas ya están preparadas.</p></div></div>
+      <div class="tarjeta"><h2>Cómo va a funcionar</h2><p>Responde solo, 24 horas, y pasa a una persona cuando no entiende.</p>
+        <div class="flujo">
+          <div><b>El huésped escribe</b>Contesta el mensaje o escribe por su cuenta.</div>
+          <div><b>El bot responde al instante</b>Saluda por su nombre y en su idioma.</div>
+          <div><b>Toma el pedido</b>Plato, habitación, día y hora de entrega.</div>
+          <div><b>Confirma y avisa</b>Le confirma al huésped y avisa a cocina.</div>
+          <div><b>Pasa a una persona</b>Si pregunta algo raro, te llega a ti en la app.</div>
+        </div></div>
+      <div class="tarjeta"><h2>Respuestas preparadas</h2><p>Se revisan y se cambian antes de encender el bot.</p><div class="resp" id="respBot"></div></div>
+    </section>
+
+    <!-- INTEGRACIONES -->
+    <section class="vista" id="v-integraciones">
+      <div class="cab"><div><small>Lo que está conectado al sistema</small><h1>Integraciones</h1></div></div>
+      <div class="integ" id="integ"></div>
+    </section>
+
+    <!-- MÁS (celular) -->
+    <section class="vista" id="v-mas">
+      <div class="cab"><div><small>RETO COFFEE</small><h1>Más</h1></div></div>
+      <div class="mas">
+        <button data-ir="bot"><svg class="ic"><use href="#i-bot"/></svg><span>Bot de respuestas<small>Apagado · listo para encender</small></span></button>
+        <button data-ir="integraciones"><svg class="ic"><use href="#i-enchufe"/></svg><span>Integraciones<small>LobbyPMS, WhatsApp, Loggro, Meta</small></span></button>
+        <button data-ir="historial"><svg class="ic"><use href="#i-reloj"/></svg><span>Historial<small>Mensajes enviados por día</small></span></button>
+      </div>
+      <div class="tema" role="group" aria-label="Tema" style="margin-top:16px"><button data-tema="dark">Oscuro</button><button data-tema="light">Claro</button></div>
+    </section>
+
+    <!-- HISTORIAL -->
+    <section class="vista" id="v-historial">
+      <div class="cab"><div><small>Mensajes enviados por día</small><h1>Historial</h1></div></div>
+      <div id="hist"></div>
+    </section>
+  </main>
+</div>
+
+<nav class="tabs-m" aria-label="Secciones">
+  <button data-ir="resumen"><svg class="ic"><use href="#i-casa"/></svg>Resumen</button>
+  <button data-ir="huespedes"><svg class="ic"><use href="#i-gente"/></svg>Huéspedes</button>
+  <button data-ir="mensajes"><svg class="ic"><use href="#i-msj"/></svg>Mensajes<span class="cuenta" data-c="mensajes"></span></button>
+  <button data-ir="metricas"><svg class="ic"><use href="#i-graf"/></svg>Métricas</button>
+  <button data-ir="mas"><svg class="ic"><use href="#i-mas"/></svg>Más</button>
+</nav>
+
+<div class="seleccion" id="barraSel"><b id="selN">0 seleccionados</b>
+  <button class="cap chica sec" id="selLimpiar">Quitar</button>
+  <button class="cap chica sec" id="selLucid" title="Descarga el CSV para importar en Lucidbot y crear la campaña de desayuno">Descargar para Lucidbot</button>
+  <button class="cap chica wa" id="selEnviar">Enviar a la lista</button></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="pTit"><div class="player" id="player"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<div id="puerta" style="display:none;position:fixed;inset:0;z-index:9999;background:#0E0809;color:#F7EFE6;font-family:Inter,system-ui,sans-serif;align-items:center;justify-content:center;padding:24px">
+ <div style="max-width:340px;width:100%;text-align:center">
+  <img src="icono.png" alt="" style="width:64px;height:64px;border-radius:16px;margin-bottom:16px">
+  <h1 style="font-size:22px;margin:0 0 6px">Clientes · RETO COFFEE</h1>
+  <p id="puertaMsg" style="color:#A8958C;font-size:14px;margin:0 0 18px">Escribe el código de acceso</p>
+  <input id="puertaCod" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:100%;box-sizing:border-box;padding:14px 16px;border-radius:14px;border:1px solid rgba(255,232,214,.2);background:#1A1012;color:#F7EFE6;font-size:17px;text-align:center">
+  <button id="puertaBtn" style="margin-top:12px;width:100%;padding:14px;border:0;border-radius:14px;background:#8E3A42;color:#fff;font-size:16px;font-weight:700">Entrar</button>
+ </div></div>
+<script>
+// Los datos de huéspedes NO van en esta página: se leen de la base de RETO con el código de acceso.
+(function(){
+ const URL="https://ljuitaosizozpqwqwbhp.supabase.co/rest/v1/rpc/retoc_leer", KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxqdWl0YW9zaXpvenBxd3F3YmhwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ4NDc1NzQsImV4cCI6MjExMDQyMzU3NH0.tUTPZno4-n5Je0ZlbZLTDIx-0R7mg6C2_7kIbtKbgmY", K="retoc_codigo";
+ const q=new URLSearchParams(location.search);
+ if(q.get("c")){try{localStorage.setItem(K,q.get("c").trim())}catch(e){} history.replaceState(null,"",location.pathname+location.hash);}
+ const puerta=document.getElementById("puerta"), msg=document.getElementById("puertaMsg"), inp=document.getElementById("puertaCod");
+ function pedir(t){puerta.style.display="flex";if(t)msg.textContent=t;inp.focus();}
+ document.getElementById("puertaBtn").onclick=()=>{const c=inp.value.trim();if(!c)return;try{localStorage.setItem(K,c)}catch(e){}cargar(c);};
+ inp.addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("puertaBtn").click();});
+ async function cargar(c){
+  msg.textContent="Cargando…";
+  try{
+   const r=await fetch(URL,{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"},body:JSON.stringify({p_codigo:c})});
+   if(r.status===403){try{localStorage.removeItem(K)}catch(e){} return pedir("Código incorrecto. Intenta de nuevo.");}
+   if(!r.ok) return pedir("No se pudo conectar. Revisa el internet y vuelve a intentar.");
+   window.__DATA=await r.json(); puerta.style.display="none";
+   const s=document.createElement("script"); s.textContent=document.getElementById("app").textContent; document.body.appendChild(s);
+  }catch(e){pedir("No se pudo conectar. Revisa el internet y vuelve a intentar.");}
+ }
+ let c=null; try{c=localStorage.getItem(K)}catch(e){}
+ c?cargar(c):pedir();
+})();
+</script>
+<script type="text/plain" id="app">
+// Datos: los reescribe actualizar_lista.py en cada actualización (LobbyPMS + historial)
+const DATA=window.__DATA;
+const CARTA="https://retocoffee.netlify.app/pedir";
+// Rango de la reserva en palabras: "del 2 al 10 de noviembre" / "del 14 de octubre al 11 de noviembre"
+const MES_L={es:["","enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],
+  en:["","January","February","March","April","May","June","July","August","September","October","November","December"],
+  pt:["","janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"]};
+function rango(h,l){
+  if(!h.ing||!h.sale) return "";
+  const d1=+h.ing.slice(8),m1=+h.ing.slice(5,7),d2=+h.sale.slice(8),m2=+h.sale.slice(5,7),M=MES_L[l];
+  if(l==="en") return m1===m2?`from ${M[m1]} ${d1} to ${d2}`:`from ${M[m1]} ${d1} to ${M[m2]} ${d2}`;
+  if(l==="pt") return m1===m2?`de ${d1} a ${d2} de ${M[m1]}`:`de ${d1} de ${M[m1]} a ${d2} de ${M[m2]}`;
+  return m1===m2?`del ${d1} al ${d2} de ${M[m1]}`:`del ${d1} de ${M[m1]} al ${d2} de ${M[m2]}`;
+}
+const hab=(h,l)=>h.hab?` (${h.hab})`:"";
+// Mensajes según la hora del celular que envía (RETO abre de 7:00 a. m. a 2:00 p. m.).
+// Cada franja tiene 3 saludos que se turnan por cliente y por día, para que no llegue siempre el mismo texto.
+const FRANJAS=[
+ {k:"desayuno",d:5,h:11,ic:"☀️",t:"Hora del desayuno",r:"5:00 a. m. – 10:59 a. m."},
+ {k:"almuerzo",d:11,h:13,ic:"🥪",t:"Hora del almuerzo",r:"11:00 a. m. – 12:59 p. m."},
+ {k:"cierre",d:13,h:14,ic:"⏰",t:"Antes del cierre",r:"1:00 p. m. – 1:59 p. m."},
+ {k:"noche",d:14,h:29,ic:"🌙",t:"Ya cerramos · desayuno de mañana",r:"2:00 p. m. – 4:59 a. m."}];
+function franja(dt=new Date()){let x=dt.getHours();if(x<5)x+=24;return FRANJAS.find(f=>x>=f.d&&x<f.h)||FRANJAS[4]}
+const GANCHO={
+ desayuno:{es:["¡buenos días! ☀️ ¿Ya desayunaste?","¡buen día! ☕ El café ya está recién hecho.","¡feliz mañana! 🍳 Hoy deja el desayuno en nuestras manos."],
+  en:["good morning! ☀️ Had breakfast yet?","good morning! ☕ The coffee is freshly brewed.","happy morning! 🍳 Leave breakfast in our hands today."],
+  pt:["bom dia! ☀️ Já tomou café da manhã?","bom dia! ☕ O café acabou de sair.","que manhã boa! 🍳 Hoje deixa o café da manhã com a gente."]},
+ almuerzo:{es:["¿ya pensaste qué almorzar? 🥪","¡llegó la hora del almuerzo! 🍽️","¿hambre de mediodía? 😋 Tenemos algo rico para ti."],
+  en:["thinking about lunch yet? 🥪","it's lunchtime! 🍽️","hungry at noon? 😋 We've got something tasty for you."],
+  pt:["já pensou no almoço? 🥪","chegou a hora do almoço! 🍽️","bateu a fome do meio-dia? 😋 Temos algo gostoso pra você."]},
+ tarde:{es:["¿un cafecito para la tarde? ☕","la tarde pide algo rico 🍰","¿una pausa con buen café? ☕✨"],
+  en:["how about an afternoon coffee? ☕","the afternoon calls for something tasty 🍰","time for a coffee break? ☕✨"],
+  pt:["que tal um cafezinho à tarde? ☕","a tarde pede algo gostoso 🍰","hora de uma pausa com um bom café? ☕✨"]},
+ cierre:{es:["¡todavía estás a tiempo! ⏰","cerramos a las 2:00 p. m., ¿alcanzas a pedir? ⏰","último llamado del día ☕"],
+  en:["there's still time! ⏰","we close at 2:00 p.m., still time to order ⏰","last call of the day ☕"],
+  pt:["ainda dá tempo! ⏰","fechamos às 14h, ainda dá pra pedir ⏰","última chamada do dia ☕"]},
+ noche:{es:["¿ya sabes qué vas a desayunar mañana? ☀️","¡que no se te haga tarde para disfrutar tu RETO! ☕ Mañana te espera un buen desayuno.","anticípate y deja listo el desayuno de mañana 🥐"],
+  en:["do you know what you're having for breakfast tomorrow? ☀️","don't miss your RETO! ☕ A good breakfast is waiting for you tomorrow.","plan ahead and get tomorrow's breakfast ready 🥐"],
+  pt:["já sabe o que vai tomar no café da manhã de amanhã? ☀️","não deixe para depois o seu RETO! ☕ Amanhã te espera um bom café da manhã.","antecipe-se e deixe pronto o café da manhã de amanhã 🥐"]}};
+const OFERTA={
+ desayuno:{es:h=>`Te llevamos el desayuno a tu habitación${hab(h)} o te esperamos en nuestro punto físico para tener el gusto de atenderte.`,
+  en:h=>`We bring breakfast to your room${hab(h)} or we look forward to welcoming you at our coffee shop.`,
+  pt:h=>`Levamos o café da manhã até o seu quarto${hab(h)} ou te esperamos no nosso espaço físico para ter o prazer de te atender.`},
+ almuerzo:{es:h=>`Nuestras especialidades de la casa para el almuerzo: Pollo Teriyaki RETO, Hamburguesa RETO y Sándwich de pollo y trufa. Te los llevamos a tu habitación${hab(h)} o te esperamos en nuestro punto físico.`,
+  en:h=>`Our house specialties for lunch: RETO Teriyaki Chicken, RETO Burger and Chicken & Truffle Sandwich. We bring them to your room${hab(h)} or we look forward to welcoming you at our coffee shop.`,
+  pt:h=>`Nossas especialidades da casa para o almoço: Frango Teriyaki RETO, Hambúrguer RETO e Sanduíche de frango com trufa. Levamos até o seu quarto${hab(h)} ou te esperamos no nosso espaço físico.`},
+ tarde:{es:h=>`Café de especialidad, jugos naturales y algo rico para acompañar. Te lo llevamos a tu habitación${hab(h)} o te esperamos en nuestro punto físico.`,
+  en:h=>`Specialty coffee, natural juices and something tasty on the side. We bring it to your room${hab(h)} or we look forward to welcoming you at our coffee shop.`,
+  pt:h=>`Café especial, sucos naturais e algo gostoso pra acompanhar. Levamos até o seu quarto${hab(h)} ou te esperamos no nosso espaço físico.`},
+ cierre:{es:h=>`Hasta las 2:00 p. m. te llevamos tu pedido a la habitación${hab(h)} o te esperamos en nuestro punto físico. Y si prefieres, deja agendado el desayuno de mañana.`,
+  en:h=>`Until 2:00 p.m. we bring your order to your room${hab(h)} or welcome you at our coffee shop. You can also book tomorrow's breakfast now.`,
+  pt:h=>`Até as 14h levamos o seu pedido até o quarto${hab(h)} ou te esperamos no nosso espaço físico. Se preferir, já deixe agendado o café da manhã de amanhã.`},
+ noche:{es:h=>`Agenda hoy el desayuno de mañana y te lo llevamos a tu habitación${hab(h)} a la hora que elijas, o te esperamos en nuestro punto físico desde las 7:00 a. m.`,
+  en:h=>`Book tomorrow's breakfast today and we'll bring it to your room${hab(h)} at the time you choose, or welcome you at our coffee shop from 7:00 a.m.`,
+  pt:h=>`Agende hoje o café da manhã de amanhã e levamos até o seu quarto${hab(h)} no horário que você escolher, ou te esperamos no nosso espaço físico a partir das 7h.`}};
+// variante 0-2: cambia por cliente, por día y por cada mensaje que ya recibió
+function variante(h){let s=0;for(const c of String(h.tel||h.n))s=(s*31+c.charCodeAt(0))%997;return (s+Math.floor(Date.now()/864e5)+(typeof historial==="function"&&h.tel?historial(h.tel).length:0))%3}
+const PIE={es:`🕖 Horario: 7:00 a. m. a 2:00 p. m.\n\nUn reto a la vez ✨`,en:`🕖 Opening hours: 7:00 a.m. to 2:00 p.m.\n\nUn reto a la vez ✨`,pt:`🕖 Horário: das 7h às 14h\n\nUn reto a la vez ✨`};
+function texto(tipo,l,h,fr=franja(),v=variante(h)){
+  l=GANCHO[fr.k][l]?l:"es";const g=GANCHO[fr.k][l][v],o=OFERTA[fr.k][l](h);
+  const T={1:{es:`Hola ${h.n}, ${g}\n\nSabemos que tienes una reserva en BAHÍA 79 APARTASUITE ${rango(h,"es")}. Te saludamos de RETO COFFEE ☕, la cafetería de Bahía 79.\n\n${o}\n\nMira la carta, escoge el plato que quieras, el día y la hora, y agéndalo en un minuto:\n${CARTA}`,
+    en:`Hi ${h.n}, ${g}\n\nWe know you have a reservation at BAHÍA 79 APARTASUITE ${rango(h,"en")}. Greetings from RETO COFFEE ☕, the coffee shop at Bahía 79.\n\n${o}\n\nCheck the menu, pick the dish you want, the day and the time, and book it in a minute:\n${CARTA}`,
+    pt:`Olá ${h.n}, ${g}\n\nSabemos que você tem uma reserva no BAHÍA 79 APARTASUITE ${rango(h,"pt")}. Te saudamos da RETO COFFEE ☕, a cafeteria do Bahía 79.\n\n${o}\n\nVeja o cardápio, escolha o prato que quiser, o dia e o horário, e reserve em um minuto:\n${CARTA}`},
+   2:{es:`Hola ${h.n}, ${g}\n\nTe escribimos de nuevo de RETO COFFEE ☕, la cafetería de Bahía 79. Esperamos que estés disfrutando tu estadía en BAHÍA 79 APARTASUITE ${rango(h,"es")}.\n\n${o}\n\nMira la carta, elige el día y la hora, y agéndalo en un minuto:\n${CARTA}`,
+    en:`Hi ${h.n}, ${g}\n\nRETO COFFEE ☕ here again, the coffee shop at Bahía 79. We hope you're enjoying your stay at BAHÍA 79 APARTASUITE ${rango(h,"en")}.\n\n${o}\n\nCheck the menu, choose the day and the time, and book it in a minute:\n${CARTA}`,
+    pt:`Olá ${h.n}, ${g}\n\nA RETO COFFEE ☕ de novo, a cafeteria do Bahía 79. Esperamos que esteja aproveitando sua estadia no BAHÍA 79 APARTASUITE ${rango(h,"pt")}.\n\n${o}\n\nVeja o cardápio, escolha o dia e o horário, e reserve em um minuto:\n${CARTA}`}};
+  return T[tipo][l]+"\n\n"+PIE[l];
+}
+const MSG={1:{es:h=>texto(1,"es",h),en:h=>texto(1,"en",h),pt:h=>texto(1,"pt",h)},2:{es:h=>texto(2,"es",h),en:h=>texto(2,"en",h),pt:h=>texto(2,"pt",h)}};
+
+const $=id=>document.getElementById(id), esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const MESES=["","ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"], DC=["dom","lun","mar","mié","jue","vie","sáb"], DL=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+const fecha=f=>f?`${+f.slice(8)} ${MESES[+f.slice(5,7)]}`:"?";
+const fd=f=>new Date(f+"T12:00:00");
+const sumaDias=(f,k)=>{const d=fd(f);d.setDate(d.getDate()+k);return d.toISOString().slice(0,10)};
+const p2=n=>String(n).padStart(2,"0");
+const hoyReal=()=>{const d=new Date();return `${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`};
+const iniciales=n=>n.split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join("").toUpperCase();
+const HOY=hoyReal()>DATA.hoy?hoyReal():DATA.hoy, MANANA=sumaDias(HOY,1), DATOS_VIEJOS=DATA.hoy<hoyReal();
+const VIERNES=(()=>{const d=fd(HOY);d.setDate(d.getDate()-((d.getDay()+2)%7));return d.toISOString().slice(0,10)})();
+const toast=t=>{const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2600)};
+
+// Tema (se recuerda en este navegador)
+const guardar=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}, leer=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+function tema(t){document.documentElement.dataset.theme=t;document.querySelectorAll("[data-tema]").forEach(b=>b.classList.toggle("on",b.dataset.tema===t));guardar("reto-tema",t)}
+tema(leer("reto-tema")||"dark");
+document.querySelectorAll("[data-tema]").forEach(b=>b.onclick=()=>tema(b.dataset.tema));
+
+// Historial: lo de la última actualización + lo marcado en este celular
+let envios=[];try{envios=JSON.parse(leer("reto-envios")||"[]")}catch(e){}
+envios=envios.concat(DATA.ENVIOS.filter(b=>!envios.some(e=>e.tel===b.tel&&e.fecha===b.fecha&&e.tipo===b.tipo)));
+const historial=tel=>envios.filter(e=>e.tel===tel).sort((a,b)=>a.fecha.localeCompare(b.fecha));
+function estado(h){
+  const hs=historial(h.tel), hoy=hoyReal();
+  if(hs.some(e=>e.fecha===hoy)) return {k:"hecho",t:"Escrito hoy",tipo:0};
+  if(!hs.length) return {k:"nuevo",t:"Sin mensaje",tipo:1};
+  return {k:"rec",t:"Remarketing",tipo:2};
+}
+function registrar(tel,tipo){
+  envios.push({tel,tipo,fecha:hoyReal(),hora:new Date().toISOString()});
+  guardar("reto-envios",JSON.stringify(envios.filter(e=>!DATA.ENVIOS.some(b=>b.tel===e.tel&&b.fecha===e.fecha&&b.tipo===e.tipo))));
+}
+const porTel=Object.fromEntries(DATA.H.map(h=>[h.tel,h]));
+// Los que llegan después de la lista de mensajes (4 a 7 días) también se pueden escribir desde Huéspedes
+DATA.R.forEach(r=>{if(r.tel&&!porTel[r.tel])porTel[r.tel]={n:r.n.split(" ")[0],completo:r.n,tel:r.tel,hab:r.hab,ing:r.ing,sale:r.sal,lang:r.lang||"es"}});
+
+// ---------- Navegación ----------
+const VISTAS=["resumen","huespedes","mensajes","metricas","bot","integraciones","historial","mas"];
+function ir(v){
+  if(!VISTAS.includes(v)) v="resumen";
+  VISTAS.forEach(x=>$("v-"+x).classList.toggle("on",x===v));
+  document.querySelectorAll("[data-ir]").forEach(b=>b.classList.toggle("on",b.dataset.ir===v&&!b.classList.contains("cap")));
+  if(location.hash!=="#"+v) history.replaceState(null,"","#"+v);
+  ({resumen:pintarResumen,huespedes:pintarHuespedes,mensajes:pintarMensajes,metricas:pintarMetricas,bot:pintarBot,integraciones:pintarInteg,historial:pintarHistorial,mas:()=>{}})[v]();
+  barraSel();
+  scrollTo({top:0,behavior:"instant"});
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-ir]");if(b){ir(b.dataset.ir)}});
+addEventListener("hashchange",()=>ir(location.hash.slice(1)));
+
+// ---------- Resumen ----------
+let diaSel=0;
+function noche(f){return DATA.R.filter(r=>r.ing<=f&&f<r.sal)}
+function pintarResumen(){
+  const h=new Date().getHours();
+  $("saludo").textContent=(h<12?"Buenos días":h<19?"Buenas tardes":"Buenas noches")+" · "+DL[fd(HOY).getDay()]+" "+fecha(HOY);
+  const c0=DATA.CAL[0]||{noche:0,llegan:0}, pico=DATA.CAL.reduce((a,d,i)=>d.noche>a.v?{v:d.noche,i}:a,{v:0,i:0});
+  anima($("kNoche"),c0.noche); anima($("kLlegan"),c0.llegan);
+  $("kLleganH").textContent=`${DATA.R.filter(r=>r.ing===HOY).length} reservas`;
+  anima($("kSalen"),DATA.R.filter(r=>r.sal===MANANA).reduce((s,r)=>s+r.p,0));
+  anima($("kPico"),pico.v); $("kPicoD").textContent=DATA.CAL[pico.i]?(pico.i===0?"hoy":DL[fd(DATA.CAL[pico.i].f).getDay()]+" "+fecha(DATA.CAL[pico.i].f)):"";
+  const max=Math.max(1,...DATA.CAL.map(d=>d.noche));
+  $("barras").innerHTML=DATA.CAL.map((d,i)=>`<button class="dia ${i===diaSel?"on":""} ${i===pico.i?"pico":""}" data-dia="${i}" aria-pressed="${i===diaSel}" aria-label="${DL[fd(d.f).getDay()]} ${fecha(d.f)}: ${d.noche} personas">
+     <span class="n">${d.noche}</span><span class="col"><i style="--h:${Math.round(d.noche/max*100)}%"></i></span>
+     <span class="d">${i===0?"hoy":DC[fd(d.f).getDay()]}<small>${+d.f.slice(8)}</small></span></button>`).join("");
+  verDia(diaSel);
+  // anillo de mensajes
+  const pend=DATA.H.map(estado), hechos=pend.filter(s=>s.tipo===0).length, tot=DATA.H.length||1, pct=hechos/tot;
+  $("anilloHoy").innerHTML=`<svg width="74" height="74" viewBox="0 0 74 74" aria-hidden="true"><circle cx="37" cy="37" r="31" fill="none" stroke="var(--bg2)" stroke-width="9"/>
+    <circle cx="37" cy="37" r="31" fill="none" stroke="var(--ok)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(pct*194.8).toFixed(1)} 195" transform="rotate(-90 37 37)"/></svg>
+    <div><b style="font-size:22px;letter-spacing:-.5px">${hechos} de ${DATA.H.length} escritos hoy</b><br><span class="nota">${pend.filter(s=>s.tipo===1).length} sin mensaje · ${pend.filter(s=>s.tipo===2).length} para remarketing</span></div>`;
+}
+$("barras").addEventListener("click",e=>{const b=e.target.closest(".dia");if(!b)return;diaSel=+b.dataset.dia;document.querySelectorAll(".dia").forEach((x,i)=>{x.classList.toggle("on",i===diaSel);x.setAttribute("aria-pressed",i===diaSel)});verDia(diaSel)});
+function verDia(i){
+  const d=DATA.CAL[i]; if(!d){$("detalle").innerHTML=`<div class="vacio">Sin datos todavía.</div>`;return}
+  const nom=i===0?"Esta noche":`${DL[fd(d.f).getDay()][0].toUpperCase()+DL[fd(d.f).getDay()].slice(1)} ${fecha(d.f)}`;
+  const en=noche(d.f), nuevas=en.filter(r=>r.ing===d.f).reduce((s,r)=>s+r.p,0), viejas=d.noche-nuevas;
+  $("detalle").innerHTML=`<span class="eti">${nom}</span>
+    <div class="grande"><b id="dNum">0</b><span>${i===0?"personas duermen hoy en el hotel":"personas dormirán esa noche en el hotel"}</span></div>
+    <div class="gente" aria-hidden="true">${Array.from({length:Math.min(d.noche,120)},(_,k)=>`<span class="${k>=viejas?"nueva":""}" style="animation-delay:${k*12}ms"></span>`).join("")}</div>
+    <div class="mini4">
+      <div><small>Habitaciones</small><b>${d.hab}</b></div>
+      <div><small>Llegan · salen</small><b>${d.llegan} · ${d.salen}</b></div>
+      <div style="grid-column:1/-1"><small>${i===0?"Total de personas hoy":"Total desde hoy hasta "+(i===1?"mañana":"el "+DL[fd(d.f).getDay()]+" "+fecha(d.f))}</small><b>${d.total} personas</b></div>
+    </div>
+    <button class="cap chica sec" data-verdia="${i}">Ver quiénes son <svg class="ic"><use href="#i-flecha"/></svg></button>`;
+  anima($("dNum"),d.noche,700);
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-verdia]");if(b){filtroH="dia";$("diaSel").value=b.dataset.verdia;ir("huespedes")}});
+function anima(el,n,dur=1000){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches||!n){el.textContent=n;return}
+  const t0=performance.now(),yo=(el._a=(el._a||0)+1);
+  const paso=t=>{if(yo!==el._a)return;const x=Math.min(1,(t-t0)/dur);el.textContent=Math.round(n*(1-Math.pow(1-x,3)));if(x<1)requestAnimationFrame(paso)};
+  requestAnimationFrame(paso);
+}
+
+// ---------- Huéspedes ----------
+let filtroH="noche", sel=new Set();
+const FILTROS=[["viernes","Desde el viernes"],["noche","En el hotel hoy"],["llegan","Llegan"],["salen","Salen mañana"],["nuevo","Sin mensaje"],["rec","Remarketing (ya escritos)"],["sin","Sin teléfono"],["dia","Por día"],["todos","Todos"]];
+function filas(){
+  const q=$("buscar").value.trim().toLowerCase(), di=DATA.CAL[+$("diaSel").value]?.f||HOY;
+  return DATA.R.filter(r=>{
+    const h=r.tel&&porTel[r.tel], s=h?estado(h):null;
+    const ok={viernes:r.ing>=VIERNES&&r.ing<=HOY&&r.sal>=HOY,noche:r.ing<=HOY&&HOY<r.sal,llegan:r.ing>HOY,salen:r.sal===MANANA,nuevo:s?.tipo===1,rec:!!h&&historial(h.tel).length>0,sin:!h,dia:r.ing<=di&&di<r.sal,todos:true}[filtroH];
+    return ok&&(!q||(r.n+" "+r.hab).toLowerCase().includes(q));
+  }).sort((a,b)=>a.sal.localeCompare(b.sal)||a.ing.localeCompare(b.ing));
+}
+function pintarHuespedes(){
+  const cuenta=f=>{const g=filtroH;filtroH=f;const n=filas().length;filtroH=g;return n};
+  $("filtrosH").innerHTML=FILTROS.map(([k,t])=>`<button data-f="${k}" class="${k===filtroH?"on":""}">${t}<em>${cuenta(k)}</em></button>`).join("");
+  $("diaSel").hidden=filtroH!=="dia";
+  const fs=filas();
+  $("listaH").innerHTML=fs.length?fs.map(r=>{
+    const h=r.tel&&porTel[r.tel], s=h?estado(h):{k:"sin",t:"Sin teléfono"}, on=h&&sel.has(h.tel);
+    const ci=r.ing<=HOY&&HOY<r.sal?(r.ci?"":`<span class="chip neutro">Sin check-in</span>`):"";
+    return `<div class="per ${on?"sel":""}">
+      <button class="caja ${on?"on":""} ${h?"":"no"}" ${h?`data-sel="${h.tel}"`:"tabindex=-1"} aria-label="Seleccionar ${esc(r.n)}" aria-pressed="${!!on}"></button>
+      <span class="av">${esc(iniciales(r.n))}</span>
+      <div style="min-width:0"><b>${esc(r.n)}${h?`<span class="lang">${h.lang.toUpperCase()}</span>`:""}</b>
+        <small>${fecha(r.ing)} → ${fecha(r.sal)}${r.hab?" · Hab. "+esc(r.hab):""} · ${r.p} ${r.p===1?"persona":"personas"}</small></div>
+      <div class="der">${ci}<span class="chip ${s.k}">${s.t}</span>${h?`<button class="cap chica wa" data-uno="${h.tel}">WhatsApp</button>`:""}</div></div>`}).join("")
+    :`<div class="vacio">Nadie en este filtro.</div>`;
+  barraSel();
+}
+$("diaSel").innerHTML=DATA.CAL.map((d,i)=>`<option value="${i}">${i===0?"Hoy":DL[fd(d.f).getDay()]} ${fecha(d.f)} · ${d.noche} personas</option>`).join("");
+$("filtrosH").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b){filtroH=b.dataset.f;pintarHuespedes()}});
+$("buscar").addEventListener("input",pintarHuespedes);$("diaSel").addEventListener("change",pintarHuespedes);
+$("listaH").addEventListener("click",e=>{
+  const c=e.target.closest("[data-sel]");if(c){const t=c.dataset.sel;sel.has(t)?sel.delete(t):sel.add(t);pintarHuespedes();return}
+  const u=e.target.closest("[data-uno]");if(u){empezar([u.dataset.uno],"Un huésped")}
+});
+$("selTodos").onclick=()=>{filas().forEach(r=>{if(r.tel&&porTel[r.tel])sel.add(r.tel)});pintarHuespedes();toast(`${sel.size} seleccionados`)};
+$("selLimpiar").onclick=()=>{sel.clear();pintarHuespedes()};
+$("selLucid").onclick=()=>{
+  const hs=[...sel].map(t=>porTel[t]).filter(Boolean);
+  if(!hs.length){toast("Selecciona huéspedes primero");return}
+  const et="desayuno-"+HOY.replace(/-/g,""), q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';
+  const filas=[["phone","email","first_name","last_name","habitacion","llegada","salida","idioma","etiqueta"]].concat(hs.map(h=>{
+    const r=DATA.R.find(x=>x.tel===h.tel)||{}, c=(h.completo||h.n).trim().split(/\s+/), nom=c.shift()||h.n;
+    return ["+"+h.tel.replace(/^\+/,""),"",nom,c.join(" "),h.hab||r.hab||"",r.ing||h.ing||"",r.sal||h.sale||"",h.lang,et]}));
+  const csv="\ufeff"+filas.map(f=>f.map(q).join(",")).join("\r\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+  a.download="lucidbot_"+et+".csv";document.body.appendChild(a);a.click();a.remove();
+  toast(hs.length+" contactos descargados · etiqueta "+et);
+};
+$("selEnviar").onclick=()=>empezar([...sel],"Seleccionados");
+function barraSel(){$("barraSel").classList.toggle("on",sel.size>0&&$("v-huespedes").classList.contains("on"));$("selN").textContent=`${sel.size} seleccionado${sel.size===1?"":"s"}`}
+
+// ---------- Mensajes ----------
+// Clientes vigentes: en el hotel hoy o llegan en los próximos 3 días (con la fecha real, aunque la lista de LobbyPMS sea de días atrás)
+function vigentes(){const fin=sumaDias(HOY,4);return Object.values(porTel).filter(h=>h.tel&&h.ing&&h.sale&&h.ing<fin&&h.sale>HOY)}
+// Llegaron desde el último viernes y siguen en el hotel (también los que salen hoy, que aún pueden desayunar)
+function desdeViernes(){return Object.values(porTel).filter(h=>h.tel&&h.ing&&h.sale&&h.ing>=VIERNES&&h.ing<=HOY&&h.sale>=HOY)}
+function enHotel(){return Object.values(porTel).filter(h=>h.tel&&h.ing&&h.sale&&h.ing<=HOY&&h.sale>=HOY)}
+function grupos(){
+  const V=vigentes(), nuevo=V.filter(h=>!historial(h.tel).length), rec=V.filter(h=>historial(h.tel).length);
+  return {nuevo,rec,salen:V.filter(h=>h.sale===MANANA),viernes:desdeViernes(),hotel:enHotel()};
+}
+function pintarMensajes(){
+  const g=grupos();
+  const card=(k,ic,t,lista,txt)=>`<div class="aud"><div class="t"><i><svg class="ic"><use href="#${ic}"/></svg></i>${t}</div>
+    <b class="n">${lista.length}</b><p>${txt}</p>
+    <button class="cap ${k==="nuevo"?"color":"sec"}" data-empezar="${k}" ${lista.length?"":"disabled"}>Empezar envío</button></div>`;
+  $("audiencias").innerHTML=card("nuevo","i-chispa","Mensaje nuevo",g.nuevo,"Huéspedes y llegadas de los próximos días a los que nunca les hemos escrito. Va la Opción 1.")
+    +card("rec","i-repite","Remarketing",g.rec,`Todos los que ya recibieron mensaje, también los de hoy${g.rec.filter(h=>estado(h).tipo===0).length?` (${g.rec.filter(h=>estado(h).tipo===0).length} ya escritos hoy)`:""}. Va el recordatorio con el saludo de la hora.`)
+    +card("hotel","i-repite","Todo el hotel",g.hotel,"Todos los huéspedes que están hoy en el hotel (también los que salen hoy), sin importar si ya les escribimos. Ofrece el desayuno de mañana.")
+    +card("viernes","i-chispa",`Llegaron desde el viernes ${fecha(VIERNES)}`,g.viernes,"Todos los que ingresaron desde el viernes y siguen en el hotel (también los que salen hoy). Recordatorio del servicio de desayuno.")
+    +card("salen","i-sale","Salen mañana",g.salen,"Última oportunidad de desayuno: escríbeles hoy.");
+  const fr=franja(),A={n:"Ana",hab:"18",ing:HOY,sale:MANANA,tel:"0"};
+  $("franja").innerHTML=`<span class="fric">${fr.ic}</span><div><small>Ahora los mensajes salen con el tono de</small><b>${fr.t}</b><small>${fr.r} · cambia solo según la hora del celular</small></div>`
+    +(DATOS_VIEJOS?`<p class="viejo">⚠️ La lista de LobbyPMS es del ${fecha(DATA.hoy)}. Las fechas ya se cuentan con el día de hoy, pero las reservas nuevas no aparecen hasta que se actualice LobbyPMS.</p>`:"");
+  $("muestra").textContent=FRANJAS.map(f=>`${f.ic} ${f.t.toUpperCase()} (${f.r})\n\n`+[0,1,2].map(v=>`· Saludo ${v+1}: Hola Ana, ${GANCHO[f.k].es[v]}`).join("\n")+`\n\nMENSAJE NUEVO\n${texto(1,"es",A,f,0)}\n\nREMARKETING\n${texto(2,"es",A,f,1)}`).join("\n\n————————\n\n");
+}
+$("audiencias").addEventListener("click",e=>{const b=e.target.closest("[data-empezar]");if(!b)return;const g=grupos()[b.dataset.empezar];
+  empezar(g.map(h=>h.tel),{nuevo:"Mensaje nuevo",rec:"Remarketing",salen:"Salen mañana",viernes:"Desde el viernes",hotel:"Todo el hotel"}[b.dataset.empezar])});
+function cuentas(){const n=vigentes().filter(h=>estado(h).tipo!==0).length;document.querySelectorAll('[data-c="mensajes"]').forEach(e=>{e.textContent=n;e.hidden=!n});
+  document.querySelectorAll('[data-c="huespedes"]').forEach(e=>{const x=DATA.CAL[0]?.noche||0;e.textContent=x;e.hidden=!x})}
+
+// Reproductor: uno por uno, el mensaje ya escrito; al abrir WhatsApp queda marcado y pasa al siguiente
+let cola=[],pos=0,titulo="",enviadosCola=0;
+function empezar(tels,t){cola=tels.filter(x=>porTel[x]);pos=0;enviadosCola=0;titulo=t;if(!cola.length)return toast("No hay a quién escribir");$("modal").classList.add("on");paso()}
+function paso(tipoForzado){
+  if(pos>=cola.length){$("player").innerHTML=`<button class="cerrar" data-cerrarp aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button>
+      <div class="fin"><span class="ok"><svg class="ic"><use href="#i-check"/></svg></span><h3 id="pTit">¡Listo!</h3>
+      <p class="nota">${enviadosCola} mensaje${enviadosCola===1?"":"s"} enviado${enviadosCola===1?"":"s"} · ${cola.length-enviadosCola} saltado${cola.length-enviadosCola===1?"":"s"}</p>
+      ${cola.length?`<button class="cap sec" data-atras>‹ Volver al último</button>`:""}<button class="cap pri" data-cerrarp>Terminar</button></div>`;return}
+  const h=porTel[cola[pos]], s=estado(h), tipo=tipoForzado||(historial(h.tel).length?2:1), txt=MSG[tipo][h.lang](h);
+  $("player").innerHTML=`<button class="cerrar" data-cerrarp aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button>
+    <div><span class="nota">${esc(titulo)} · ${pos+1} de ${cola.length}</span><div class="prog" style="margin-top:8px"><i style="width:${pos/cola.length*100}%"></i></div></div>
+    <div class="quien"><span class="av">${esc(iniciales(h.completo))}</span>
+      <div style="min-width:0"><h3 id="pTit">${esc(h.completo)}</h3><span class="nota">${h.hab?"Hab. "+esc(h.hab)+" · ":""}${fecha(h.ing)} → ${fecha(h.sale)} · +${h.tel}</span></div></div>
+    ${s.tipo===0?`<span class="chip hecho">Ya se le escribió hoy</span>`:""}
+    <span class="chip neutro">${franja().ic} ${franja().t}</span>
+    <div class="tipo" role="group" aria-label="Mensaje"><button data-tipo="1" class="${tipo===1?"on":""}">Mensaje nuevo</button><button data-tipo="2" class="${tipo===2?"on":""}">Remarketing</button></div>
+    <pre>${esc(txt)}</pre>
+    <div class="acc"><a class="cap wa" id="abrirWa" target="_blank" rel="noopener" data-tipo-env="${tipo}" href="https://api.whatsapp.com/send?phone=${h.tel}&text=${encodeURIComponent(txt)}">Abrir en WhatsApp</a>
+      <button class="cap sec" data-saltar>Saltar</button></div>
+    ${pos>0?`<button class="cap sec chica" data-atras>‹ Anterior: ${esc(porTel[cola[pos-1]].completo||porTel[cola[pos-1]].n)}</button>`:""}
+    <p class="nota">Al volver de WhatsApp, el siguiente ya está listo.</p>`;
+}
+$("player").addEventListener("click",e=>{
+  if(e.target.closest("[data-cerrarp]")){$("modal").classList.remove("on");sel.clear();refrescar();return}
+  const t=e.target.closest("[data-tipo]");if(t){paso(+t.dataset.tipo);return}
+  if(e.target.closest("[data-saltar]")){pos++;paso();return}
+  if(e.target.closest("[data-atras]")){if(pos>0)pos--;paso();return}
+  const a=e.target.closest("#abrirWa");if(a){registrar(porTel[cola[pos]].tel,+a.dataset.tipoEnv);enviadosCola++;pos++;setTimeout(paso,600)}
+});
+$("modal").addEventListener("click",e=>{if(e.target===$("modal")){$("modal").classList.remove("on");refrescar()}});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&$("modal").classList.contains("on")){$("modal").classList.remove("on");refrescar()}});
+
+// ---------- Métricas ----------
+function pintarMetricas(){
+  const cal=DATA.CAL, prom=cal.length?Math.round(cal.reduce((s,d)=>s+d.noche,0)/cal.length):0;
+  const conTel=DATA.R.filter(r=>r.tel).length, pctTel=DATA.R.length?Math.round(conTel/DATA.R.length*100):0;
+  const desde=sumaDias(hoyReal(),-6), sem=envios.filter(e=>e.fecha>=desde).length;
+  const alcanzados=DATA.H.filter(h=>historial(h.tel).length).length, pctAlc=DATA.H.length?Math.round(alcanzados/DATA.H.length*100):0;
+  const k=(ic,t,v,sub,dest)=>`<div class="kpi ${dest?"destacado":""}"><span><svg class="ic"><use href="#${ic}"/></svg>${t}</span><b>${v}</b><small>${sub}</small></div>`;
+  $("kpisM").innerHTML=k("i-cama","Promedio por noche",prom,"personas · próximos 8 días",1)+k("i-msj","Mensajes 7 días",sem,`${envios.length} en total`)
+    +k("i-check","Ya contactados",pctAlc+"%",`${alcanzados} de ${DATA.H.length} de la lista`)+k("i-gente","Con WhatsApp",pctTel+"%",`${conTel} de ${DATA.R.length} reservas`);
+  const dias=Array.from({length:14},(_,i)=>sumaDias(hoyReal(),i-13)), cuenta=dias.map(d=>envios.filter(e=>e.fecha===d).length), mx=Math.max(1,...cuenta);
+  $("grafM").innerHTML=dias.map((d,i)=>`<div><b>${cuenta[i]||""}</b><span><i class="${cuenta[i]?"":"cero"}" style="--h:${Math.round(cuenta[i]/mx*100)}%"></i></span>${+d.slice(8)}</div>`).join("");
+  const fila=(t,n,tot)=>`<div class="fm"><span>${t}</span><span class="tr"><i style="width:${tot?Math.round(n/tot*100):0}%"></i></span><b>${n}</b></div>`;
+  const L={es:"Español",en:"Inglés",pt:"Portugués"};
+  $("idiomasM").innerHTML=Object.keys(L).map(l=>fila(L[l],DATA.H.filter(h=>h.lang===l).length,DATA.H.length)).join("");
+  const t=DATA.R.length, est=DATA.R.map(r=>r.tel&&porTel[r.tel]?estado(porTel[r.tel]).tipo:-1);
+  $("contactoM").innerHTML=fila("Sin mensaje",est.filter(x=>x===1).length,t)+fila("Remarketing",est.filter(x=>x===2).length,t)+fila("Escritos hoy",est.filter(x=>x===0).length,t)+fila("Sin teléfono",est.filter(x=>x===-1).length,t);
+}
+
+// ---------- Bot ----------
+const RESPUESTAS=[
+  ["Saludo","Cuando el huésped escribe por primera vez",`¡Hola {nombre}! ☕ Somos RETO COFFEE, la cafetería de Bahía 79. Te llevamos el desayuno a tu habitación o te esperamos en el café.\n\n1️⃣ Ver la carta\n2️⃣ Pedir desayuno\n3️⃣ Hablar con una persona`],
+  ["Ver la carta","Pide la carta o los precios",`Aquí está nuestra carta con precios: ${CARTA}\n\nCuando escojas, dime el plato y te lo agendamos.`],
+  ["Pedir desayuno","Quiere pedir",`¡Perfecto! Para agendarlo dime:\n• Plato(s)\n• Número de habitación\n• Día y hora (atendemos de 7:00 a. m. a 2:00 p. m., cada 30 min)\n\nO pídelo tú mismo en un minuto: ${CARTA}`],
+  ["Horario","Pregunta a qué hora",`Atendemos de 7:00 a. m. a 2:00 p. m., cada 30 minutos. Te lo llevamos a tu habitación o te esperamos en RETO. Para hoy, pídelo y te lo preparamos lo antes posible.`],
+  ["Habitación o en el café","Pregunta dónde se come",`Como prefieras: te lo llevamos a tu habitación o te esperamos en RETO COFFEE, dentro de Bahía 79 (Manga).`],
+  ["Confirmación","Después de recibir el pedido",`¡Listo, {nombre}! Tu pedido quedó agendado: {pedido} para la habitación {habitacion}, el {dia} a las {hora}. Un reto a la vez ✨`],
+  ["Pasar a una persona","No entiende o piden hablar con alguien",`Te comunico con una persona del equipo RETO, en un momento te responde. 🙌`],
+];
+function pintarBot(){
+  $("respBot").innerHTML=RESPUESTAS.map(([t,c,a])=>`<div class="rp"><div class="q">${esc(t)}<small>${esc(c)}</small></div><span class="tg" title="Se activa con la API" aria-label="Apagado"></span><p class="a">${esc(a)}</p></div>`).join("");
+}
+
+// ---------- Integraciones ----------
+const INTEG=[
+  ["LobbyPMS","#2F6FB3","LP","on","Conectado","Reservas, habitaciones y teléfonos de Bahía 79. Solo lectura.","Se actualiza a las 7:00 a. m. y 6:00 p. m."],
+  ["WhatsApp · envío manual","#25D366","WA","on","Activo","Mensajes ya escritos que se abren en WhatsApp desde Mensajes.","Funciona hoy desde el celular de RETO."],
+  ["WhatsApp Business API","#25D366","API","proc","En proceso","Para enviar a todos con un clic y encender el bot.","Falta: proveedor oficial con coexistencia para el 300 635 0364."],
+  ["Meta Business","#0866FF","M","proc","Sin verificar","Portafolio retocoffeecol con datos de RETO COFFEE y NIT.","Falta: verificación del negocio (con Andrés)."],
+  ["Carta y pedidos","#4A1F23","R","on","Conectado","retocoffee.netlify.app/pedir: entra directo al menú (las 3 puertas quedan solo para Instagram).","Va en todos los mensajes."],
+  ["Loggro","#E25C2B","LG","off","Pendiente","Ventas y comandas de RETO.","Falta: cruzar ventas con huéspedes para medir pedidos."],
+  ["Reporte por correo","#C5221F","@","on","Activo","Resumen de ocupación y mensajes a deibysrobles22@gmail.com.","Cada rutina (mañana y tarde)."],
+  ["Rappi","#FF441F","RP","proc","Registro","Venta por domicilio fuera del hotel.","Falta: terminar el registro en Rappi Partners."],
+];
+function pintarInteg(){
+  $("integ").innerHTML=INTEG.map(([n,c,l,k,e,d,sig])=>`<div class="in"><div class="t"><span class="lg" style="background:${c}">${l}</span><div><b>${n}</b><br><span class="chip ${k}">${e}</span></div></div><p>${d}</p><div class="sig">${sig}</div></div>`).join("");
+}
+
+// ---------- Historial ----------
+function pintarHistorial(){
+  const dias=[...new Set(envios.map(e=>e.fecha))].sort().reverse();
+  const nombre=tel=>porTel[tel]?.completo||DATA.R.find(r=>r.tel===tel)?.n||"+"+tel;
+  $("hist").innerHTML=dias.length?dias.map(d=>{const es=envios.filter(e=>e.fecha===d);
+    return `<div class="hdia"><h3>${d===hoyReal()?"Hoy":DL[fd(d).getDay()]+" "+fecha(d)} <span class="chip neutro">${es.length}</span></h3><div class="lista">${es.map(e=>`<div class="per" style="grid-template-columns:42px minmax(0,1fr) auto">
+      <span class="av">${esc(iniciales(nombre(e.tel)))}</span><div style="min-width:0"><b>${esc(nombre(e.tel))}</b><small>+${e.tel}</small></div>
+      <span class="chip ${e.tipo===1?"nuevo":"rec"}">${e.tipo===1?"Mensaje nuevo":"Remarketing"}</span></div>`).join("")}</div></div>`}).join("")
+    :`<div class="tarjeta vacio">Todavía no hay mensajes enviados.</div>`;
+}
+
+function refrescar(){cuentas();ir(location.hash.slice(1)||"resumen")}
+const act=DATA.act||"";document.querySelectorAll(".actCorta").forEach(e=>e.textContent=act);$("pieAct").textContent="Actualizado "+act;
+
+(function(){const a=$("avisoAct");if(!a)return;
+ const d=new Date(),loc=new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+ const dias=Math.round((new Date(loc+"T12:00:00")-new Date(DATA.hoy+"T12:00:00"))/864e5);
+ const fecha=new Date(DATA.hoy+"T12:00:00").toLocaleDateString("es-CO",{weekday:"long",day:"numeric",month:"long"});
+ a.hidden=false;
+ if(dias<=0){a.className="aviso-act ok";a.innerHTML='<span class="ic">✅</span><div><b>Actualizado hoy</b> · '+(DATA.act||"")+'. Las cantidades son de hoy.</div>';}
+ else{a.className="aviso-act viejo";a.innerHTML='<span class="ic">⚠️</span><div><b>Desactualizado: datos del '+fecha+' (hace '+dias+' día'+(dias>1?'s':'')+').</b> Las cantidades de hoy NO son exactas. Pídele a Claude que actualice la lista.</div>';
+  document.querySelectorAll(".sello").forEach(s=>s.classList.add("viejo"));}
+})();
+refrescar();
+</script>
+</body>
+</html>
