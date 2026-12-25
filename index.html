@@ -158,6 +158,10 @@ main{padding:30px 34px 70px;min-width:0}
 .seleccion b{white-space:nowrap}
 
 /* Mensajes: audiencias + reproductor de envío */
+.navidad{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:20px;border-radius:24px;margin-bottom:18px;background:linear-gradient(150deg,#4A1F23,#6B2A31);color:#F7EFE6;box-shadow:var(--sombra)}
+.navidad div{flex:1;min-width:220px}.navidad b{font-size:18px}.navidad p{margin:4px 0 0;color:#E3CDB8;font-size:13.5px}
+.navidad .btnNav{padding:14px 20px;border:0;border-radius:14px;background:#8E3A42;color:#fff;font-size:15px;font-weight:800;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,235,220,.3),0 10px 26px -10px rgba(0,0,0,.6)}
+.navidad .btnNav:disabled{opacity:.5;cursor:default}
 .audiencias{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}
 .aud{display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:24px;background:var(--card);box-shadow:var(--brillo);min-width:0}
 .aud .t{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px}
@@ -351,6 +355,7 @@ main{padding:30px 34px 70px;min-width:0}
     <section class="vista" id="v-mensajes">
       <div class="cab"><div><small>WhatsApp de RETO COFFEE · +57 300 635 0364</small><h1>Mensajes</h1></div></div>
       <div class="tarjeta franja" id="franja"></div>
+      <div class="navidad" id="navidad"></div>
       <div class="audiencias" id="audiencias"></div>
       <div class="tarjeta">
         <h2>Cómo funciona</h2>
@@ -529,7 +534,16 @@ function texto(tipo,l,h,fr=franja(),v=variante(h)){
     pt:`Olá ${h.n}, ${g}\n\nA RETO COFFEE ☕ de novo, a cafeteria do Bahía 79. Esperamos que esteja aproveitando sua estadia no BAHÍA 79 APARTASUITE ${rango(h,"pt")}.\n\n${o}\n\nVeja o cardápio, escolha o dia e o horário, e reserve em um minuto:\n${CARTA}`}};
   return T[tipo][l]+"\n\n"+PIE[l];
 }
-const MSG={1:{es:h=>texto(1,"es",h),en:h=>texto(1,"en",h),pt:h=>texto(1,"pt",h)},2:{es:h=>texto(2,"es",h),en:h=>texto(2,"en",h),pt:h=>texto(2,"pt",h)}};
+const NAVIDAD=`🎄❤️ ¡Feliz Navidad de parte de toda la familia RETO!
+
+Esperamos que hoy estén rodeados de mucho amor, alegría y momentos bonitos.
+
+Mañana, 25 de diciembre, estaremos abiertos de 7:00 a. m. a 2:00 p. m. para que no se queden sin su desayuno. ☕🥪
+
+Los esperamos con nuestras bebidas de café, desayunos y sándwiches favoritos.
+
+¡Nos vemos mañana en RETO! ❤️`;
+const MSG={3:{es:()=>NAVIDAD,en:()=>NAVIDAD,pt:()=>NAVIDAD},1:{es:h=>texto(1,"es",h),en:h=>texto(1,"en",h),pt:h=>texto(1,"pt",h)},2:{es:h=>texto(2,"es",h),en:h=>texto(2,"en",h),pt:h=>texto(2,"pt",h)}};
 
 const $=id=>document.getElementById(id), esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const MESES=["","ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"], DC=["dom","lun","mar","mié","jue","vie","sáb"], DL=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
@@ -699,32 +713,35 @@ function pintarMensajes(){
     +card("hotel","i-repite","Todo el hotel",g.hotel,"Todos los huéspedes que están hoy en el hotel (también los que salen hoy), sin importar si ya les escribimos. Ofrece el desayuno de mañana.")
     +card("viernes","i-chispa",`Llegaron desde el viernes ${fecha(VIERNES)}`,g.viernes,"Todos los que ingresaron desde el viernes y siguen en el hotel (también los que salen hoy). Recordatorio del servicio de desayuno.")
     +card("salen","i-sale","Salen mañana",g.salen,"Última oportunidad de desayuno: escríbeles hoy.");
+  const nv=vigentes();
+  $("navidad").innerHTML=`<div><b>🎄 Mensaje de Navidad</b><p>Para todos los clientes vigentes (${nv.length}): los que están en el hotel y los que llegan en los próximos días.</p></div><button class="btnNav" data-empezar="navidad" ${nv.length?"":"disabled"}>Mensaje de Navidad para enviar a los clientes</button>`;
   const fr=franja(),A={n:"Ana",hab:"18",ing:HOY,sale:MANANA,tel:"0"};
   $("franja").innerHTML=`<span class="fric">${fr.ic}</span><div><small>Ahora los mensajes salen con el tono de</small><b>${fr.t}</b><small>${fr.r} · cambia solo según la hora del celular</small></div>`
     +(DATOS_VIEJOS?`<p class="viejo">⚠️ La lista de LobbyPMS es del ${fecha(DATA.hoy)}. Las fechas ya se cuentan con el día de hoy, pero las reservas nuevas no aparecen hasta que se actualice LobbyPMS.</p>`:"");
   $("muestra").textContent=FRANJAS.map(f=>`${f.ic} ${f.t.toUpperCase()} (${f.r})\n\n`+[0,1,2].map(v=>`· Saludo ${v+1}: Hola Ana, ${GANCHO[f.k].es[v]}`).join("\n")+`\n\nMENSAJE NUEVO\n${texto(1,"es",A,f,0)}\n\nREMARKETING\n${texto(2,"es",A,f,1)}`).join("\n\n————————\n\n");
 }
+$("navidad").addEventListener("click",e=>{if(e.target.closest("[data-empezar]"))empezar(vigentes().map(h=>h.tel),"Mensaje de Navidad",3)});
 $("audiencias").addEventListener("click",e=>{const b=e.target.closest("[data-empezar]");if(!b)return;const g=grupos()[b.dataset.empezar];
   empezar(g.map(h=>h.tel),{nuevo:"Mensaje nuevo",rec:"Remarketing",salen:"Salen mañana",viernes:"Desde el viernes",hotel:"Todo el hotel"}[b.dataset.empezar])});
 function cuentas(){const n=vigentes().filter(h=>estado(h).tipo!==0).length;document.querySelectorAll('[data-c="mensajes"]').forEach(e=>{e.textContent=n;e.hidden=!n});
   document.querySelectorAll('[data-c="huespedes"]').forEach(e=>{const x=DATA.CAL[0]?.noche||0;e.textContent=x;e.hidden=!x})}
 
 // Reproductor: uno por uno, el mensaje ya escrito; al abrir WhatsApp queda marcado y pasa al siguiente
-let cola=[],pos=0,titulo="",enviadosCola=0;
-function empezar(tels,t){cola=tels.filter(x=>porTel[x]);pos=0;enviadosCola=0;titulo=t;if(!cola.length)return toast("No hay a quién escribir");$("modal").classList.add("on");paso()}
+let cola=[],pos=0,titulo="",enviadosCola=0,tipoCola=0;
+function empezar(tels,t,tc=0){tipoCola=tc;cola=tels.filter(x=>porTel[x]);pos=0;enviadosCola=0;titulo=t;if(!cola.length)return toast("No hay a quién escribir");$("modal").classList.add("on");paso()}
 function paso(tipoForzado){
   if(pos>=cola.length){$("player").innerHTML=`<button class="cerrar" data-cerrarp aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button>
       <div class="fin"><span class="ok"><svg class="ic"><use href="#i-check"/></svg></span><h3 id="pTit">¡Listo!</h3>
       <p class="nota">${enviadosCola} mensaje${enviadosCola===1?"":"s"} enviado${enviadosCola===1?"":"s"} · ${cola.length-enviadosCola} saltado${cola.length-enviadosCola===1?"":"s"}</p>
       ${cola.length?`<button class="cap sec" data-atras>‹ Volver al último</button>`:""}<button class="cap pri" data-cerrarp>Terminar</button></div>`;return}
-  const h=porTel[cola[pos]], s=estado(h), tipo=tipoForzado||(historial(h.tel).length?2:1), txt=MSG[tipo][h.lang](h);
+  const h=porTel[cola[pos]], s=estado(h), tipo=tipoForzado||tipoCola||(historial(h.tel).length?2:1), txt=MSG[tipo][h.lang](h);
   $("player").innerHTML=`<button class="cerrar" data-cerrarp aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button>
     <div><span class="nota">${esc(titulo)} · ${pos+1} de ${cola.length}</span><div class="prog" style="margin-top:8px"><i style="width:${pos/cola.length*100}%"></i></div></div>
     <div class="quien"><span class="av">${esc(iniciales(h.completo))}</span>
       <div style="min-width:0"><h3 id="pTit">${esc(h.completo)}</h3><span class="nota">${h.hab?"Hab. "+esc(h.hab)+" · ":""}${fecha(h.ing)} → ${fecha(h.sale)} · +${h.tel}</span></div></div>
     ${s.tipo===0?`<span class="chip hecho">Ya se le escribió hoy</span>`:""}
     <span class="chip neutro">${franja().ic} ${franja().t}</span>
-    <div class="tipo" role="group" aria-label="Mensaje"><button data-tipo="1" class="${tipo===1?"on":""}">Mensaje nuevo</button><button data-tipo="2" class="${tipo===2?"on":""}">Remarketing</button></div>
+    <div class="tipo" role="group" aria-label="Mensaje">${tipoCola===3?`<button data-tipo="3" class="${tipo===3?"on":""}">Navidad</button>`:""}<button data-tipo="1" class="${tipo===1?"on":""}">Mensaje nuevo</button><button data-tipo="2" class="${tipo===2?"on":""}">Remarketing</button></div>
     <pre>${esc(txt)}</pre>
     <div class="acc"><a class="cap wa" id="abrirWa" target="_blank" rel="noopener" data-tipo-env="${tipo}" href="https://api.whatsapp.com/send?phone=${h.tel}&text=${encodeURIComponent(txt)}">Abrir en WhatsApp</a>
       <button class="cap sec" data-saltar>Saltar</button></div>
