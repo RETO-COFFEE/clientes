@@ -655,7 +655,7 @@ function filas(){
   const q=$("buscar").value.trim().toLowerCase(), di=DATA.CAL[+$("diaSel").value]?.f||HOY;
   return DATA.R.filter(r=>{
     const h=r.tel&&porTel[r.tel], s=h?estado(h):null;
-    const ok={viernes:r.ing>=VIERNES&&r.ing<=HOY&&r.sal>=HOY,noche:r.ing<=HOY&&HOY<r.sal,llegan:r.ing>HOY,salen:r.sal===MANANA,nuevo:s?.tipo===1,rec:!!h&&historial(h.tel).length>0,sin:!h,dia:r.ing<=di&&di<r.sal,todos:true}[filtroH];
+    const ok={viernes:r.ing>=VIERNES&&r.ing<=HOY&&r.sal>HOY,noche:r.ing<=HOY&&HOY<r.sal,llegan:r.ing>HOY,salen:r.sal===MANANA,nuevo:s?.tipo===1,rec:!!h&&historial(h.tel).length>0,sin:!h,dia:r.ing<=di&&di<r.sal,todos:true}[filtroH];
     return ok&&(!q||(r.n+" "+r.hab).toLowerCase().includes(q));
   }).sort((a,b)=>a.sal.localeCompare(b.sal)||a.ing.localeCompare(b.ing));
 }
@@ -704,8 +704,8 @@ function barraSel(){$("barraSel").classList.toggle("on",sel.size>0&&$("v-huesped
 // Clientes vigentes: en el hotel hoy o llegan en los próximos 3 días (con la fecha real, aunque la lista de LobbyPMS sea de días atrás)
 function vigentes(){const fin=sumaDias(HOY,4);return Object.values(porTel).filter(h=>h.tel&&h.ing&&h.sale&&h.ing<fin&&h.sale>HOY)}
 // Llegaron desde el último viernes y siguen en el hotel (también los que salen hoy, que aún pueden desayunar)
-function desdeViernes(){return Object.values(porTel).filter(h=>h.tel&&h.ing&&h.sale&&h.ing>=VIERNES&&h.ing<=HOY&&h.sale>=HOY)}
-function enHotel(){return Object.values(porTel).filter(h=>h.tel&&h.ing&&h.sale&&h.ing<=HOY&&h.sale>=HOY)}
+function desdeViernes(){return Object.values(porTel).filter(h=>h.tel&&h.ing&&h.sale&&h.ing>=VIERNES&&h.ing<=HOY&&h.sale>HOY)}
+function enHotel(){return Object.values(porTel).filter(h=>h.tel&&h.ing&&h.sale&&h.ing<=HOY&&h.sale>HOY)}
 function grupos(){
   const V=vigentes(), nuevo=V.filter(h=>!historial(h.tel).length), rec=V.filter(h=>historial(h.tel).length);
   return {nuevo,rec,salen:V.filter(h=>h.sale===MANANA),viernes:desdeViernes(),hotel:enHotel()};
@@ -717,8 +717,8 @@ function pintarMensajes(){
     <button class="cap ${k==="nuevo"?"color":"sec"}" data-empezar="${k}" ${lista.length?"":"disabled"}>Empezar envío</button></div>`;
   $("audiencias").innerHTML=card("nuevo","i-chispa","Mensaje nuevo",g.nuevo,"Huéspedes y llegadas de los próximos días a los que nunca les hemos escrito. Va la Opción 1.")
     +card("rec","i-repite","Remarketing",g.rec,`Todos los que ya recibieron mensaje, también los de hoy${g.rec.filter(h=>estado(h).tipo===0).length?` (${g.rec.filter(h=>estado(h).tipo===0).length} ya escritos hoy)`:""}. Va el recordatorio con el saludo de la hora.`)
-    +card("hotel","i-repite","Todo el hotel",g.hotel,"Todos los huéspedes que están hoy en el hotel (también los que salen hoy), sin importar si ya les escribimos. Ofrece el desayuno de mañana.")
-    +card("viernes","i-chispa",`Llegaron desde el viernes ${fecha(VIERNES)}`,g.viernes,"Todos los que ingresaron desde el viernes y siguen en el hotel (también los que salen hoy). Recordatorio del servicio de desayuno.")
+    +card("hotel","i-repite","Todo el hotel",g.hotel,"Todos los huéspedes que están hoy en el hotel (sin los que ya salieron hoy), sin importar si ya les escribimos. Ofrece el desayuno de mañana.")
+    +card("viernes","i-chispa",`Llegaron desde el viernes ${fecha(VIERNES)}`,g.viernes,"Todos los que ingresaron desde el viernes y siguen en el hotel (sin los que ya salieron hoy). Recordatorio del servicio de desayuno.")
     +card("salen","i-sale","Salen mañana",g.salen,"Última oportunidad de desayuno: escríbeles hoy.");
   const nv=vigentes();
   $("navidad").hidden=hoyReal()>"2026-12-25";
