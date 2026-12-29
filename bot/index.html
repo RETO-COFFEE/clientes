@@ -160,7 +160,7 @@ const S={pedidos:[],pedFiltro:"activos",vistos:null,contactos:[],mensajes:[],pru
 async function rpc(f,b){const r=await fetch(SB+"/rest/v1/rpc/"+f,{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"},body:JSON.stringify(b)});const j=await r.json().catch(()=>null);if(!r.ok)throw Object.assign(new Error((j&&j.message)||("Error "+r.status)),{status:r.status});return j}
 async function fn(ruta,b){const r=await fetch(FN+"/"+ruta,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({codigo:COD,...b})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||("Error "+r.status));return j}
 
-const MENU=[["reportes","fa-chart-pie","Reportes"],["inbox","fa-inbox","Inbox"],["pedidos","fa-receipt","Pedidos"],["flujos","fa-diagram-project","Flujos de trabajo"],["contactos","fa-address-book","Contactos"],["disparadores","fa-bolt","Disparadores IA"],["centro","fa-microchip","Centro de IA"],["campos","fa-clipboard","Campos Personalizados"],["masivos","fa-bullhorn","Mensajes masivos"],["crm","fa-table-columns","CRM"],["ajustes","fa-gear","Ajustes"]];
+const MENU=[["reportes","fa-chart-pie","Reportes"],["inbox","fa-inbox","Inbox"],["pedidos","fa-receipt","Pedidos"],["huespedes","fa-hotel","Huéspedes Bahía 79"],["flujos","fa-diagram-project","Flujos de trabajo"],["contactos","fa-address-book","Contactos"],["disparadores","fa-bolt","Disparadores IA"],["centro","fa-microchip","Centro de IA"],["campos","fa-clipboard","Campos Personalizados"],["masivos","fa-bullhorn","Mensajes masivos"],["crm","fa-table-columns","CRM"],["ajustes","fa-gear","Ajustes"]];
 function pintarMenu(){const n=S.contactos.reduce((a,c)=>a+(c.no_leidos||0),0),np=S.pedidos.filter(p=>p.estado==="nuevo").length;$("menu").innerHTML=MENU.map(([id,ic,t])=>`<button data-ver="${id}" class="${S.ver===id?"on":""}"><i class="fa-solid ${ic}"></i>${t}${id==="inbox"?`<span class="cuenta" ${n?"":"hidden"}>${n}</span>`:id==="pedidos"?`<span class="cuenta" ${np?"":"hidden"}>${np}</span>`:""}</button>`).join("");$("sello").hidden=!S.prueba}
 
 // ---------- utilidades ----------
@@ -179,7 +179,7 @@ async function cargar(){
 async function iniciar(){
   try{await cargar()}catch(e){if(e.status===400||e.status===403||/codigo/.test(e.message)){try{localStorage.removeItem("retoc_codigo")}catch(_){}return pedir("Código incorrecto. Intenta de nuevo.")}return pedir("No se pudo conectar. Revisa el internet.")}
   $("puerta").style.display="none";
-  rpc("retoc_leer",{p_codigo:COD}).then(D=>{(D.H||[]).forEach(h=>{if(h.tel)S.huesp[h.tel]=h});pintar()}).catch(()=>{});
+  rpc("retoc_leer",{p_codigo:COD}).then(D=>{S.H=D.H||[];S.hoyLobby=D.hoy;(D.H||[]).forEach(h=>{if(h.tel)S.huesp[h.tel]=h});pintar()}).catch(()=>{S.H=null;pintar()});
   fetch("flujos.json").then(r=>r.json()).then(j=>{S.flujos=j.flujos||[];S.etiq=j.etiquetas||[];if(S.ver==="flujos")pintar()}).catch(()=>{});
   ir(location.hash.slice(1)||"inbox");
   setInterval(async()=>{if(document.hidden)return;try{await cargar();const f=JSON.stringify([S.pedidos.map(p=>[p.id,p.estado]),S.contactos.map(c=>[c.tel,c.no_leidos,c.bot_activo,c.etiquetas,c.atencion]),S.mensajes.length,S.mensajes.at(-1)?.estado]);if(f!==S.firma){S.firma=f;pintar(true)}}catch(e){}},5000);
@@ -288,6 +288,32 @@ function abrirNuevo(){if($("nuevo"))return;const d=document.createElement("div")
   <label>Mensaje</label><textarea id="nTxt" rows="3" placeholder="Hola, te escribimos de RETO Coffee…"></textarea>
   <label class="chk"><input type="checkbox" id="nBot"> Que Sara siga atendiendo este chat cuando responda</label>
   <button class="btn" data-acc="nuevoEnviar" style="width:100%;margin-top:10px">Enviar</button></div>`;document.body.appendChild(d);$("nTel").focus()}
+const PLANT={es:["reto_huesped_es","es"],en:["reto_huesped_en","en"],pt:["reto_huesped_pt","pt_BR"]};
+function hoyCO(){return new Date().toLocaleDateString("en-CA",{timeZone:"America/Bogota"})}
+function grupoH(h,hoy){const ing=h.ing||"",sal=h.sale||"";if(ing<=hoy&&sal>=hoy)return "ahora";if(ing>hoy){const d=Math.round((new Date(ing+"T12:00")-new Date(hoy+"T12:00"))/864e5);return d<=1?"pronto":d<=7?"semana":null}return null}
+function primerNombre(h){return String(h.n||h.completo||"").trim().split(/\s+/)[0]||"cliente"}
+V.huespedes=async()=>{if(S.H===undefined){$("main").innerHTML='<h1>Huéspedes de Bahía 79</h1><div class="card vacio">Cargando huéspedes de LobbyPMS…</div>';return}
+  if(S.H===null){$("main").innerHTML='<h1>Huéspedes de Bahía 79</h1><div class="card vacio">No se pudo leer la lista de huéspedes.</div>';return}
+  if(S.plantillas===null||S.plantillas===undefined){S.plantillas=[];fn("plantillas",{}).then(r=>{S.plantillas=r.plantillas||[];if(S.ver==="huespedes")V.huespedes()}).catch(()=>{})}
+  const hoy=hoyCO(),G={ahora:[],pronto:[],semana:[]};S.H.forEach(h=>{const g=grupoH(h,hoy);if(g&&h.tel)G[g].push(h)});
+  const est=n=>{const p=(S.plantillas||[]).find(x=>x.name===n);return p?p.status:"…"};
+  const listo=["es","en","pt"].every(l=>est(PLANT[l][0])==="APPROVED");
+  const fila=h=>{const c=S.contactos.find(x=>x.tel===h.tel),ab=c&&abierta(c);return `<tr><td><b>${esc(h.completo||h.n)}</b><br><small>${telVer(h.tel)} · ${String(h.lang||"es").toUpperCase()}</small></td><td>${h.hab?"Hab. "+esc(h.hab):"—"}</td><td class="ocultar">${esc(h.ing||"")} → ${esc(h.sale||"")}</td>
+    <td>${c?`<span class="est ${ab?"":"off"}">${ab?"Chat abierto":"Ya escribió"}</span>`:'<span class="est pend">Sin contacto</span>'}</td>
+    <td style="white-space:nowrap">${c?`<button class="btn sec chica" data-abrir="${esc(h.tel)}"><i class="fa-brands fa-whatsapp"></i> Chat</button>`:""} <button class="btn chica" data-plh="${esc(h.tel)}">Enviar</button></td></tr>`};
+  const bloque=(k,t,sub)=>`<div class="card" style="margin-top:14px"><div class="pcab" style="padding:12px 14px"><div><b>${t} · ${G[k].length}</b><br><small style="color:#6b7280">${sub}</small></div>${G[k].length?`<button class="btn" data-plg="${k}"><i class="fa-solid fa-paper-plane"></i> Enviar a todos (${G[k].length})</button>`:""}</div>
+    <table class="tabla"><thead><tr><th>Huésped</th><th>Habitación</th><th class="ocultar">Fechas</th><th>WhatsApp</th><th></th></tr></thead><tbody>${G[k].map(fila).join("")||'<tr><td colspan="5" class="vacio">Nadie por ahora.</td></tr>'}</tbody></table></div>`;
+  $("main").innerHTML=`<h1>Huéspedes de Bahía 79</h1><p class="sub">Lista de LobbyPMS${S.hoyLobby?` (actualizada ${esc(S.hoyLobby)})`:""}. Cada envío sale desde el WhatsApp de RETO con la plantilla en su idioma, y Sara atiende la respuesta.</p>
+  <div class="card" style="padding:12px 14px"><b>Plantillas en Meta</b> <span style="margin-left:6px">${["es","en","pt"].map(l=>`<span class="est ${est(PLANT[l][0])==="APPROVED"?"":"pend"}" style="margin-right:6px">${l.toUpperCase()}: ${({APPROVED:"aprobada",PENDING:"en revisión",REJECTED:"rechazada"})[est(PLANT[l][0])]||est(PLANT[l][0])}</span>`).join("")}</span>
+  <p class="sub" style="margin:8px 0 0">${listo?"Listas para enviar. Cada mensaje de plantilla tiene un costo de Meta.":"Meta tiene que aprobar las plantillas antes de poder enviar (suele tardar de minutos a unas horas)."}</p></div>
+  ${bloque("ahora","En Bahía 79 ahora","Ya hicieron check-in y siguen hospedados")}${bloque("pronto","Llegan hoy o mañana","Reservas que entran pronto")}${bloque("semana","Próximos 7 días","Para escribirles antes de llegar")}`};
+async function enviarPlantilla(lista){
+  const pend=lista.filter(h=>!PLANT[h.lang||"es"]||(S.plantillas||[]).find(x=>x.name===PLANT[h.lang||"es"][0])?.status!=="APPROVED");
+  if(pend.length===lista.length)return toast("Las plantillas aún no están aprobadas por Meta");
+  const ok=lista.filter(h=>!pend.includes(h));
+  if(!confirm(`Enviar el mensaje de RETO a ${ok.length} huésped${ok.length>1?"es":""}?\n\n${ok.slice(0,12).map(h=>"• "+(h.completo||h.n)+(h.hab?" · hab "+h.hab:"")).join("\n")}${ok.length>12?"\n…":""}${pend.length?`\n\n(${pend.length} sin plantilla aprobada en su idioma: no se envían)`:""}`))return;
+  let bien=0,mal=0,ult="";for(const h of ok){const [n,id]=PLANT[h.lang||"es"];try{const r=await fn("enviar",{tel:h.tel,nombre:h.completo||h.n,plantilla:{nombre:n,idioma:id,componentes:[{type:"body",parameters:[{type:"text",text:primerNombre(h)}]}]}});r.ok?bien++:(mal++,ult=r.error||"")}catch(e){mal++;ult=e.message}}
+  toast(`${bien} enviados${mal?` · ${mal} con error${ult?": "+ult:""}`:""}`);await cargar();V.huespedes()}
 function telVer(t){return /\./.test(t||"")?"Usuario de WhatsApp (sin número visible)":"+"+esc(t)}
 function plata(n){return "$"+Number(n||0).toLocaleString("es-CO")}
 V.pedidos=()=>{const f=S.pedFiltro,act=p=>["nuevo","preparando","listo"].includes(p.estado);
@@ -309,6 +335,8 @@ document.addEventListener("click",async e=>{
   const t=e.target;
   if(t.closest("#burger")){innerWidth<=900?document.body.classList.toggle("abierto"):document.body.classList.toggle("cerrado");return}
   const v=t.closest("[data-ver]");if(v)return ir(v.dataset.ver);
+  const pg=t.closest("[data-plg]");if(pg){const hoy=hoyCO();return enviarPlantilla(S.H.filter(h=>h.tel&&grupoH(h,hoy)===pg.dataset.plg))}
+  const ph=t.closest("[data-plh]");if(ph){return enviarPlantilla(S.H.filter(h=>h.tel===ph.dataset.plh))}
   const pf=t.closest("[data-ped]");if(pf){S.pedFiltro=pf.dataset.ped;return V.pedidos()}
   const pe=t.closest("[data-pest]");if(pe){const [id,es]=pe.dataset.pest.split("|");if(es==="cancelado"&&!confirm("¿Cancelar este pedido?"))return;try{await rpc("wa_pedido_estado",{p_codigo:COD,p_id:+id,p_estado:es});const p=S.pedidos.find(x=>x.id==id);if(p)p.estado=es;V.pedidos();pintarMenu()}catch(err){toast(err.message)}return}
   const md=t.closest("[data-modo]");if(md){S.modo=md.dataset.modo;return V.inbox()}

@@ -47,6 +47,8 @@ aside{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:
 .marca b{display:block;font-size:16px;letter-spacing:-.3px;line-height:1.1}.marca small{color:var(--muted);font-size:12px}
 .nv{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:14px;font-weight:600;font-size:15px;color:var(--muted);transition:background .2s,color .2s;width:100%;text-align:left}
 .nv:hover{background:var(--card);color:var(--text)}.nv.on{background:var(--card);color:var(--text);box-shadow:var(--brillo)}
+.nv-be{text-decoration:none;flex-wrap:wrap;row-gap:0}.nv-be .be-sub{flex-basis:100%;padding-left:36px;font-size:11.5px;font-weight:500;opacity:.8;margin-top:-2px}
+.be-ic{width:24px;height:24px;border-radius:7px;background:#EA5228;color:#fff;font-size:10.5px;font-weight:800;display:inline-grid;place-items:center;flex:none;letter-spacing:-.3px}
 .nv .cuenta{margin-left:auto;font-size:12px;font-weight:700;min-width:24px;height:22px;padding:0 7px;border-radius:999px;display:grid;place-items:center;background:var(--vino);color:#fff}
 aside .pie{margin-top:auto;padding:14px;border-radius:18px;background:var(--card);box-shadow:var(--brillo);font-size:13px;color:var(--muted)}
 aside .pie b{display:block;font-size:14px;color:var(--text)}
@@ -362,6 +364,7 @@ main{padding:30px 34px 70px;min-width:0}
     <button class="nv" data-ir="huespedes"><svg class="ic"><use href="#i-gente"/></svg>Huéspedes<span class="cuenta" data-c="huespedes"></span></button>
     <button class="nv" data-ir="mensajes"><svg class="ic"><use href="#i-msj"/></svg>Mensajes<span class="cuenta" data-c="mensajes"></span></button>
     <button class="nv" data-ir="chats"><svg class="ic"><use href="#i-bot"/></svg>Chats<span class="cuenta" data-c="chats"></span></button>
+    <a class="nv nv-be" href="bot/#inbox"><span class="be-ic">BE</span>BE bot<small class="be-sub">Chats, pedidos y huéspedes</small></a>
     <button class="nv" data-ir="metricas"><svg class="ic"><use href="#i-graf"/></svg>Métricas</button>
     <button class="nv" data-ir="bot"><svg class="ic"><use href="#i-bot"/></svg>Bot</button>
     <button class="nv" data-ir="integraciones"><svg class="ic"><use href="#i-enchufe"/></svg>Integraciones</button>
@@ -402,7 +405,7 @@ main{padding:30px 34px 70px;min-width:0}
     <!-- HUÉSPEDES -->
     <section class="vista" id="v-huespedes">
       <div class="cab"><div><small>Todas las reservas de LobbyPMS</small><h1>Huéspedes</h1></div>
-        <button class="cap chica sec" id="selTodos">Seleccionar los visibles</button></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="cap chica" href="bot/#huespedes" style="text-decoration:none">Enviar a los que están en Bahía 79 →</a><button class="cap chica sec" id="selTodos">Seleccionar los visibles</button></div></div>
       <div class="filtros" id="filtrosH"></div>
       <div class="herr">
         <input class="buscar" id="buscar" type="search" placeholder="Buscar nombre o habitación" aria-label="Buscar">
@@ -477,6 +480,7 @@ main{padding:30px 34px 70px;min-width:0}
     <section class="vista" id="v-mas">
       <div class="cab"><div><small>RETO COFFEE</small><h1>Más</h1></div></div>
       <div class="mas">
+        <a href="bot/#inbox" style="text-decoration:none;color:inherit"><button tabindex="-1"><span class="be-ic">BE</span><span>BE bot<small>Chats, pedidos y enviar a huéspedes de Bahía 79</small></span></button></a>
         <button data-ir="metricas"><svg class="ic"><use href="#i-graf"/></svg><span>Métricas<small>Mensajes enviados y respuestas</small></span></button>
         <button data-ir="bot"><svg class="ic"><use href="#i-bot"/></svg><span>Bot de respuestas<small>Conectado · modo prueba</small></span></button>
         <button data-ir="integraciones"><svg class="ic"><use href="#i-enchufe"/></svg><span>Integraciones<small>LobbyPMS, WhatsApp, Loggro, Meta</small></span></button>
