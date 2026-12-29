@@ -841,8 +841,8 @@ async function campana(){
     <p class="nota">${campTipo===0?`<b>${n1} nuevos</b> → mensaje nuevo · <b>${n2} ya escritos</b> → remarketing.`:campTipo===1?"Todos reciben el mensaje nuevo.":"Todos reciben el remarketing."} Cada uno en su idioma, con su nombre, sus fechas y el saludo de la hora.<br>Mensaje nuevo: ${est("bienvenida")} · Remarketing: ${est("remarketing")}</p>
     <span class="nota">Así le llega a ${esc(h0.completo||h0.n)}:</span>
     <pre>${esc(texto(tipoDe(h0),lenguaH(h0),h0))}</pre>
-    <div class="acc"><button class="cap wa" data-campenv ${listos?"":"disabled"}>Enviar campaña a ${listos}</button></div>
-    <p class="nota">${listos<lista.length?`${lista.length-listos} sin plantilla aprobada todavía: no se envían. `:""}Sale desde el WhatsApp de RETO a todos a la vez y Sara atiende las respuestas en BE bot. Cada mensaje tiene costo de Meta.</p>`;
+    <div class="acc"><button class="cap wa" data-campenv ${listos?"":"disabled"}>${listos?`Enviar campaña a ${listos}`:`⏳ ${lista.length} listos · esperando que Meta apruebe`}</button></div>
+    <p class="nota">${!listos?`Los ${lista.length} ya están seleccionados. Meta está revisando las plantillas (minutos a 1 día); apenas las apruebe, este botón se activa solo. `:listos<lista.length?`${lista.length-listos} en un idioma sin plantilla aprobada todavía: no se envían. `:""}Sale desde el WhatsApp de RETO a todos a la vez y Sara atiende las respuestas en BE bot. Cada mensaje tiene costo de Meta.</p>`;
 }
 async function enviarCampana(btn){
   const lista=cola.map(t=>porTel[t]).filter(h=>PLANT_EST[nombrePl(tipoDe(h),h)]==="APPROVED");if(!lista.length)return;
