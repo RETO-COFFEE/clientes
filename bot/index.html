@@ -351,7 +351,7 @@ const OFERTA={
 
 const IDIOMA={es:"es",en:"en",pt:"pt_BR"};
 function lengua(h){return IDIOMA[h.lang]?h.lang:"es"}
-const TIPOS={bienvenida:"Bienvenida",remarketing:"Remarketing"};
+const TIPOS={auto:"Automático",bienvenida:"Bienvenida",remarketing:"Remarketing"};
 const yaEscrito=h=>S.contactos.some(c=>c.tel===h.tel);
 function plantillaDe(h,tipo){tipo=tipo||(yaEscrito(h)?"remarketing":"bienvenida");return {tipo,nombre:`reto_${tipo}_${lengua(h)}`,idioma:IDIOMA[lengua(h)]}}
 function variablesDe(h){let sv=0;for(const ch of String(h.tel||h.n))sv=(sv*31+ch.charCodeAt(0))%997;const l=lengua(h),f=franja(),v=(sv+Math.floor(Date.now()/864e5))%3,limpio=t=>String(t).replace(/\s*\n+\s*/g," ").replace(/ {4,}/g,"   ").trim();
@@ -383,19 +383,19 @@ function abrirEnvio(lista,sugerido){if(!lista.length)return toast("No hay huésp
   const d=document.createElement("div");d.id="envio";d.className="modal";const b=lista.filter(h=>!yaEscrito(h)).length;
   d.innerHTML=`<div class="card caja"><div class="pcab"><b>Enviar plantilla a ${lista.length} huésped${lista.length>1?"es":""}</b><button class="btn sec chica" data-acc="envioCerrar"><i class="fa-solid fa-xmark"></i></button></div>
   <p class="sub" style="margin:6px 0 10px">${b} nuevos · ${lista.length-b} ya escritos. Cada uno lo recibe en su idioma, con su nombre, sus fechas y el saludo de la hora (${franja().ic} ${esc(franja().t)}).</p>
-  <label>¿Qué mensaje?</label>${Object.entries(TIPOS).map(([k,t])=>`<label class="chk"><input type="radio" name="tipoEnv" value="${k}" ${k===sugerido?"checked":""}> ${t} <small style="font-weight:500;color:#6b7280">${k==="bienvenida"?"· “Sabemos que tienes una reserva…”":"· “Te escribimos de nuevo…”"}</small> <span class="est ${["es","en","pt"].every(l=>estPl(`reto_${k}_${l}`)==="APPROVED")?"":"pend"}">${["es","en","pt"].every(l=>estPl(`reto_${k}_${l}`)==="APPROVED")?"aprobada":"en revisión"}</span></label>`).join("")}
+  <label>¿Qué mensaje?</label>${Object.entries(TIPOS).map(([k,t])=>`<label class="chk"><input type="radio" name="tipoEnv" value="${k}" ${k==="auto"?"checked":""}> ${t} <small style="font-weight:500;color:#6b7280">${k==="auto"?`· ${b} nuevos reciben bienvenida y ${lista.length-b} ya escritos, remarketing`:k==="bienvenida"?"· “Sabemos que tienes una reserva…”":"· “Te escribimos de nuevo…”"}</small> <span ${k==="auto"?"hidden ":""}class="est ${["es","en","pt"].every(l=>estPl(`reto_${k}_${l}`)==="APPROVED")?"":"pend"}">${["es","en","pt"].every(l=>estPl(`reto_${k}_${l}`)==="APPROVED")?"aprobada":"en revisión"}</span></label>`).join("")}
   <div class="vistaEnv" id="vistaEnv"></div>
   <button class="btn" data-acc="envioOk" style="width:100%;margin-top:10px"><i class="fa-solid fa-paper-plane"></i> Enviar a los ${lista.length} a la vez</button></div>`;
   document.body.appendChild(d);pintarVista()}
-function pintarVista(){const t=document.querySelector('input[name=tipoEnv]:checked')?.value,v=$("vistaEnv");if(!v)return;if(!t){v.innerHTML="";return}
-  const h=S.envLista[0],x=variablesDe(h).map(p=>p.text),l=lengua(h);
+function pintarVista(){let t=document.querySelector('input[name=tipoEnv]:checked')?.value,v=$("vistaEnv");if(!v)return;if(!t){v.innerHTML="";return}
+  const h=S.envLista[0];if(t==="auto")t=plantillaDe(h).tipo;const x=variablesDe(h).map(p=>p.text),l=lengua(h);
   const cuerpo=t==="bienvenida"?({es:`Hola ${x[0]}, ${x[1]}\n\nSabemos que tienes una reserva en BAHÍA 79 APARTASUITE ${x[2]}. Te saludamos de RETO COFFEE ☕, la cafetería de Bahía 79.\n\n${x[3]}`,en:`Hi ${x[0]}, ${x[1]}\n\nWe know you have a reservation at BAHÍA 79 APARTASUITE ${x[2]}. Greetings from RETO COFFEE ☕, the coffee shop at Bahía 79.\n\n${x[3]}`,pt:`Olá ${x[0]}, ${x[1]}\n\nSabemos que você tem uma reserva no BAHÍA 79 APARTASUITE ${x[2]}. Te saudamos da RETO COFFEE ☕, a cafeteria do Bahía 79.\n\n${x[3]}`})[l]
    :({es:`Hola ${x[0]}, ${x[1]}\n\nTe escribimos de nuevo de RETO COFFEE ☕, la cafetería de Bahía 79. Esperamos que estés disfrutando tu estadía en BAHÍA 79 APARTASUITE ${x[2]}.\n\n${x[3]}`,en:`Hi ${x[0]}, ${x[1]}\n\nRETO COFFEE ☕ here again, the coffee shop at Bahía 79. We hope you're enjoying your stay at BAHÍA 79 APARTASUITE ${x[2]}.\n\n${x[3]}`,pt:`Olá ${x[0]}, ${x[1]}\n\nA RETO COFFEE ☕ de novo, a cafeteria do Bahía 79. Esperamos que esteja aproveitando sua estadia no BAHÍA 79 APARTASUITE ${x[2]}.\n\n${x[3]}`})[l];
   v.innerHTML=`<label>Así le llega a ${esc(h.completo||h.n)}</label><div class="burbuja">${esc(cuerpo)}\n\n…\n\n<b>[ Ver la carta ]  [ Quiero pedir ]</b></div>`}
 async function enviarPlantilla(lista,tipo){
-  const plan=lista.map(h=>({h,p:plantillaDe(h,tipo)})),ok=plan.filter(x=>estPl(x.p.nombre)==="APPROVED"),fuera=plan.length-ok.length;
-  if(!ok.length)return toast(`La plantilla de ${TIPOS[tipo]} aún no está aprobada por Meta`);
-  if(!confirm(`¿Enviar ${TIPOS[tipo]} a ${ok.length} huésped${ok.length>1?"es":""} a la vez?${fuera?`\n\n(${fuera} en un idioma sin plantilla aprobada: no se envían)`:""}`))return;
+  const auto=tipo==="auto";const plan=lista.map(h=>({h,p:plantillaDe(h,auto?"":tipo)})),ok=plan.filter(x=>estPl(x.p.nombre)==="APPROVED"),fuera=plan.length-ok.length;
+  if(!ok.length)return toast(auto?"Las plantillas aún no están aprobadas por Meta":`La plantilla de ${TIPOS[tipo]} aún no está aprobada por Meta`);
+  const nb=ok.filter(x=>x.p.tipo==="bienvenida").length;if(!confirm(`¿Enviar ${auto?`${nb} bienvenida y ${ok.length-nb} remarketing (total ${ok.length})`:TIPOS[tipo]+" a "+ok.length} ${auto?"":` huésped${ok.length>1?"es":""}`} a la vez?${fuera?`\n\n(${fuera} en un idioma sin plantilla aprobada: no se envían)`:""}`))return;
   toast(`Enviando a ${ok.length}…`);let bien=0,mal=0,ult="";
   const uno=async x=>{try{const res=await fn("enviar",{tel:x.h.tel,nombre:x.h.completo||x.h.n,texto:x.p.tipo,plantilla:{nombre:x.p.nombre,idioma:x.p.idioma,componentes:[{type:"body",parameters:variablesDe(x.h)}]}});res.ok?(bien++,S.selH.delete(x.h.tel)):(mal++,ult=res.error||"")}catch(e){mal++;ult=e.message}};
   for(let i=0;i<ok.length;i+=10)await Promise.all(ok.slice(i,i+10).map(uno)); // en simultáneo, de a 10

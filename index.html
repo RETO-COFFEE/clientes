@@ -784,15 +784,17 @@ function vigentes(){const fin=sumaDias(HOY,4);return Object.values(porTel).filte
 // Llegaron desde el último viernes y siguen en el hotel (también los que salen hoy, que aún pueden desayunar)
 function desdeViernes(){return Object.values(porTel).filter(h=>h.tel&&h.ing&&h.sale&&h.ing>=VIERNES&&h.ing<=HOY&&h.sale>HOY)}
 function enHotel(){return Object.values(porTel).filter(h=>h.tel&&h.ing&&h.sale&&h.ing<=HOY&&h.sale>HOY)}
+var ESCRITOS=new Set();
+function yaEscrito(h){return ESCRITOS.has(h.tel)||historial(h.tel).length>0}
 function grupos(){
-  const V=vigentes(), nuevo=V.filter(h=>!historial(h.tel).length), rec=V.filter(h=>historial(h.tel).length);
+  const V=vigentes(), nuevo=V.filter(h=>!yaEscrito(h)), rec=V.filter(yaEscrito);
   return {nuevo,rec,salen:V.filter(h=>h.sale===MANANA),viernes:desdeViernes(),hotel:enHotel()};
 }
 function pintarMensajes(){
   const g=grupos();
   const card=(k,ic,t,lista,txt)=>`<div class="aud"><div class="t"><i><svg class="ic"><use href="#${ic}"/></svg></i>${t}</div>
     <b class="n">${lista.length}</b><p>${txt}</p>
-    <button class="cap ${k==="nuevo"?"color":"sec"}" data-empezar="${k}" ${lista.length?"":"disabled"}>Empezar envío</button></div>`;
+    <button class="cap ${k==="nuevo"?"color":"sec"}" data-empezar="${k}" ${lista.length?"":"disabled"}>Enviar campaña</button></div>`;
   $("audiencias").innerHTML=card("nuevo","i-chispa","Mensaje nuevo",g.nuevo,"Huéspedes y llegadas de los próximos días a los que nunca les hemos escrito. Va la Opción 1.")
     +card("rec","i-repite","Remarketing",g.rec,`Todos los que ya recibieron mensaje, también los de hoy${g.rec.filter(h=>estado(h).tipo===0).length?` (${g.rec.filter(h=>estado(h).tipo===0).length} ya escritos hoy)`:""}. Va el recordatorio con el saludo de la hora.`)
     +card("hotel","i-repite","Todo el hotel",g.hotel,"Todos los huéspedes que están hoy en el hotel (sin los que ya salieron hoy), sin importar si ya les escribimos. Ofrece el desayuno de mañana.")
@@ -808,13 +810,52 @@ function pintarMensajes(){
 }
 $("navidad").addEventListener("click",e=>{if(e.target.closest("[data-empezar]"))empezar(vigentes().map(h=>h.tel),"Mensaje de Navidad",3)});
 $("audiencias").addEventListener("click",e=>{const b=e.target.closest("[data-empezar]");if(!b)return;const g=grupos()[b.dataset.empezar];
-  empezar(g.map(h=>h.tel),{nuevo:"Mensaje nuevo",rec:"Remarketing",salen:"Salen mañana",viernes:"Desde el viernes",hotel:"Todo el hotel"}[b.dataset.empezar])});
+  campTipo=0;campana.listo=false;empezar(g.map(h=>h.tel),{nuevo:"Mensaje nuevo",rec:"Remarketing",salen:"Salen mañana",viernes:"Desde el viernes",hotel:"Todo el hotel"}[b.dataset.empezar])});
 function cuentas(){const n=vigentes().filter(h=>estado(h).tipo!==0).length;document.querySelectorAll('[data-c="mensajes"]').forEach(e=>{e.textContent=n;e.hidden=!n});
   document.querySelectorAll('[data-c="huespedes"]').forEach(e=>{const x=DATA.CAL[0]?.noche||0;e.textContent=x;e.hidden=!x})}
 
 // Reproductor: uno por uno, el mensaje ya escrito; al abrir WhatsApp queda marcado y pasa al siguiente
 let cola=[],pos=0,titulo="",enviadosCola=0,tipoCola=0;
-function empezar(tels,t,tc=0){tipoCola=tc;cola=tels.filter(x=>porTel[x]);pos=0;enviadosCola=0;titulo=t;if(!cola.length)return toast("No hay a quién escribir");$("modal").classList.add("on");paso()}
+function empezar(tels,t,tc=0){campTipo=0;campana.listo=false;tipoCola=tc;cola=tels.filter(x=>porTel[x]);pos=0;enviadosCola=0;titulo=t;if(!cola.length)return toast("No hay a quién escribir");$("modal").classList.add("on");campana()}
+// ---------- Campaña por la API oficial de WhatsApp (sale desde el 300 635 0364, todos a la vez) ----------
+const FN_WA=()=>window.__SB.url+"/functions/v1/wa-reto";
+let PLANT_EST=null,campTipo=0;
+async function cargarEscritos(){try{const r=await fetch(window.__SB.url+"/rest/v1/rpc/wa_leer",{method:"POST",headers:{apikey:window.__SB.key,Authorization:"Bearer "+window.__SB.key,"Content-Type":"application/json"},body:JSON.stringify({p_codigo:window.__SB.codigo})});const d=await r.json();ESCRITOS=new Set((d.contactos||[]).map(c=>c.tel))}catch(e){}}
+
+async function cargarPlantillas(){try{const r=await fetch(FN_WA()+"/plantillas",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({codigo:window.__SB.codigo})});const j=await r.json();PLANT_EST=Object.fromEntries((j.plantillas||[]).map(p=>[p.name,p.status]))}catch(e){PLANT_EST={}}}
+const LANG_API={es:"es",en:"en",pt:"pt_BR"};
+const lenguaH=h=>LANG_API[h.lang]?h.lang:"es";
+const tipoDe=h=>campTipo||(yaEscrito(h)?2:1);
+const nombrePl=(tipo,h)=>`reto_${tipo===2?"remarketing":"bienvenida"}_${lenguaH(h)}`;
+function varsDe(h){const l=lenguaH(h),fr=franja(),v=variante(h),limpio=x=>String(x).replace(/\s*\n+\s*/g," ").replace(/ {4,}/g,"   ").trim();
+  return [h.n||String(h.completo||"").split(" ")[0]||"cliente",GANCHO[fr.k][l][v],rango(h,l)||({es:"en estos días",en:"these days",pt:"nestes dias"})[l],OFERTA[fr.k][l](h)].map(x=>({type:"text",text:limpio(x)}))}
+async function campana(){
+  if(!campana.listo){$("player").innerHTML=`<p class="nota">Revisando a quién ya le escribimos…</p>`;await Promise.all([PLANT_EST===null?cargarPlantillas():0,cargarEscritos()]);campana.listo=true}
+  const lista=cola.map(t=>porTel[t]),n1=lista.filter(h=>tipoDe(h)===1).length,n2=lista.length-n1;
+  const listos=lista.filter(h=>PLANT_EST[nombrePl(tipoDe(h),h)]==="APPROVED").length,h0=lista[0];
+  const est=k=>["es","en","pt"].every(l=>PLANT_EST[`reto_${k}_${l}`]==="APPROVED")?"aprobada":"en revisión de Meta";
+  $("player").innerHTML=`<button class="cerrar" data-cerrarp aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button>
+    <div><span class="nota">Campaña · ${esc(titulo)}</span><h3 id="pTit" style="margin:4px 0 0">${lista.length} cliente${lista.length===1?"":"s"}</h3></div>
+    <span class="chip neutro">${franja().ic} ${franja().t}</span>
+    <div class="tipo" role="group" aria-label="Mensaje"><button data-camp="0" class="${campTipo===0?"on":""}">Automático</button><button data-camp="1" class="${campTipo===1?"on":""}">Mensaje nuevo</button><button data-camp="2" class="${campTipo===2?"on":""}">Remarketing</button></div>
+    <p class="nota">${campTipo===0?`<b>${n1} nuevos</b> → mensaje nuevo · <b>${n2} ya escritos</b> → remarketing.`:campTipo===1?"Todos reciben el mensaje nuevo.":"Todos reciben el remarketing."} Cada uno en su idioma, con su nombre, sus fechas y el saludo de la hora.<br>Mensaje nuevo: ${est("bienvenida")} · Remarketing: ${est("remarketing")}</p>
+    <span class="nota">Así le llega a ${esc(h0.completo||h0.n)}:</span>
+    <pre>${esc(texto(tipoDe(h0),lenguaH(h0),h0))}</pre>
+    <div class="acc"><button class="cap wa" data-campenv ${listos?"":"disabled"}>Enviar campaña a ${listos}</button></div>
+    <p class="nota">${listos<lista.length?`${lista.length-listos} sin plantilla aprobada todavía: no se envían. `:""}Sale desde el WhatsApp de RETO a todos a la vez y Sara atiende las respuestas en BE bot. Cada mensaje tiene costo de Meta.</p>`;
+}
+async function enviarCampana(btn){
+  const lista=cola.map(t=>porTel[t]).filter(h=>PLANT_EST[nombrePl(tipoDe(h),h)]==="APPROVED");if(!lista.length)return;
+  if(!confirm(`¿Enviar la campaña a ${lista.length} cliente${lista.length===1?"":"s"} ahora?`))return;
+  btn.disabled=true;btn.textContent="Enviando…";let bien=0,mal=0,ult="";
+  const uno=async h=>{const tipo=tipoDe(h);try{const r=await fetch(FN_WA()+"/enviar",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({codigo:window.__SB.codigo,tel:h.tel,nombre:h.completo||h.n,texto:tipo===2?"remarketing":"bienvenida",plantilla:{nombre:nombrePl(tipo,h),idioma:LANG_API[lenguaH(h)],componentes:[{type:"body",parameters:varsDe(h)}]}})});const j=await r.json().catch(()=>({}));if(r.ok&&j.ok){bien++;registrar(h.tel,tipo)}else{mal++;ult=j.error||""}}catch(e){mal++;ult=e.message}};
+  for(let i=0;i<lista.length;i+=10)await Promise.all(lista.slice(i,i+10).map(uno));
+  lista.forEach(h=>ESCRITOS.add(h.tel));if(typeof pintarMensajes==="function")pintarMensajes();
+  $("player").innerHTML=`<button class="cerrar" data-cerrarp aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button>
+    <div class="fin"><span class="ok"><svg class="ic"><use href="#i-check"/></svg></span><h3 id="pTit">¡Campaña enviada!</h3>
+    <p class="nota">${bien} enviado${bien===1?"":"s"}${mal?` · ${mal} con error${ult?": "+esc(ult):""}`:""}. Las respuestas llegan a BE bot.</p>
+    <a class="cap sec" href="bot/#inbox" style="text-decoration:none">Abrir BE bot</a><button class="cap pri" data-cerrarp>Terminar</button></div>`;
+}
 function paso(tipoForzado){
   if(pos>=cola.length){$("player").innerHTML=`<button class="cerrar" data-cerrarp aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button>
       <div class="fin"><span class="ok"><svg class="ic"><use href="#i-check"/></svg></span><h3 id="pTit">¡Listo!</h3>
@@ -836,6 +877,8 @@ function paso(tipoForzado){
 }
 $("player").addEventListener("click",e=>{
   if(e.target.closest("[data-cerrarp]")){$("modal").classList.remove("on");sel.clear();refrescar();return}
+  const cp=e.target.closest("[data-camp]");if(cp){campTipo=+cp.dataset.camp;campana();return}
+  const ce=e.target.closest("[data-campenv]");if(ce){enviarCampana(ce);return}
   const t=e.target.closest("[data-tipo]");if(t){paso(+t.dataset.tipo);return}
   if(e.target.closest("[data-saltar]")){pos++;paso();return}
   if(e.target.closest("[data-atras]")){if(pos>0)pos--;paso();return}
@@ -903,6 +946,7 @@ function pintarHistorial(){
 }
 
 function refrescar(){cuentas();ir(location.hash.slice(1)||"resumen")}
+cargarEscritos().then(()=>{try{cuentas();if((location.hash.slice(1)||"")==="mensajes")pintarMensajes()}catch(e){}});
 const act=DATA.act||"";document.querySelectorAll(".actCorta").forEach(e=>e.textContent=act);$("pieAct").textContent="Actualizado "+act;
 
 (function(){const a=$("avisoAct");if(!a)return;
