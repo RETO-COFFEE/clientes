@@ -363,8 +363,7 @@ main{padding:30px 34px 70px;min-width:0}
     <button class="nv" data-ir="resumen"><svg class="ic"><use href="#i-casa"/></svg>Resumen</button>
     <button class="nv" data-ir="huespedes"><svg class="ic"><use href="#i-gente"/></svg>Huéspedes<span class="cuenta" data-c="huespedes"></span></button>
     <button class="nv" data-ir="mensajes"><svg class="ic"><use href="#i-msj"/></svg>Mensajes<span class="cuenta" data-c="mensajes"></span></button>
-    <button class="nv" data-ir="chats"><svg class="ic"><use href="#i-bot"/></svg>Chats<span class="cuenta" data-c="chats"></span></button>
-    <a class="nv nv-be" href="bot/#inbox"><span class="be-ic">BE</span>BE bot<small class="be-sub">Chats, pedidos y huéspedes</small></a>
+    <button class="nv" data-ir="chats"><span class="be-ic">BE</span>BE bot<span class="cuenta" data-c="chats"></span></button>
     <button class="nv" data-ir="metricas"><svg class="ic"><use href="#i-graf"/></svg>Métricas</button>
     <button class="nv" data-ir="bot"><svg class="ic"><use href="#i-bot"/></svg>Bot</button>
     <button class="nv" data-ir="integraciones"><svg class="ic"><use href="#i-enchufe"/></svg>Integraciones</button>
@@ -480,7 +479,6 @@ main{padding:30px 34px 70px;min-width:0}
     <section class="vista" id="v-mas">
       <div class="cab"><div><small>RETO COFFEE</small><h1>Más</h1></div></div>
       <div class="mas">
-        <a href="bot/#inbox" style="text-decoration:none;color:inherit"><button tabindex="-1"><span class="be-ic">BE</span><span>BE bot<small>Chats, pedidos y enviar a huéspedes de Bahía 79</small></span></button></a>
         <button data-ir="metricas"><svg class="ic"><use href="#i-graf"/></svg><span>Métricas<small>Mensajes enviados y respuestas</small></span></button>
         <button data-ir="bot"><svg class="ic"><use href="#i-bot"/></svg><span>Bot de respuestas<small>Conectado · modo prueba</small></span></button>
         <button data-ir="integraciones"><svg class="ic"><use href="#i-enchufe"/></svg><span>Integraciones<small>LobbyPMS, WhatsApp, Loggro, Meta</small></span></button>
@@ -501,7 +499,7 @@ main{padding:30px 34px 70px;min-width:0}
   <button data-ir="resumen"><svg class="ic"><use href="#i-casa"/></svg>Resumen</button>
   <button data-ir="huespedes"><svg class="ic"><use href="#i-gente"/></svg>Huéspedes</button>
   <button data-ir="mensajes"><svg class="ic"><use href="#i-msj"/></svg>Mensajes<span class="cuenta" data-c="mensajes"></span></button>
-  <button data-ir="chats"><svg class="ic"><use href="#i-bot"/></svg>Chats<span class="cuenta" data-c="chats"></span></button>
+  <button data-ir="chats"><span class="be-ic" style="width:22px;height:22px;margin:0 auto">BE</span>BE bot<span class="cuenta" data-c="chats"></span></button>
   <button data-ir="mas"><svg class="ic"><use href="#i-mas"/></svg>Más</button>
 </nav>
 
@@ -670,7 +668,7 @@ DATA.R.forEach(r=>{if(r.tel&&!porTel[r.tel])porTel[r.tel]={n:r.n.split(" ")[0],c
 
 // ---------- Navegación ----------
 const VISTAS=["resumen","huespedes","mensajes","chats","metricas","bot","integraciones","historial","mas"];
-function ir(v){
+function ir(v){if(v==="chats"){location.href="bot/#inbox";return}
   if(!VISTAS.includes(v)) v="resumen";
   VISTAS.forEach(x=>$("v-"+x).classList.toggle("on",x===v));
   document.querySelectorAll("[data-ir]").forEach(b=>b.classList.toggle("on",b.dataset.ir===v&&!b.classList.contains("cap")));
