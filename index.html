@@ -841,7 +841,7 @@ async function campana(){
     <p class="nota">${campTipo===0?`<b>${n1} nuevos</b> → mensaje nuevo · <b>${n2} ya escritos</b> → remarketing.`:campTipo===1?"Todos reciben el mensaje nuevo.":"Todos reciben el remarketing."} Cada uno en su idioma, con su nombre, sus fechas y el saludo de la hora.<br>Mensaje nuevo: ${est("bienvenida")} · Remarketing: ${est("remarketing")}</p>
     <span class="nota">Así le llega a ${esc(h0.completo||h0.n)}:</span>
     <pre>${esc(texto(tipoDe(h0),lenguaH(h0),h0))}</pre>
-    <div class="acc"><button class="cap wa" data-campenv ${listos?"":"disabled"}>${listos?`Enviar campaña a ${listos}`:`⏳ ${lista.length} listos · esperando que Meta apruebe`}</button></div>
+    <div class="acc"><button class="cap wa" data-campenv ${listos?"":"disabled"}>${listos?`Enviar campaña a ${listos}`:`⏳ ${lista.length} listos · esperando que Meta apruebe`}</button><button class="cap sec" data-unoxuno>Enviar uno por uno (otro celular)</button></div>
     <p class="nota">${!listos?`Los ${lista.length} ya están seleccionados. Meta está revisando las plantillas (minutos a 1 día); apenas las apruebe, este botón se activa solo. `:listos<lista.length?`${lista.length-listos} en un idioma sin plantilla aprobada todavía: no se envían. `:""}Sale desde el WhatsApp de RETO a todos a la vez y Sara atiende las respuestas en BE bot. Cada mensaje tiene costo de Meta.</p>`;
 }
 async function enviarCampana(btn){
@@ -861,7 +861,7 @@ function paso(tipoForzado){
       <div class="fin"><span class="ok"><svg class="ic"><use href="#i-check"/></svg></span><h3 id="pTit">¡Listo!</h3>
       <p class="nota">${enviadosCola} mensaje${enviadosCola===1?"":"s"} enviado${enviadosCola===1?"":"s"} · ${cola.length-enviadosCola} saltado${cola.length-enviadosCola===1?"":"s"}</p>
       ${cola.length?`<button class="cap sec" data-atras>‹ Volver al último</button>`:""}<button class="cap pri" data-cerrarp>Terminar</button></div>`;return}
-  const h=porTel[cola[pos]], s=estado(h), tipo=tipoForzado||tipoCola||(historial(h.tel).length?2:1), txt=MSG[tipo][h.lang](h);
+  const h=porTel[cola[pos]], s=estado(h), tipo=tipoForzado||tipoCola||(yaEscrito(h)?2:1), txt=MSG[tipo][h.lang](h);
   $("player").innerHTML=`<button class="cerrar" data-cerrarp aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button>
     <div><span class="nota">${esc(titulo)} · ${pos+1} de ${cola.length}</span><div class="prog" style="margin-top:8px"><i style="width:${pos/cola.length*100}%"></i></div></div>
     <div class="quien"><span class="av">${esc(iniciales(h.completo))}</span>
@@ -870,7 +870,8 @@ function paso(tipoForzado){
     <span class="chip neutro">${franja().ic} ${franja().t}</span>
     <div class="tipo" role="group" aria-label="Mensaje">${tipoCola===3?`<button data-tipo="3" class="${tipo===3?"on":""}">Navidad</button>`:""}<button data-tipo="1" class="${tipo===1?"on":""}">Mensaje nuevo</button><button data-tipo="2" class="${tipo===2?"on":""}">Remarketing</button></div>
     <pre>${esc(txt)}</pre>
-    <div class="acc"><a class="cap wa" id="abrirWa" target="_blank" rel="noopener" data-tipo-env="${tipo}" href="https://api.whatsapp.com/send?phone=${h.tel}&text=${encodeURIComponent(txt)}">Abrir en WhatsApp</a>
+    <div class="acc"><a class="cap wa" id="abrirWa" target="_blank" rel="noopener" data-tipo-env="${tipo}" href="https://wa.me/${h.tel}?text=${encodeURIComponent(txt)}">Abrir en WhatsApp</a>
+      <button class="cap sec" data-copiarmsg>Copiar mensaje</button>
       <button class="cap sec" data-saltar>Saltar</button></div>
     ${pos>0?`<button class="cap sec chica" data-atras>‹ Anterior: ${esc(porTel[cola[pos-1]].completo||porTel[cola[pos-1]].n)}</button>`:""}
     <p class="nota">Al volver de WhatsApp, el siguiente ya está listo.</p>`;
@@ -878,6 +879,8 @@ function paso(tipoForzado){
 $("player").addEventListener("click",e=>{
   if(e.target.closest("[data-cerrarp]")){$("modal").classList.remove("on");sel.clear();refrescar();return}
   const cp=e.target.closest("[data-camp]");if(cp){campTipo=+cp.dataset.camp;campana();return}
+  if(e.target.closest("[data-unoxuno]")){pos=0;paso();return}
+  const cm=e.target.closest("[data-copiarmsg]");if(cm){navigator.clipboard.writeText(document.querySelector("#player pre").innerText).then(()=>{cm.textContent="✓ Copiado";toast("Mensaje copiado: pégalo en el chat")});return}
   const ce=e.target.closest("[data-campenv]");if(ce){enviarCampana(ce);return}
   const t=e.target.closest("[data-tipo]");if(t){paso(+t.dataset.tipo);return}
   if(e.target.closest("[data-saltar]")){pos++;paso();return}
