@@ -799,7 +799,7 @@ function pintarMensajes(){
     +card("viernes","i-chispa",`Llegaron desde el viernes ${fecha(VIERNES)}`,g.viernes,"Todos los que ingresaron desde el viernes y siguen en el hotel (sin los que ya salieron hoy). Recordatorio del servicio de desayuno.")
     +card("salen","i-sale","Salen mañana",g.salen,"Última oportunidad de desayuno: escríbeles hoy.");
   const nv=vigentes();
-  $("navidad").hidden=hoyReal()>"2026-12-25";
+  $("navidad").style.display="none"; // Navidad deshabilitada (29-dic): la clase .navidad usa display:flex y le ganaba a hidden
   $("navidad").innerHTML=`<div><b>🎄 Mensaje de Navidad</b><p>Para todos los clientes vigentes (${nv.length}): los que están en el hotel y los que llegan en los próximos días.</p></div><button class="btnNav" data-empezar="navidad" ${nv.length?"":"disabled"}>Mensaje de Navidad para enviar a los clientes</button>`;
   const fr=franja(),A={n:"Ana",hab:"18",ing:HOY,sale:MANANA,tel:"0"};
   $("franja").innerHTML=`<span class="fric">${fr.ic}</span><div><small>Ahora los mensajes salen con el tono de</small><b>${fr.t}</b><small>${fr.r} · cambia solo según la hora del celular</small></div>`

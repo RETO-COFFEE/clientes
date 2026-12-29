@@ -107,10 +107,13 @@ h1{font-size:22px;margin:0 0 4px}.sub{color:var(--m);margin:0 0 18px;font-size:1
 .ped ul{list-style:none;padding:0;margin:8px 0;border-top:1px dashed #e5e7eb}.ped li{display:flex;gap:6px;padding:6px 0;border-bottom:1px dashed #e5e7eb;font-size:13.5px}.ped li span{margin-left:auto;white-space:nowrap}
 .ped .total{display:flex;justify-content:space-between}.pacc{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.kpi{padding:12px 14px}.kpi small{color:#6b7280}.kpi b{display:block;font-size:22px;margin-top:4px}
+.barraenv{position:sticky;bottom:12px;margin-top:14px;display:flex;align-items:center;gap:10px;background:#111827;color:#fff;padding:10px 14px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.2);z-index:20}.barraenv b{margin-right:auto}.barraenv[hidden]{display:none}
+.etapa{padding:12px 14px}.vistaEnv .burbuja{max-height:220px;overflow:auto;font-size:12.5px}
+.selh{width:18px;height:18px;accent-color:#EA5228;cursor:pointer}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:200;padding:16px}
 .modal .caja{width:100%;max-width:420px;padding:18px}.modal label{display:block;font-size:12.5px;font-weight:700;margin:10px 0 4px}
-.modal input:not([type=checkbox]),.modal textarea{width:100%;padding:9px 12px;border:1px solid var(--l);border-radius:8px;font:inherit;box-sizing:border-box}
-.modal .chk{display:flex;gap:8px;align-items:center;font-weight:600}
+.modal input:not([type=checkbox]):not([type=radio]),.modal textarea{width:100%;padding:9px 12px;border:1px solid var(--l);border-radius:8px;font:inherit;box-sizing:border-box}
+.modal .chk{display:flex;gap:8px;align-items:center;font-weight:600;flex-wrap:wrap;font-size:13.5px}
 .burbuja{background:#d9fdd3;border-radius:10px;padding:8px 11px;font-size:13.5px;margin-top:6px;white-space:pre-wrap}
 .tog{width:48px;height:28px;border-radius:14px;background:#ccc;position:relative;flex:none}.tog i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.15s}
 .tog.on{background:var(--n)}.tog.on i{left:23px}
@@ -288,32 +291,115 @@ function abrirNuevo(){if($("nuevo"))return;const d=document.createElement("div")
   <label>Mensaje</label><textarea id="nTxt" rows="3" placeholder="Hola, te escribimos de RETO Coffee…"></textarea>
   <label class="chk"><input type="checkbox" id="nBot"> Que Sara siga atendiendo este chat cuando responda</label>
   <button class="btn" data-acc="nuevoEnviar" style="width:100%;margin-top:10px">Enviar</button></div>`;document.body.appendChild(d);$("nTel").focus()}
-const PLANT={es:["reto_huesped_es","es"],en:["reto_huesped_en","en"],pt:["reto_huesped_pt","pt_BR"]};
+// Textos de los mensajes del sistema de clientes (mismas franjas y ofertas).
+const MES_L={es:["","enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],
+  en:["","January","February","March","April","May","June","July","August","September","October","November","December"],
+  pt:["","janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"]};
+function rango(h,l){
+  if(!h.ing||!h.sale) return "";
+  const d1=+h.ing.slice(8),m1=+h.ing.slice(5,7),d2=+h.sale.slice(8),m2=+h.sale.slice(5,7),M=MES_L[l];
+  if(l==="en") return m1===m2?`from ${M[m1]} ${d1} to ${d2}`:`from ${M[m1]} ${d1} to ${M[m2]} ${d2}`;
+  if(l==="pt") return m1===m2?`de ${d1} a ${d2} de ${M[m1]}`:`de ${d1} de ${M[m1]} a ${d2} de ${M[m2]}`;
+  return m1===m2?`del ${d1} al ${d2} de ${M[m1]}`:`del ${d1} de ${M[m1]} al ${d2} de ${M[m2]}`;
+}
+const hab=(h,l)=>h.hab?` (${h.hab})`:"";
+const FRANJAS=[
+ {k:"desayuno",d:5,h:11,ic:"☀️",t:"Hora del desayuno",r:"5:00 a. m. – 10:59 a. m."},
+ {k:"almuerzo",d:11,h:14,ic:"🥪",t:"Hora del almuerzo",r:"11:00 a. m. – 1:59 p. m."},
+ {k:"tarde",d:14,h:19,ic:"🍰",t:"Hora de la merienda",r:"2:00 p. m. – 6:59 p. m."},
+ {k:"cena",d:19,h:22,ic:"🌆",t:"Hora de la cena",r:"7:00 p. m. – 9:59 p. m."},
+ {k:"noche",d:22,h:29,ic:"🌙",t:"Ya cerramos · desayuno de mañana",r:"10:00 p. m. – 4:59 a. m."}];
+function franja(dt=new Date()){let x=dt.getHours();if(x<5)x+=24;return FRANJAS.find(f=>x>=f.d&&x<f.h)||FRANJAS[4]}
+const GANCHO={
+ desayuno:{es:["¡buenos días! ☀️ ¿Ya desayunaste?","¡buen día! ☕ El café ya está recién hecho.","¡feliz mañana! 🍳 Hoy deja el desayuno en nuestras manos."],
+  en:["good morning! ☀️ Had breakfast yet?","good morning! ☕ The coffee is freshly brewed.","happy morning! 🍳 Leave breakfast in our hands today."],
+  pt:["bom dia! ☀️ Já tomou café da manhã?","bom dia! ☕ O café acabou de sair.","que manhã boa! 🍳 Hoje deixa o café da manhã com a gente."]},
+ almuerzo:{es:["¿ya pensaste qué almorzar? 🥪","¡llegó la hora del almuerzo! 🍽️","¿hambre de mediodía? 😋 Tenemos algo rico para ti."],
+  en:["thinking about lunch yet? 🥪","it's lunchtime! 🍽️","hungry at noon? 😋 We've got something tasty for you."],
+  pt:["já pensou no almoço? 🥪","chegou a hora do almoço! 🍽️","bateu a fome do meio-dia? 😋 Temos algo gostoso pra você."]},
+ tarde:{es:["¿un cafecito para la tarde? ☕","la tarde pide algo rico 🍰","¿una pausa con buen café? ☕✨"],
+  en:["how about an afternoon coffee? ☕","the afternoon calls for something tasty 🍰","time for a coffee break? ☕✨"],
+  pt:["que tal um cafezinho à tarde? ☕","a tarde pede algo gostoso 🍰","hora de uma pausa com um bom café? ☕✨"]},
+ cena:{es:["¿ya pensaste qué cenar? 🌆","¡llegó la hora de la cena! 🍔","¿antojo de algo rico esta noche? 😋"],
+  en:["thinking about dinner yet? 🌆","it's dinner time! 🍔","craving something tasty tonight? 😋"],
+  pt:["já pensou no jantar? 🌆","chegou a hora do jantar! 🍔","vontade de algo gostoso hoje à noite? 😋"]},
+ cierre:{es:["¡todavía estás a tiempo! ⏰","cerramos a las 2:00 p. m., ¿alcanzas a pedir? ⏰","último llamado del día ☕"],
+  en:["there's still time! ⏰","we close at 2:00 p.m., still time to order ⏰","last call of the day ☕"],
+  pt:["ainda dá tempo! ⏰","fechamos às 14h, ainda dá pra pedir ⏰","última chamada do dia ☕"]},
+ noche:{es:["¿ya sabes qué vas a desayunar mañana? ☀️","¡que no se te haga tarde para disfrutar tu RETO! ☕ Mañana te espera un buen desayuno.","anticípate y deja listo el desayuno de mañana 🥐"],
+  en:["do you know what you're having for breakfast tomorrow? ☀️","don't miss your RETO! ☕ A good breakfast is waiting for you tomorrow.","plan ahead and get tomorrow's breakfast ready 🥐"],
+  pt:["já sabe o que vai tomar no café da manhã de amanhã? ☀️","não deixe para depois o seu RETO! ☕ Amanhã te espera um bom café da manhã.","antecipe-se e deixe pronto o café da manhã de amanhã 🥐"]}};
+const OFERTA={
+ desayuno:{es:h=>`Te llevamos el desayuno a tu habitación${hab(h)} o te esperamos en nuestro punto físico para tener el gusto de atenderte.`,
+  en:h=>`We bring breakfast to your room${hab(h)} or we look forward to welcoming you at our coffee shop.`,
+  pt:h=>`Levamos o café da manhã até o seu quarto${hab(h)} ou te esperamos no nosso espaço físico para ter o prazer de te atender.`},
+ almuerzo:{es:h=>`Nuestras especialidades de la casa para el almuerzo: Pollo Teriyaki RETO, Hamburguesa RETO y Sándwich de pollo y trufa. Te los llevamos a tu habitación${hab(h)} o te esperamos en nuestro punto físico.`,
+  en:h=>`Our house specialties for lunch: RETO Teriyaki Chicken, RETO Burger and Chicken & Truffle Sandwich. We bring them to your room${hab(h)} or we look forward to welcoming you at our coffee shop.`,
+  pt:h=>`Nossas especialidades da casa para o almoço: Frango Teriyaki RETO, Hambúrguer RETO e Sanduíche de frango com trufa. Levamos até o seu quarto${hab(h)} ou te esperamos no nosso espaço físico.`},
+ tarde:{es:h=>`Para la merienda: café de especialidad, jugos naturales y algo rico para acompañar. Te lo llevamos a tu habitación${hab(h)} o te esperamos en nuestro punto físico.`,
+  en:h=>`For your afternoon snack: specialty coffee, natural juices and something tasty on the side. We bring it to your room${hab(h)} or we look forward to welcoming you at our coffee shop.`,
+  pt:h=>`Para o lanche da tarde: café especial, sucos naturais e algo gostoso pra acompanhar. Levamos até o seu quarto${hab(h)} ou te esperamos no nosso espaço físico.`},
+ cena:{es:h=>`Para la cena: Steak Philly, Sándwich de pollo y trufa, Hamburguesa RETO, jugos naturales y sodas. Te lo llevamos a tu habitación${hab(h)} o te esperamos en nuestro punto físico hasta las 10:00 p. m.`,
+  en:h=>`For dinner: Philly Steak, Chicken & Truffle Sandwich, RETO Burger, natural juices and sodas. We bring it to your room${hab(h)} or we look forward to welcoming you at our coffee shop until 10:00 p.m.`,
+  pt:h=>`Para o jantar: Steak Philly, Sanduíche de frango com trufa, Hambúrguer RETO, sucos naturais e refrigerantes. Levamos até o seu quarto${hab(h)} ou te esperamos no nosso espaço físico até as 22h.`},
+ cierre:{es:h=>`Hasta las 2:00 p. m. te llevamos tu pedido a la habitación${hab(h)} o te esperamos en nuestro punto físico. Y si prefieres, deja agendado el desayuno de mañana.`,
+  en:h=>`Until 2:00 p.m. we bring your order to your room${hab(h)} or welcome you at our coffee shop. You can also book tomorrow's breakfast now.`,
+  pt:h=>`Até as 14h levamos o seu pedido até o quarto${hab(h)} ou te esperamos no nosso espaço físico. Se preferir, já deixe agendado o café da manhã de amanhã.`},
+ noche:{es:h=>`Agenda hoy el desayuno de mañana y te lo llevamos a tu habitación${hab(h)} a la hora que elijas, o te esperamos en nuestro punto físico desde las 6:00 a. m.`,
+  en:h=>`Book tomorrow's breakfast today and we'll bring it to your room${hab(h)} at the time you choose, or welcome you at our coffee shop from 6:00 a.m.`,
+  pt:h=>`Agende hoje o café da manhã de amanhã e levamos até o seu quarto${hab(h)} no horário que você escolher, ou te esperamos no nosso espaço físico a partir das 6h.`}};
+
+const IDIOMA={es:"es",en:"en",pt:"pt_BR"};
+function lengua(h){return IDIOMA[h.lang]?h.lang:"es"}
+const TIPOS={bienvenida:"Bienvenida",remarketing:"Remarketing"};
+const yaEscrito=h=>S.contactos.some(c=>c.tel===h.tel);
+function plantillaDe(h,tipo){tipo=tipo||(yaEscrito(h)?"remarketing":"bienvenida");return {tipo,nombre:`reto_${tipo}_${lengua(h)}`,idioma:IDIOMA[lengua(h)]}}
+function variablesDe(h){let sv=0;for(const ch of String(h.tel||h.n))sv=(sv*31+ch.charCodeAt(0))%997;const l=lengua(h),f=franja(),v=(sv+Math.floor(Date.now()/864e5))%3,limpio=t=>String(t).replace(/\s*\n+\s*/g," ").replace(/ {4,}/g,"   ").trim();
+  const r=rango(h,l)||({es:"en estos días",en:"these days",pt:"nestes dias"})[l];
+  return [primerNombre(h),GANCHO[f.k][l][v],r,OFERTA[f.k][l](h)].map(x=>({type:"text",text:limpio(x)}))}
 function hoyCO(){return new Date().toLocaleDateString("en-CA",{timeZone:"America/Bogota"})}
 function grupoH(h,hoy){const ing=h.ing||"",sal=h.sale||"";if(ing<=hoy&&sal>=hoy)return "ahora";if(ing>hoy){const d=Math.round((new Date(ing+"T12:00")-new Date(hoy+"T12:00"))/864e5);return d<=1?"pronto":d<=7?"semana":null}return null}
 function primerNombre(h){return String(h.n||h.completo||"").trim().split(/\s+/)[0]||"cliente"}
+function estPl(n){const p=(S.plantillas||[]).find(x=>x.name===n);return p?p.status:"…"}
 V.huespedes=async()=>{if(S.H===undefined){$("main").innerHTML='<h1>Huéspedes de Bahía 79</h1><div class="card vacio">Cargando huéspedes de LobbyPMS…</div>';return}
   if(S.H===null){$("main").innerHTML='<h1>Huéspedes de Bahía 79</h1><div class="card vacio">No se pudo leer la lista de huéspedes.</div>';return}
-  if(S.plantillas===null||S.plantillas===undefined){S.plantillas=[];fn("plantillas",{}).then(r=>{S.plantillas=r.plantillas||[];if(S.ver==="huespedes")V.huespedes()}).catch(()=>{})}
-  const hoy=hoyCO(),G={ahora:[],pronto:[],semana:[]};S.H.forEach(h=>{const g=grupoH(h,hoy);if(g&&h.tel)G[g].push(h)});
-  const est=n=>{const p=(S.plantillas||[]).find(x=>x.name===n);return p?p.status:"…"};
-  const listo=["es","en","pt"].every(l=>est(PLANT[l][0])==="APPROVED");
-  const fila=h=>{const c=S.contactos.find(x=>x.tel===h.tel),ab=c&&abierta(c);return `<tr><td><b>${esc(h.completo||h.n)}</b><br><small>${telVer(h.tel)} · ${String(h.lang||"es").toUpperCase()}</small></td><td>${h.hab?"Hab. "+esc(h.hab):"—"}</td><td class="ocultar">${esc(h.ing||"")} → ${esc(h.sale||"")}</td>
-    <td>${c?`<span class="est ${ab?"":"off"}">${ab?"Chat abierto":"Ya escribió"}</span>`:'<span class="est pend">Sin contacto</span>'}</td>
-    <td style="white-space:nowrap">${c?`<button class="btn sec chica" data-abrir="${esc(h.tel)}"><i class="fa-brands fa-whatsapp"></i> Chat</button>`:""} <button class="btn chica" data-plh="${esc(h.tel)}">Enviar</button></td></tr>`};
-  const bloque=(k,t,sub)=>`<div class="card" style="margin-top:14px"><div class="pcab" style="padding:12px 14px"><div><b>${t} · ${G[k].length}</b><br><small style="color:#6b7280">${sub}</small></div>${G[k].length?`<button class="btn" data-plg="${k}"><i class="fa-solid fa-paper-plane"></i> Enviar a todos (${G[k].length})</button>`:""}</div>
-    <table class="tabla"><thead><tr><th>Huésped</th><th>Habitación</th><th class="ocultar">Fechas</th><th>WhatsApp</th><th></th></tr></thead><tbody>${G[k].map(fila).join("")||'<tr><td colspan="5" class="vacio">Nadie por ahora.</td></tr>'}</tbody></table></div>`;
-  $("main").innerHTML=`<h1>Huéspedes de Bahía 79</h1><p class="sub">Lista de LobbyPMS${S.hoyLobby?` (actualizada ${esc(S.hoyLobby)})`:""}. Cada envío sale desde el WhatsApp de RETO con la plantilla en su idioma, y Sara atiende la respuesta.</p>
-  <div class="card" style="padding:12px 14px"><b>Plantillas en Meta</b> <span style="margin-left:6px">${["es","en","pt"].map(l=>`<span class="est ${est(PLANT[l][0])==="APPROVED"?"":"pend"}" style="margin-right:6px">${l.toUpperCase()}: ${({APPROVED:"aprobada",PENDING:"en revisión",REJECTED:"rechazada"})[est(PLANT[l][0])]||est(PLANT[l][0])}</span>`).join("")}</span>
-  <p class="sub" style="margin:8px 0 0">${listo?"Listas para enviar. Cada mensaje de plantilla tiene un costo de Meta.":"Meta tiene que aprobar las plantillas antes de poder enviar (suele tardar de minutos a unas horas)."}</p></div>
-  ${bloque("ahora","En Bahía 79 ahora","Ya hicieron check-in y siguen hospedados")}${bloque("pronto","Llegan hoy o mañana","Reservas que entran pronto")}${bloque("semana","Próximos 7 días","Para escribirles antes de llegar")}`};
-async function enviarPlantilla(lista){
-  const pend=lista.filter(h=>!PLANT[h.lang||"es"]||(S.plantillas||[]).find(x=>x.name===PLANT[h.lang||"es"][0])?.status!=="APPROVED");
-  if(pend.length===lista.length)return toast("Las plantillas aún no están aprobadas por Meta");
-  const ok=lista.filter(h=>!pend.includes(h));
-  if(!confirm(`Enviar el mensaje de RETO a ${ok.length} huésped${ok.length>1?"es":""}?\n\n${ok.slice(0,12).map(h=>"• "+(h.completo||h.n)+(h.hab?" · hab "+h.hab:"")).join("\n")}${ok.length>12?"\n…":""}${pend.length?`\n\n(${pend.length} sin plantilla aprobada en su idioma: no se envían)`:""}`))return;
-  let bien=0,mal=0,ult="";for(const h of ok){const [n,id]=PLANT[h.lang||"es"];try{const r=await fn("enviar",{tel:h.tel,nombre:h.completo||h.n,plantilla:{nombre:n,idioma:id,componentes:[{type:"body",parameters:[{type:"text",text:primerNombre(h)}]}]}});r.ok?bien++:(mal++,ult=r.error||"")}catch(e){mal++;ult=e.message}}
-  toast(`${bien} enviados${mal?` · ${mal} con error${ult?": "+ult:""}`:""}`);await cargar();V.huespedes()}
+  if(!S.plCargando){S.plCargando=true;fn("plantillas",{}).then(r=>{S.plantillas=r.plantillas||[];if(S.ver==="huespedes")V.huespedes()}).catch(()=>{})}
+  S.selH=S.selH||new Set();const hoy=hoyCO(),G={ahora:[],pronto:[],semana:[]};S.H.forEach(h=>{const g=grupoH(h,hoy);if(g&&h.tel)G[g].push(h)});
+  const f=franja(),chip=(t,n)=>`<span class="est ${estPl(n)==="APPROVED"?"":"pend"}" style="margin-right:6px">${t}: ${({APPROVED:"aprobada",PENDING:"en revisión",REJECTED:"rechazada"})[estPl(n)]||estPl(n)}</span>`;
+  const fila=h=>{const c=S.contactos.find(x=>x.tel===h.tel),pl=plantillaDe(h);return `<tr><td style="width:34px"><input type="checkbox" class="selh" data-selh="${esc(h.tel)}" ${S.selH.has(h.tel)?"checked":""}></td><td><b>${esc(h.completo||h.n)}</b><br><small>${telVer(h.tel)} · ${lengua(h).toUpperCase()}</small></td><td>${h.hab?"Hab. "+esc(h.hab):"—"}</td><td class="ocultar">${esc(h.ing||"")} → ${esc(h.sale||"")}</td>
+    <td>${c?`<span class="est off">Ya escrito · recibe remarketing</span>`:'<span class="est pend">Nuevo · recibe bienvenida</span>'}</td><td>${c?`<button class="btn sec chica" data-abrir="${esc(h.tel)}"><i class="fa-brands fa-whatsapp"></i> Chat</button>`:""}</td></tr>`};
+  const bloque=(k,t,sub)=>{const nuevos=G[k].filter(h=>!S.contactos.some(c=>c.tel===h.tel)).length;return `<div class="card" style="margin-top:14px"><div class="pcab" style="padding:12px 14px;gap:10px;flex-wrap:wrap"><div><b>${t} · ${G[k].length}</b><br><small style="color:#6b7280">${sub}</small></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">${nuevos?`<button class="btn sec chica" data-selg="${k}|nuevos">Marcar los ${nuevos} nuevos</button>`:""}${G[k].length?`<button class="btn sec chica" data-selg="${k}|todos">Marcar todos</button>`:""}</div></div>
+    <table class="tabla"><thead><tr><th></th><th>Huésped</th><th>Habitación</th><th class="ocultar">Fechas</th><th>Mensaje</th><th></th></tr></thead><tbody>${G[k].map(fila).join("")||'<tr><td colspan="6" class="vacio">Nadie por ahora.</td></tr>'}</tbody></table></div>`};
+  const n=S.selH.size,todos=[...G.ahora,...G.pronto,...G.semana],nuevosT=todos.filter(h=>!yaEscrito(h)),escritosT=todos.filter(yaEscrito);
+  const etapa=(ic,t,lista,clave,sub)=>`<div class="card kpi etapa"><small>${ic} ${t}</small><b>${lista.length}</b><span class="sub" style="display:block;margin:2px 0 8px">${sub}</span>${lista.length?`<button class="btn chica" data-envg="${clave}"><i class="fa-solid fa-paper-plane"></i> Enviar plantilla</button>`:""}</div>`;
+  $("main").innerHTML=`<h1>Huéspedes de Bahía 79</h1>
+  <div class="kpis" style="margin-bottom:14px">${etapa("🆕","Clientes nuevos",nuevosT,"nuevos","Aún no les hemos escrito")}${etapa("🔁","Ya escritos",escritosT,"escritos","Para remarketing")}${etapa("🏨","En Bahía 79 ahora",G.ahora,"ahora","Hospedados hoy")}</div><p class="sub">Lista de LobbyPMS${S.hoyLobby?` (actualizada ${esc(S.hoyLobby)})`:""}. Marca a quiénes escribir: a los nuevos les llega la <b>bienvenida</b> y a los que ya escribimos, el <b>remarketing</b>, con el saludo de la hora (${f.ic} ${esc(f.t)}) y el botón de la carta. Sara atiende la respuesta.</p>
+  <div class="card" style="padding:12px 14px"><b>Plantillas en Meta</b><div style="margin-top:6px">${chip("Bienvenida ES","reto_bienvenida_es")}${chip("EN","reto_bienvenida_en")}${chip("PT","reto_bienvenida_pt")}</div><div style="margin-top:6px">${chip("Remarketing ES","reto_remarketing_es")}${chip("EN","reto_remarketing_en")}${chip("PT","reto_remarketing_pt")}</div>
+  <p class="sub" style="margin:8px 0 0">Meta las aprueba en minutos u horas. Cada mensaje de plantilla tiene un costo de Meta.</p></div>
+  ${bloque("ahora","En Bahía 79 ahora","Ya hicieron check-in y siguen hospedados")}${bloque("pronto","Llegan hoy o mañana","Reservas que entran pronto")}${bloque("semana","Próximos 7 días","Para escribirles antes de llegar")}
+  <div class="barraenv" ${n?"":"hidden"}><b>${n} seleccionado${n>1?"s":""}</b><button class="btn sec chica" data-acc="selLimpiar">Quitar</button><button class="btn" data-acc="enviarSel"><i class="fa-solid fa-paper-plane"></i> Enviar plantilla a ${n}</button></div>`};
+function abrirEnvio(lista,sugerido){if(!lista.length)return toast("No hay huéspedes con teléfono en esa lista");$("envio")?.remove();S.envLista=lista;
+  const d=document.createElement("div");d.id="envio";d.className="modal";const b=lista.filter(h=>!yaEscrito(h)).length;
+  d.innerHTML=`<div class="card caja"><div class="pcab"><b>Enviar plantilla a ${lista.length} huésped${lista.length>1?"es":""}</b><button class="btn sec chica" data-acc="envioCerrar"><i class="fa-solid fa-xmark"></i></button></div>
+  <p class="sub" style="margin:6px 0 10px">${b} nuevos · ${lista.length-b} ya escritos. Cada uno lo recibe en su idioma, con su nombre, sus fechas y el saludo de la hora (${franja().ic} ${esc(franja().t)}).</p>
+  <label>¿Qué mensaje?</label>${Object.entries(TIPOS).map(([k,t])=>`<label class="chk"><input type="radio" name="tipoEnv" value="${k}" ${k===sugerido?"checked":""}> ${t} <small style="font-weight:500;color:#6b7280">${k==="bienvenida"?"· “Sabemos que tienes una reserva…”":"· “Te escribimos de nuevo…”"}</small> <span class="est ${["es","en","pt"].every(l=>estPl(`reto_${k}_${l}`)==="APPROVED")?"":"pend"}">${["es","en","pt"].every(l=>estPl(`reto_${k}_${l}`)==="APPROVED")?"aprobada":"en revisión"}</span></label>`).join("")}
+  <div class="vistaEnv" id="vistaEnv"></div>
+  <button class="btn" data-acc="envioOk" style="width:100%;margin-top:10px"><i class="fa-solid fa-paper-plane"></i> Enviar a los ${lista.length} a la vez</button></div>`;
+  document.body.appendChild(d);pintarVista()}
+function pintarVista(){const t=document.querySelector('input[name=tipoEnv]:checked')?.value,v=$("vistaEnv");if(!v)return;if(!t){v.innerHTML="";return}
+  const h=S.envLista[0],x=variablesDe(h).map(p=>p.text),l=lengua(h);
+  const cuerpo=t==="bienvenida"?({es:`Hola ${x[0]}, ${x[1]}\n\nSabemos que tienes una reserva en BAHÍA 79 APARTASUITE ${x[2]}. Te saludamos de RETO COFFEE ☕, la cafetería de Bahía 79.\n\n${x[3]}`,en:`Hi ${x[0]}, ${x[1]}\n\nWe know you have a reservation at BAHÍA 79 APARTASUITE ${x[2]}. Greetings from RETO COFFEE ☕, the coffee shop at Bahía 79.\n\n${x[3]}`,pt:`Olá ${x[0]}, ${x[1]}\n\nSabemos que você tem uma reserva no BAHÍA 79 APARTASUITE ${x[2]}. Te saudamos da RETO COFFEE ☕, a cafeteria do Bahía 79.\n\n${x[3]}`})[l]
+   :({es:`Hola ${x[0]}, ${x[1]}\n\nTe escribimos de nuevo de RETO COFFEE ☕, la cafetería de Bahía 79. Esperamos que estés disfrutando tu estadía en BAHÍA 79 APARTASUITE ${x[2]}.\n\n${x[3]}`,en:`Hi ${x[0]}, ${x[1]}\n\nRETO COFFEE ☕ here again, the coffee shop at Bahía 79. We hope you're enjoying your stay at BAHÍA 79 APARTASUITE ${x[2]}.\n\n${x[3]}`,pt:`Olá ${x[0]}, ${x[1]}\n\nA RETO COFFEE ☕ de novo, a cafeteria do Bahía 79. Esperamos que esteja aproveitando sua estadia no BAHÍA 79 APARTASUITE ${x[2]}.\n\n${x[3]}`})[l];
+  v.innerHTML=`<label>Así le llega a ${esc(h.completo||h.n)}</label><div class="burbuja">${esc(cuerpo)}\n\n…\n\n<b>[ Ver la carta ]  [ Quiero pedir ]</b></div>`}
+async function enviarPlantilla(lista,tipo){
+  const plan=lista.map(h=>({h,p:plantillaDe(h,tipo)})),ok=plan.filter(x=>estPl(x.p.nombre)==="APPROVED"),fuera=plan.length-ok.length;
+  if(!ok.length)return toast(`La plantilla de ${TIPOS[tipo]} aún no está aprobada por Meta`);
+  if(!confirm(`¿Enviar ${TIPOS[tipo]} a ${ok.length} huésped${ok.length>1?"es":""} a la vez?${fuera?`\n\n(${fuera} en un idioma sin plantilla aprobada: no se envían)`:""}`))return;
+  toast(`Enviando a ${ok.length}…`);let bien=0,mal=0,ult="";
+  const uno=async x=>{try{const res=await fn("enviar",{tel:x.h.tel,nombre:x.h.completo||x.h.n,texto:x.p.tipo,plantilla:{nombre:x.p.nombre,idioma:x.p.idioma,componentes:[{type:"body",parameters:variablesDe(x.h)}]}});res.ok?(bien++,S.selH.delete(x.h.tel)):(mal++,ult=res.error||"")}catch(e){mal++;ult=e.message}};
+  for(let i=0;i<ok.length;i+=10)await Promise.all(ok.slice(i,i+10).map(uno)); // en simultáneo, de a 10
+  $("envio")?.remove();toast(`${bien} enviados${mal?` · ${mal} con error${ult?": "+ult:""}`:""}`);await cargar();V.huespedes()}
 function telVer(t){return /\./.test(t||"")?"Usuario de WhatsApp (sin número visible)":"+"+esc(t)}
 function plata(n){return "$"+Number(n||0).toLocaleString("es-CO")}
 V.pedidos=()=>{const f=S.pedFiltro,act=p=>["nuevo","preparando","listo"].includes(p.estado);
@@ -335,8 +421,9 @@ document.addEventListener("click",async e=>{
   const t=e.target;
   if(t.closest("#burger")){innerWidth<=900?document.body.classList.toggle("abierto"):document.body.classList.toggle("cerrado");return}
   const v=t.closest("[data-ver]");if(v)return ir(v.dataset.ver);
-  const pg=t.closest("[data-plg]");if(pg){const hoy=hoyCO();return enviarPlantilla(S.H.filter(h=>h.tel&&grupoH(h,hoy)===pg.dataset.plg))}
-  const ph=t.closest("[data-plh]");if(ph){return enviarPlantilla(S.H.filter(h=>h.tel===ph.dataset.plh))}
+  const eg=t.closest("[data-envg]");if(eg){const k=eg.dataset.envg,hoy=hoyCO(),todos=S.H.filter(h=>h.tel&&grupoH(h,hoy));const lista=k==="nuevos"?todos.filter(h=>!yaEscrito(h)):k==="escritos"?todos.filter(yaEscrito):todos.filter(h=>grupoH(h,hoy)==="ahora");return abrirEnvio(lista,k==="nuevos"?"bienvenida":k==="escritos"?"remarketing":"")}
+  const sh=t.closest("[data-selh]");if(sh){S.selH=S.selH||new Set();sh.checked?S.selH.add(sh.dataset.selh):S.selH.delete(sh.dataset.selh);return V.huespedes()}
+  const sg=t.closest("[data-selg]");if(sg){const [k,modo]=sg.dataset.selg.split("|"),hoy=hoyCO();S.selH=S.selH||new Set();S.H.filter(h=>h.tel&&grupoH(h,hoy)===k&&(modo==="todos"||!S.contactos.some(c=>c.tel===h.tel))).forEach(h=>S.selH.add(h.tel));return V.huespedes()}
   const pf=t.closest("[data-ped]");if(pf){S.pedFiltro=pf.dataset.ped;return V.pedidos()}
   const pe=t.closest("[data-pest]");if(pe){const [id,es]=pe.dataset.pest.split("|");if(es==="cancelado"&&!confirm("¿Cancelar este pedido?"))return;try{await rpc("wa_pedido_estado",{p_codigo:COD,p_id:+id,p_estado:es});const p=S.pedidos.find(x=>x.id==id);if(p)p.estado=es;V.pedidos();pintarMenu()}catch(err){toast(err.message)}return}
   const md=t.closest("[data-modo]");if(md){S.modo=md.dataset.modo;return V.inbox()}
@@ -348,6 +435,10 @@ document.addEventListener("click",async e=>{
   try{
     if(acc==="volver"){S.sel=null;V.inbox()}
     else if(acc==="nuevoChat"){abrirNuevo()}
+    else if(acc==="selLimpiar"){S.selH=new Set();V.huespedes()}
+    else if(acc==="enviarSel"){const lista=S.H.filter(h=>S.selH.has(h.tel));abrirEnvio(lista,lista.every(yaEscrito)?"remarketing":lista.some(yaEscrito)?"":"bienvenida")}
+    else if(acc==="envioCerrar"){$("envio")?.remove()}
+    else if(acc==="envioOk"){const t=document.querySelector('input[name=tipoEnv]:checked')?.value;if(!t)return toast("Elige qué mensaje enviar");a.disabled=true;await enviarPlantilla(S.envLista,t)}
     else if(acc==="nuevoCerrar"){$("nuevo")?.remove()}
     else if(acc==="nuevoEnviar"){let n=$("nTel").value.replace(/\D/g,"");if(n.length===10)n="57"+n;const txt=$("nTxt").value.trim();
       if(!/^\d{11,15}$/.test(n))return toast("Escribe el número completo, ej. 300 123 4567");if(!txt)return toast("Escribe el mensaje");
@@ -368,7 +459,7 @@ document.addEventListener("click",async e=>{
       let ok=0,mal=0;for(const tel of tels){try{const r=await fn("enviar",{tel,plantilla:{nombre:name,idioma:lang}});r.ok?ok++:mal++}catch(_){mal++}}toast(`${ok} enviados${mal?` · ${mal} con error`:""}`);await cargar()}
   }catch(err){toast(err.message)}finally{a.disabled=false}
 });
-document.addEventListener("change",e=>{if(e.target.id==="plAud")$("plEtq").hidden=e.target.value!=="etq"});
+document.addEventListener("change",e=>{if(e.target.name==="tipoEnv")pintarVista();if(e.target.id==="plAud")$("plEtq").hidden=e.target.value!=="etq"});
 document.addEventListener("input",e=>{if(e.target.id==="busca"){S.busca=e.target.value;S.ver==="contactos"?V.contactos():V.inbox()}});
 document.addEventListener("keydown",e=>{if(e.target.id==="txt"&&e.key==="Enter"&&!e.shiftKey&&innerWidth>900){e.preventDefault();document.querySelector('[data-acc="enviar"]')?.click()}if(e.target.id==="adm1"&&e.key==="Enter")document.querySelector('[data-acc="admin"]')?.click()});
 async function guardarContacto(c){await rpc("wa_contacto_editar",{p_codigo:COD,p_tel:c.tel,p_etiquetas:c.etiquetas||[],p_notas:c.notas||""})}
