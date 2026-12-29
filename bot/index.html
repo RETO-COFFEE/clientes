@@ -107,6 +107,10 @@ h1{font-size:22px;margin:0 0 4px}.sub{color:var(--m);margin:0 0 18px;font-size:1
 .ped ul{list-style:none;padding:0;margin:8px 0;border-top:1px dashed #e5e7eb}.ped li{display:flex;gap:6px;padding:6px 0;border-bottom:1px dashed #e5e7eb;font-size:13.5px}.ped li span{margin-left:auto;white-space:nowrap}
 .ped .total{display:flex;justify-content:space-between}.pacc{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.kpi{padding:12px 14px}.kpi small{color:#6b7280}.kpi b{display:block;font-size:22px;margin-top:4px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:200;padding:16px}
+.modal .caja{width:100%;max-width:420px;padding:18px}.modal label{display:block;font-size:12.5px;font-weight:700;margin:10px 0 4px}
+.modal input:not([type=checkbox]),.modal textarea{width:100%;padding:9px 12px;border:1px solid var(--l);border-radius:8px;font:inherit;box-sizing:border-box}
+.modal .chk{display:flex;gap:8px;align-items:center;font-weight:600}
 .burbuja{background:#d9fdd3;border-radius:10px;padding:8px 11px;font-size:13.5px;margin-top:6px;white-space:pre-wrap}
 .tog{width:48px;height:28px;border-radius:14px;background:#ccc;position:relative;flex:none}.tog i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.15s}
 .tog.on{background:var(--n)}.tog.on i{left:23px}
@@ -212,7 +216,7 @@ V.inbox=()=>{
   const ms=c?msgsDe(c.tel):[];let dia="";
   $("main").innerHTML=`${S.prueba?'<div class="aviso"><b>Modo prueba:</b> Sara y los envíos solo funcionan con los números de prueba (Ajustes).</div>':""}
   <div class="inbox ${c?"abierto":""}">
-   <section class="c1"><div class="fila1"><div class="seg">${[["todos","Todos"],["bot","Bot"],["humano","Humano"]].map(([k,t])=>`<button data-modo="${k}" class="${S.modo===k?"on":""}">${t}</button>`).join("")}</div><i class="fa-solid fa-filter"></i></div>
+   <section class="c1"><div class="fila1"><div class="seg">${[["todos","Todos"],["bot","Bot"],["humano","Humano"]].map(([k,t])=>`<button data-modo="${k}" class="${S.modo===k?"on":""}">${t}</button>`).join("")}</div><button class="btn chica" data-acc="nuevoChat" title="Escribir a un número"><i class="fa-solid fa-pen-to-square"></i> Nuevo</button></div>
     <div class="buscar"><input id="busca" placeholder="Buscar" value="${esc(S.busca)}"></div>
     <div class="chats">${lista.length?lista.map(x=>{const u=msgsDe(x.tel).at(-1);return `<button data-tel="${esc(x.tel)}" class="${S.sel===x.tel?"on":""}"><span class="av">${esc(ini(x))}<em><i class="fa-brands fa-whatsapp"></i></em></span><div><b>${x.atencion?'<i class="fa-solid fa-triangle-exclamation" style="color:#ef4444;margin-right:4px" title="Necesita atención"></i>':""}${esc(nombre(x))}</b><small>${u?(u.dir==="out"?(u.origen==="bot"?"🤖 ":"Tú: "):"")+esc(u.texto||""):""}</small></div><time>${u?hora(u.creado):""}${x.no_leidos?`<i>${x.no_leidos}</i>`:""}</time></button>`}).join(""):'<div class="vacio">Sin conversaciones aquí.</div>'}</div></section>
    <section class="c2">${!c?'<div class="vacio" style="margin:auto">Elige una conversación.</div>':`
@@ -277,6 +281,13 @@ function avisar(){const ids=S.pedidos.filter(p=>p.estado==="nuevo").map(p=>p.id)
   toast(nuevos.length>1?`${nuevos.length} pedidos nuevos`:"🔔 Pedido nuevo de WhatsApp");document.title="🔔 Pedido nuevo · BE bot";setTimeout(()=>document.title="BE bot · RETO Coffee",8000)}
 const MODO={recoger:"Para recoger",habitacion:"A la habitación",mesa:"En mesa",domicilio:"Domicilio"},TIPO={pedido:"Pedido",reserva:"Reserva de mesa",modificar:"Cambio de pedido",queja:"Queja"};
 const SIG={nuevo:["preparando","Empezar"],preparando:["listo","Listo"],listo:["entregado","Entregado"]};
+function abrirNuevo(){if($("nuevo"))return;const d=document.createElement("div");d.id="nuevo";d.className="modal";
+  d.innerHTML=`<div class="card caja"><div class="pcab"><b>Escribir a un número</b><button class="btn sec chica" data-acc="nuevoCerrar"><i class="fa-solid fa-xmark"></i></button></div>
+  <p class="sub" style="margin:6px 0 12px">WhatsApp solo deja escribirle a quien le haya escrito a RETO en las últimas 24 h. Si no, hace falta una plantilla (Mensajes masivos).</p>
+  <label>Número</label><input id="nTel" inputmode="tel" placeholder="300 123 4567">
+  <label>Mensaje</label><textarea id="nTxt" rows="3" placeholder="Hola, te escribimos de RETO Coffee…"></textarea>
+  <label class="chk"><input type="checkbox" id="nBot"> Que Sara siga atendiendo este chat cuando responda</label>
+  <button class="btn" data-acc="nuevoEnviar" style="width:100%;margin-top:10px">Enviar</button></div>`;document.body.appendChild(d);$("nTel").focus()}
 function telVer(t){return /\./.test(t||"")?"Usuario de WhatsApp (sin número visible)":"+"+esc(t)}
 function plata(n){return "$"+Number(n||0).toLocaleString("es-CO")}
 V.pedidos=()=>{const f=S.pedFiltro,act=p=>["nuevo","preparando","listo"].includes(p.estado);
@@ -308,6 +319,13 @@ document.addEventListener("click",async e=>{
   const a=t.closest("[data-acc]");if(!a)return;const acc=a.dataset.acc,c=S.contactos.find(x=>x.tel===S.sel);
   try{
     if(acc==="volver"){S.sel=null;V.inbox()}
+    else if(acc==="nuevoChat"){abrirNuevo()}
+    else if(acc==="nuevoCerrar"){$("nuevo")?.remove()}
+    else if(acc==="nuevoEnviar"){let n=$("nTel").value.replace(/\D/g,"");if(n.length===10)n="57"+n;const txt=$("nTxt").value.trim();
+      if(!/^\d{11,15}$/.test(n))return toast("Escribe el número completo, ej. 300 123 4567");if(!txt)return toast("Escribe el mensaje");
+      const conBot=$("nBot").checked;a.disabled=true;const r=await fn("enviar",{tel:n,texto:txt,nuevo:true,bot_activo:conBot});
+      if(!r.ok){toast(r.error||"No salió");a.disabled=false;return}
+      $("nuevo").remove();toast(conBot?"Enviado · Sara atiende este chat":"Enviado");await cargar();S.sel=n;S.modo="todos";V.inbox()}
     else if(acc==="atendido"){await rpc("wa_atendido",{p_codigo:COD,p_tel:c.tel});c.atencion=null;V.inbox()}
     else if(acc==="bot"){await fn("bot",{tel:c.tel,activo:!c.bot_activo});c.bot_activo=!c.bot_activo;toast(c.bot_activo?"Sara vuelve a responder":"Bot en pausa: respondes tú");V.inbox()}
     else if(acc==="enviar"){const txt=$("txt").value.trim();if(!txt)return;a.disabled=true;const r=await fn("enviar",{tel:c.tel,texto:txt});$("txt").value="";if(!r.ok)toast("No salió: "+(r.error||""));c.bot_activo=false;await cargar();V.inbox()}
