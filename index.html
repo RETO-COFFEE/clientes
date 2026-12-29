@@ -794,7 +794,8 @@ function pintarMensajes(){
   const g=grupos();
   const card=(k,ic,t,lista,txt)=>`<div class="aud"><div class="t"><i><svg class="ic"><use href="#${ic}"/></svg></i>${t}</div>
     <b class="n">${lista.length}</b><p>${txt}</p>
-    <button class="cap ${k==="nuevo"?"color":"sec"}" data-empezar="${k}" ${lista.length?"":"disabled"}>Enviar campaña</button></div>`;
+    <button class="cap ${k==="nuevo"?"color":"sec"}" data-empezar="${k}" ${lista.length?"":"disabled"}>Enviar campaña</button>
+    <button class="cap sec" style="margin-top:8px" data-empezar="${k}" data-uno1 ${lista.length?"":"disabled"}>📱 Uno por uno desde este celular</button></div>`;
   $("audiencias").innerHTML=card("nuevo","i-chispa","Mensaje nuevo",g.nuevo,"Huéspedes y llegadas de los próximos días a los que nunca les hemos escrito. Va la Opción 1.")
     +card("rec","i-repite","Remarketing",g.rec,`Todos los que ya recibieron mensaje, también los de hoy${g.rec.filter(h=>estado(h).tipo===0).length?` (${g.rec.filter(h=>estado(h).tipo===0).length} ya escritos hoy)`:""}. Va el recordatorio con el saludo de la hora.`)
     +card("hotel","i-repite","Todo el hotel",g.hotel,"Todos los huéspedes que están hoy en el hotel (sin los que ya salieron hoy), sin importar si ya les escribimos. Ofrece el desayuno de mañana.")
@@ -810,7 +811,9 @@ function pintarMensajes(){
 }
 $("navidad").addEventListener("click",e=>{if(e.target.closest("[data-empezar]"))empezar(vigentes().map(h=>h.tel),"Mensaje de Navidad",3)});
 $("audiencias").addEventListener("click",e=>{const b=e.target.closest("[data-empezar]");if(!b)return;const g=grupos()[b.dataset.empezar];
-  campTipo=0;campana.listo=false;empezar(g.map(h=>h.tel),{nuevo:"Mensaje nuevo",rec:"Remarketing",salen:"Salen mañana",viernes:"Desde el viernes",hotel:"Todo el hotel"}[b.dataset.empezar])});
+  const tt={nuevo:"Mensaje nuevo",rec:"Remarketing",salen:"Salen mañana",viernes:"Desde el viernes",hotel:"Todo el hotel"}[b.dataset.empezar];
+  if(b.hasAttribute("data-uno1")){cola=g.map(h=>h.tel).filter(x=>porTel[x]);if(!cola.length)return toast("No hay a quién escribir");tipoCola=0;pos=0;enviadosCola=0;titulo=tt;$("modal").classList.add("on");paso();return}
+  campTipo=0;campana.listo=false;empezar(g.map(h=>h.tel),tt)});
 function cuentas(){const n=vigentes().filter(h=>estado(h).tipo!==0).length;document.querySelectorAll('[data-c="mensajes"]').forEach(e=>{e.textContent=n;e.hidden=!n});
   document.querySelectorAll('[data-c="huespedes"]').forEach(e=>{const x=DATA.CAL[0]?.noche||0;e.textContent=x;e.hidden=!x})}
 
@@ -841,7 +844,7 @@ async function campana(){
     <p class="nota">${campTipo===0?`<b>${n1} nuevos</b> → mensaje nuevo · <b>${n2} ya escritos</b> → remarketing.`:campTipo===1?"Todos reciben el mensaje nuevo.":"Todos reciben el remarketing."} Cada uno en su idioma, con su nombre, sus fechas y el saludo de la hora.<br>Mensaje nuevo: ${est("bienvenida")} · Remarketing: ${est("remarketing")}</p>
     <span class="nota">Así le llega a ${esc(h0.completo||h0.n)}:</span>
     <pre>${esc(texto(tipoDe(h0),lenguaH(h0),h0))}</pre>
-    <div class="acc"><button class="cap wa" data-campenv ${listos?"":"disabled"}>${listos?`Enviar campaña a ${listos}`:`⏳ ${lista.length} listos · esperando que Meta apruebe`}</button><button class="cap sec" data-unoxuno>Enviar uno por uno (otro celular)</button></div>
+    <div class="acc"><button class="cap wa" data-campenv ${listos?"":"disabled"}>${listos?`Enviar campaña a ${listos}`:`⏳ ${lista.length} listos · esperando que Meta apruebe`}</button><button class="cap sec" data-unoxuno>📱 Uno por uno desde este celular</button></div>
     <p class="nota">${!listos?`Los ${lista.length} ya están seleccionados. Meta está revisando las plantillas (minutos a 1 día); apenas las apruebe, este botón se activa solo. `:listos<lista.length?`${lista.length-listos} en un idioma sin plantilla aprobada todavía: no se envían. `:""}Sale desde el WhatsApp de RETO a todos a la vez y Sara atiende las respuestas en BE bot. Cada mensaje tiene costo de Meta.</p>`;
 }
 async function enviarCampana(btn){
