@@ -457,7 +457,7 @@ main{padding:30px 34px 70px;min-width:0}
     <!-- BOT -->
     <section class="vista" id="v-bot">
       <div class="cab"><div><small>WhatsApp de RETO COFFEE</small><h1>Bot de respuestas</h1></div></div>
-      <div class="estado-bot"><span class="luz"></span><div><b>Conectado · modo prueba</b><p>El 300 635 0364 ya está en la API oficial de WhatsApp. Sara responde solo a los números de prueba; las conversaciones se ven y se responden en <a data-ir="chats" href="#chats">Chats</a>.</p></div></div>
+      <div class="estado-bot"><span class="luz"></span><div><b>Conectado · atendiendo</b><p>El 300 635 0364 está en la API oficial de WhatsApp. Sara atiende a todos los clientes; las conversaciones, los pedidos y los huéspedes se ven en <a href="bot/#inbox">BE bot</a>.</p></div></div>
       <div class="tarjeta"><h2>Cómo va a funcionar</h2><p>Responde solo, 24 horas, y pasa a una persona cuando no entiende.</p>
         <div class="flujo">
           <div><b>El huésped escribe</b>Contesta el mensaje o escribe por su cuenta.</div>
@@ -480,7 +480,7 @@ main{padding:30px 34px 70px;min-width:0}
       <div class="cab"><div><small>RETO COFFEE</small><h1>Más</h1></div></div>
       <div class="mas">
         <button data-ir="metricas"><svg class="ic"><use href="#i-graf"/></svg><span>Métricas<small>Mensajes enviados y respuestas</small></span></button>
-        <button data-ir="bot"><svg class="ic"><use href="#i-bot"/></svg><span>Bot de respuestas<small>Conectado · modo prueba</small></span></button>
+        <button data-ir="bot"><svg class="ic"><use href="#i-bot"/></svg><span>Bot de respuestas<small>Conectado · atendiendo</small></span></button>
         <button data-ir="integraciones"><svg class="ic"><use href="#i-enchufe"/></svg><span>Integraciones<small>LobbyPMS, WhatsApp, Loggro, Meta</small></span></button>
         <button data-ir="historial"><svg class="ic"><use href="#i-reloj"/></svg><span>Historial<small>Mensajes enviados por día</small></span></button>
       </div>
@@ -880,7 +880,7 @@ function pintarBot(){
 const INTEG=[
   ["LobbyPMS","#2F6FB3","LP","on","Conectado","Reservas, habitaciones y teléfonos de Bahía 79. Solo lectura.","Se actualiza a las 7:00 a. m. y 6:00 p. m."],
   ["WhatsApp · envío manual","#25D366","WA","on","Activo","Mensajes ya escritos que se abren en WhatsApp desde Mensajes.","Funciona hoy desde el celular de RETO."],
-  ["WhatsApp Business API","#25D366","API","on","Conectado · modo prueba","Número 300 635 0364 en la API oficial de Meta (portafolio RETO Coffee). Chats y bot Sara en la pestaña Chats.","Falta: publicar la app de Meta y el método de pago para plantillas."],
+  ["WhatsApp Business API","#25D366","API","on","Conectado · atendiendo","Número 300 635 0364 en la API oficial de Meta (portafolio RETO Coffee). Chats, pedidos y Sara en BE bot.","Falta: publicar la app de Meta y el método de pago para plantillas."],
   ["Meta Business","#0866FF","M","proc","Sin verificar","Portafolio retocoffeecol con datos de RETO COFFEE y NIT.","Falta: verificación del negocio (con Andrés)."],
   ["Carta y pedidos","#4A1F23","R","on","Conectado","retocoffee.netlify.app/pedir: entra directo al menú (las 3 puertas quedan solo para Instagram).","Va en todos los mensajes."],
   ["Loggro","#E25C2B","LG","off","Pendiente","Ventas y comandas de RETO.","Falta: cruzar ventas con huéspedes para medir pedidos."],
