@@ -227,7 +227,7 @@ V.inbox=()=>{
   if(foco==="txt"&&$("txt")){const t=$("txt");t.focus();t.setSelectionRange(t.value.length,t.value.length)}
   if(foco==="busca"&&$("busca")){const t=$("busca");t.focus();t.setSelectionRange(t.value.length,t.value.length)}
 };
-function perfil(c){const h=S.huesp[c.tel];return `<div class="perfil"><span class="av grande">${esc(ini(c))}</span><h3>${esc(nombre(c))}</h3><p class="tel">+${esc(c.tel)}</p>
+function perfil(c){const h=S.huesp[c.tel];return `<div class="perfil"><span class="av grande">${esc(ini(c))}</span><h3>${esc(nombre(c))}</h3><p class="tel">${telVer(c.tel)}</p>
   <dl><dt>Huésped</dt><dd>${h?"Bahía 79":"No"}</dd>${h?`<dt>Habitación</dt><dd>${esc(h.hab||"—")}</dd><dt>Llega</dt><dd>${esc(h.ing||"—")}</dd><dt>Sale</dt><dd>${esc(h.sale||"—")}</dd>`:""}
   <dt>Bot</dt><dd>${c.bot_activo?"Activo":"En pausa"}</dd><dt>Ventana 24 h</dt><dd>${abierta(c)?"Abierta":"Cerrada"}</dd><dt>Último mensaje</dt><dd>${hace(c.ultimo_entrante)}</dd></dl>
   <h4>Etiquetas (${(c.etiquetas||[]).length}) <a data-acc="etq">Añadir nuevo</a></h4><div class="chips">${(c.etiquetas||[]).map(e=>`<span>${esc(e)}<button data-quitar="${esc(e)}">×</button></span>`).join("")}</div>
@@ -238,7 +238,7 @@ V.contactos=()=>{const q=S.busca.toLowerCase();const filas=S.contactos.filter(c=
   $("main").innerHTML=`<h1>Contactos</h1><p class="sub">${S.contactos.length} contactos que le han escrito al WhatsApp de RETO</p>
   <div class="barra"><input id="busca" placeholder="Buscar nombre, número o etiqueta" value="${esc(S.busca)}" style="flex:1;min-width:200px"></div>
   <div class="card" style="padding:0;overflow:auto"><table class="tabla"><thead><tr><th>Nombre</th><th>Teléfono</th><th class="ocultar">Huésped</th><th>Bot</th><th class="ocultar">Etiquetas</th><th class="ocultar">Último mensaje</th></tr></thead><tbody>
-  ${filas.map(c=>{const h=S.huesp[c.tel];return `<tr data-abrir="${esc(c.tel)}" style="cursor:pointer"><td><b>${esc(nombre(c))}</b></td><td>+${esc(c.tel)}</td><td class="ocultar">${h?"Hab. "+esc(h.hab||"—"):"—"}</td><td><span class="est ${c.bot_activo?"":"off"}">${c.bot_activo?"Activo":"Pausa"}</span></td><td class="ocultar">${(c.etiquetas||[]).map(e=>`<span class="est pend" style="margin-right:4px">${esc(e)}</span>`).join("")}</td><td class="ocultar">${hace(c.ultimo_entrante)}</td></tr>`}).join("")||'<tr><td colspan="6" class="vacio">Aún no hay contactos.</td></tr>'}</tbody></table></div>`;
+  ${filas.map(c=>{const h=S.huesp[c.tel];return `<tr data-abrir="${esc(c.tel)}" style="cursor:pointer"><td><b>${esc(nombre(c))}</b></td><td>${telVer(c.tel)}</td><td class="ocultar">${h?"Hab. "+esc(h.hab||"—"):"—"}</td><td><span class="est ${c.bot_activo?"":"off"}">${c.bot_activo?"Activo":"Pausa"}</span></td><td class="ocultar">${(c.etiquetas||[]).map(e=>`<span class="est pend" style="margin-right:4px">${esc(e)}</span>`).join("")}</td><td class="ocultar">${hace(c.ultimo_entrante)}</td></tr>`}).join("")||'<tr><td colspan="6" class="vacio">Aún no hay contactos.</td></tr>'}</tbody></table></div>`;
   const f=$("busca");if(document.activeElement===document.body&&S.busca){f.focus();f.setSelectionRange(f.value.length,f.value.length)}};
 V.disparadores=()=>{$("main").innerHTML=`<h1>Disparadores IA</h1><p class="sub">Qué hace Sara cuando detecta algo en la conversación.</p><div class="card"><table class="tabla"><thead><tr><th>Cuando el cliente…</th><th>Sara…</th><th>Estado</th></tr></thead><tbody>
   ${[["Escribe 'asesor', 'humano' o 'persona'","Avisa que lo atiende el equipo y se pausa","Activo"],["Escribe por primera vez","Saluda y ofrece recoger, habitación o mesa","Activo"],["Pide la carta o el menú","Envía el link de la carta","Activo"],["Hace un pedido","Arma el resumen con total y pide confirmación","Activo"],["Se queja","Pide disculpas y lo pasa al equipo","Activo"],["Escribe en inglés","Responde en inglés","Activo"]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td><span class="est">${r[2]}</span></td></tr>`).join("")}</tbody></table></div>`};
@@ -277,6 +277,7 @@ function avisar(){const ids=S.pedidos.filter(p=>p.estado==="nuevo").map(p=>p.id)
   toast(nuevos.length>1?`${nuevos.length} pedidos nuevos`:"🔔 Pedido nuevo de WhatsApp");document.title="🔔 Pedido nuevo · BE bot";setTimeout(()=>document.title="BE bot · RETO Coffee",8000)}
 const MODO={recoger:"Para recoger",habitacion:"A la habitación",mesa:"En mesa",domicilio:"Domicilio"},TIPO={pedido:"Pedido",reserva:"Reserva de mesa",modificar:"Cambio de pedido",queja:"Queja"};
 const SIG={nuevo:["preparando","Empezar"],preparando:["listo","Listo"],listo:["entregado","Entregado"]};
+function telVer(t){return /\./.test(t||"")?"Usuario de WhatsApp (sin número visible)":"+"+esc(t)}
 function plata(n){return "$"+Number(n||0).toLocaleString("es-CO")}
 V.pedidos=()=>{const f=S.pedFiltro,act=p=>["nuevo","preparando","listo"].includes(p.estado);
   const lista=S.pedidos.filter(p=>f==="activos"?act(p):f==="hoy"?new Date(p.creado).toDateString()===new Date().toDateString():true);
@@ -286,7 +287,7 @@ V.pedidos=()=>{const f=S.pedFiltro,act=p=>["nuevo","preparando","listo"].include
   <div class="seg" style="margin:14px 0">${[["activos","Por atender"],["hoy","Hoy"],["todos","Últimos 30 días"]].map(([k,t])=>`<button data-ped="${k}" class="${f===k?"on":""}">${t}</button>`).join("")}</div>
   <div class="peds">${lista.map(p=>{const d=p.datos||{},c=S.contactos.find(x=>x.tel===p.tel)||{tel:p.tel},sg=SIG[p.estado];
     return `<div class="card ped ${p.estado}"><div class="pcab"><b>${TIPO[p.tipo]||p.tipo} #${p.id}</b><span class="est ${p.estado==="nuevo"?"pend":p.estado==="entregado"||p.estado==="cancelado"?"off":""}">${p.estado}</span></div>
-    <p class="quien"><i class="fa-solid fa-user"></i> ${esc(d.nombre||nombre(c))} · +${esc(p.tel)} · ${hora(p.creado)}</p>
+    <p class="quien"><i class="fa-solid fa-user"></i> ${esc(d.nombre||nombre(c))} · ${telVer(p.tel)} · ${hora(p.creado)}</p>
     ${p.tipo==="pedido"?`<p><b>${MODO[d.modo]||esc(d.modo||"")}</b>${d.hora?" · "+esc(d.hora):""}${d.habitacion?" · Hab. "+esc(d.habitacion):""}</p>${d.direccion?`<p><i class="fa-solid fa-location-dot"></i> ${esc(d.direccion)}</p>`:""}
       <ul>${(d.items||[]).map(i=>`<li>${esc(i.cantidad)} × ${esc(i.producto)}${i.opciones?` <small>(${esc(i.opciones)})</small>`:""}${i.nota?` <small>· ${esc(i.nota)}</small>`:""}<span>${plata((+i.precio||0)*(+i.cantidad||1))}</span></li>`).join("")}</ul>
       <p class="total">Total <b>${plata(d.total)}</b>${d.modo==="domicilio"?" <small>+ domicilio</small>":""}</p>${d.pago?`<p><i class="fa-solid fa-wallet"></i> ${esc(d.pago)}</p>`:""}${d.nota?`<p><i class="fa-solid fa-note-sticky"></i> ${esc(d.nota)}</p>`:""}`
