@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>BE bot · RETO Coffee</title>
+<link rel="icon" href="be.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+<style>
+:root{--n:#EA5228;--n2:#fdece6;--t:#2b2540;--m:#7b7790;--l:#e5e7eb;--f:#f5f6fa;--ok:#16a34a;--wa:#25D366}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:"Exo 2",system-ui,sans-serif;color:var(--t);background:var(--f)}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,textarea,select{font:inherit;color:inherit}
+.top{position:fixed;top:0;left:0;right:0;height:60px;display:flex;align-items:center;gap:14px;padding:0 18px;background:#fff;border-bottom:1px solid var(--l);z-index:30}
+.burger{font-size:20px;color:#555;padding:6px}
+.logo{display:flex;align-items:center;gap:8px}
+.logo span{width:34px;height:34px;border-radius:8px;background:var(--n);display:grid;place-items:center}
+.logo img{width:22px}
+.logo b{font-size:24px;font-weight:800;letter-spacing:-.5px}
+.marca{display:flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid var(--l);border-radius:8px;font-weight:600;font-size:14px}
+.marca i{width:10px;height:10px;border-radius:50%;background:#4A1F23}
+.top .der{margin-left:auto;display:flex;gap:14px;align-items:center;color:var(--m);font-size:14px}
+.top .der a{color:var(--n);font-weight:700;text-decoration:none}
+.prueba{background:#fff7ed;color:#c2410c;border:1px solid #fed7aa;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700}
+.menu{position:fixed;top:60px;left:0;bottom:0;width:250px;background:#fff;border-right:1px solid var(--l);overflow:auto;z-index:25;transition:transform .2s}
+.menu button{display:flex;gap:12px;align-items:center;width:100%;padding:13px 22px;font-size:15px;text-align:left;color:#3f3a55}
+.menu button i{width:20px;text-align:center;color:#8a86a0}
+.menu button.on,.menu button:hover{background:var(--n2);color:var(--n)}
+.menu button.on i,.menu button:hover i{color:var(--n)}
+.menu .cuenta{margin-left:auto;background:var(--n);color:#fff;border-radius:999px;font-size:11px;font-weight:800;min-width:20px;height:20px;display:grid;place-items:center;padding:0 6px}
+.menu .cuenta[hidden]{display:none}
+main{margin-left:250px;padding:76px 22px 22px;min-height:100%}
+body.cerrado .menu{transform:translateX(-100%)}body.cerrado main{margin-left:0}
+h1{font-size:22px;margin:0 0 4px}.sub{color:var(--m);margin:0 0 18px;font-size:14px}
+.card{background:#fff;border:1px solid var(--l);border-radius:12px;padding:18px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.kpi span{color:var(--m);font-size:13px}.kpi b{display:block;font-size:30px;margin-top:4px}.kpi small{color:var(--ok);font-weight:700}
+.graf{display:flex;align-items:flex-end;gap:6px;height:200px;padding-top:10px}
+.graf div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;height:100%;position:relative}
+.graf i{display:block;border-radius:4px 4px 0 0;background:var(--n);min-height:2px}
+.graf i.b{background:#2b2540}
+.graf small{position:absolute;bottom:-20px;left:0;right:0;text-align:center;font-size:10px;color:var(--m)}
+.leyenda{display:flex;gap:16px;font-size:13px;color:var(--m);margin-top:28px}.leyenda b{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.btn{padding:10px 16px;border-radius:8px;background:var(--n);color:#fff;font-weight:700}
+.btn.sec{background:#fff;color:var(--t);border:1px solid var(--l)}
+.btn:disabled{opacity:.5;cursor:default}
+.vacio{padding:24px;color:var(--m);text-align:center}
+/* Inbox */
+.inbox{display:grid;grid-template-columns:310px minmax(0,1fr) 290px;height:calc(100vh - 98px);background:#fff;border:1px solid var(--l);border-radius:12px;overflow:hidden}
+.inbox>section{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--l)}.inbox>section:last-child{border:0}
+.fila1{display:flex;align-items:center;gap:12px;padding:12px;border-bottom:1px solid var(--l);color:#888}
+.seg{display:flex;flex:1;border:1px solid var(--l);border-radius:8px;overflow:hidden}
+.seg button{flex:1;padding:8px;font-weight:600;font-size:14px}.seg button.on{background:var(--n);color:#fff}
+.buscar{padding:10px 12px;border-bottom:1px solid var(--l)}
+.buscar input{width:100%;padding:9px 12px;border:1px solid var(--l);border-radius:8px;outline:0}
+.chats{overflow:auto;flex:1}
+.chats button{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;padding:12px;border-bottom:1px solid #f1f1f4;text-align:left}
+.chats button.on{background:var(--n2)}
+.av{width:42px;height:42px;border-radius:50%;background:#e9e7f3;color:#6b6585;display:grid;place-items:center;position:relative;font-weight:700}
+.av em{position:absolute;right:-3px;bottom:-3px;width:18px;height:18px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;font-size:10px;border:2px solid #fff}
+.av.grande{width:72px;height:72px;font-size:26px;margin:0 auto 10px}
+.chats b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chats small{display:block;color:var(--m);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chats time{font-size:11px;color:var(--m);display:grid;justify-items:end;gap:4px}
+.chats time i{font-style:normal;background:var(--wa);color:#fff;border-radius:999px;min-width:18px;height:18px;display:grid;place-items:center;font-size:11px;font-weight:800;padding:0 5px}
+.cab{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--l)}
+.cab b{display:block}.cab small{color:var(--m);font-size:12.5px}.cab .esp{margin-left:auto;color:#aaa;display:flex;gap:14px}
+.volver{display:none;font-size:20px;padding:4px 8px 4px 0}
+.botbar{display:flex;justify-content:space-between;gap:8px;padding:9px 16px;font-size:13.5px;font-weight:700;background:#ecfdf3;color:var(--ok);cursor:pointer}
+.botbar.humano{background:#fff7ed;color:#c2410c}.botbar span{font-weight:500;color:var(--m)}
+.msgs{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:8px;background:#efeae2}
+.m{max-width:75%;padding:8px 11px;border-radius:10px;font-size:14.5px;line-height:1.4;white-space:pre-wrap;word-wrap:break-word;background:#fff;box-shadow:0 1px 1px rgba(0,0,0,.08);align-self:flex-start}
+.m.out{align-self:flex-end;background:#d9fdd3}.m.out.bot{background:#fde3d8}
+.m small{display:block;text-align:right;font-size:10.5px;color:#777;margin-top:3px}
+.m.falla{outline:2px solid #ef4444}
+.dia{align-self:center;background:#fff;color:#666;font-size:12px;padding:4px 10px;border-radius:8px;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.escribir{border-top:1px solid var(--l);padding:10px 12px}
+.escribir textarea{width:100%;resize:none;border:1px solid var(--l);border-radius:8px;padding:10px 12px;min-height:44px;max-height:140px;outline:0}
+.ico{display:flex;align-items:center;gap:14px;margin-top:8px;color:#888}.ico .btn{margin-left:auto}
+.cerrada{border-top:1px solid var(--l);padding:12px 16px;font-size:13.5px;color:var(--m);background:#fafafa}
+.perfil{padding:20px;overflow:auto}
+.perfil h3{text-align:center;margin:0}.perfil .tel{text-align:center;color:var(--m);font-size:13px;margin:2px 0 16px}
+.perfil dl{display:grid;grid-template-columns:auto 1fr;gap:9px 12px;font-size:13.5px;margin:0 0 16px}.perfil dt{color:var(--m)}.perfil dd{margin:0;text-align:right;font-weight:600}
+.perfil h4{display:flex;justify-content:space-between;font-size:14px;margin:14px 0 8px}.perfil h4 a{color:var(--n);font-weight:600;cursor:pointer;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{background:var(--n2);color:var(--n);border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:600;display:flex;gap:6px;align-items:center}
+.chips button{color:var(--n);font-weight:800}
+.perfil textarea{width:100%;min-height:80px;border:1px solid var(--l);border-radius:8px;padding:8px}
+/* Tablas */
+.tabla{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
+.tabla th{text-align:left;color:var(--m);font-weight:600;font-size:13px;padding:10px 12px;border-bottom:1px solid var(--l);background:#fafafb}
+.tabla td{padding:11px 12px;border-bottom:1px solid #f1f1f4;vertical-align:middle}
+.tabla tr:hover td{background:#fcfbff}
+.est{border-radius:999px;padding:3px 9px;font-size:12px;font-weight:700;background:#ecfdf3;color:var(--ok)}.est.off{background:#f3f4f6;color:#6b7280}.est.pend{background:#fff7ed;color:#c2410c}
+.barra{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.barra input,.barra select{padding:9px 12px;border:1px solid var(--l);border-radius:8px;background:#fff}
+.flujos{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.flujo h3{margin:0 0 4px;font-size:16px}.flujo p{margin:0 0 10px;color:var(--m);font-size:13.5px}
+.burbuja{background:#d9fdd3;border-radius:10px;padding:8px 11px;font-size:13.5px;margin-top:6px;white-space:pre-wrap}
+.tog{width:48px;height:28px;border-radius:14px;background:#ccc;position:relative;flex:none}.tog i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.15s}
+.tog.on{background:var(--n)}.tog.on i{left:23px}
+.ajuste{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--l)}
+.ajuste p{margin:2px 0 0;color:var(--m);font-size:13.5px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.kanban{display:grid;grid-template-columns:repeat(4,minmax(220px,1fr));gap:12px;overflow:auto}
+.col{background:#fff;border:1px solid var(--l);border-radius:12px;padding:12px;min-height:300px}
+.col h3{font-size:14px;margin:0 0 10px;display:flex;justify-content:space-between}.tarjeta{border:1px solid var(--l);border-radius:10px;padding:10px;margin-bottom:8px;font-size:13.5px}
+.tarjeta small{color:var(--m);display:block}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;background:#2b2540;color:#fff;padding:12px 18px;border-radius:10px;font-weight:600;transition:.25s;z-index:99}
+.toast.on{transform:translate(-50%,0);opacity:1}
+.aviso{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:10px;padding:10px 14px;font-size:13.5px;margin-bottom:14px}
+#puerta{position:fixed;inset:0;background:#fff;display:none;align-items:center;justify-content:center;z-index:100;padding:24px}
+#puerta>div{max-width:340px;width:100%;text-align:center}
+#puerta input{width:100%;padding:13px;border:1px solid var(--l);border-radius:10px;margin:14px 0 10px;text-align:center}
+@media (max-width:1250px){.inbox{grid-template-columns:290px minmax(0,1fr)}.inbox>section.c3{display:none}}
+@media (max-width:900px){
+  .menu{transform:translateX(-100%)}body.abierto .menu{transform:none;box-shadow:0 10px 40px rgba(0,0,0,.2)}
+  main{margin-left:0;padding:72px 12px 16px}.top .der .txt,.marca{display:none}
+  .kpis{grid-template-columns:1fr 1fr}.dos{grid-template-columns:1fr}
+  .inbox{grid-template-columns:1fr;height:calc(100vh - 88px)}.inbox>section.c2{display:none}
+  .inbox.abierto>section.c1{display:none}.inbox.abierto>section.c2{display:flex}.volver{display:block}
+  .tabla .ocultar{display:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="burger" id="burger" aria-label="Menú"><i class="fa-solid fa-bars"></i></button>
+  <div class="logo"><span><img src="be.png" alt=""></span><b>bot</b></div>
+  <div class="marca"><i></i>RETO Coffee <i class="fa-solid fa-chevron-down" style="width:auto;height:auto;background:none;font-size:11px;color:#999"></i></div>
+  <div class="der"><span class="prueba" id="sello" hidden>Modo prueba</span><span class="txt">+57 300 635 0364</span><a href="../">← Clientes</a></div>
+</header>
+<nav class="menu" id="menu"></nav>
+<main id="main"></main>
+<div class="toast" id="toast"></div>
+<div id="puerta"><div><img src="be.png" alt="" style="width:46px;background:#EA5228;border-radius:12px;padding:10px"><h2 style="margin:12px 0 4px">BE bot · RETO Coffee</h2><p id="pMsg" style="color:#7b7790;margin:0">Escribe el código de acceso</p><input id="pCod" autocomplete="off" autocapitalize="off"><button class="btn" id="pBtn" style="width:100%">Entrar</button></div></div>
+<script>
+"use strict";
+const SB="https://ljuitaosizozpqwqwbhp.supabase.co",KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxqdWl0YW9zaXpvenBxd3F3YmhwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ4NDc1NzQsImV4cCI6MjExMDQyMzU3NH0.tUTPZno4-n5Je0ZlbZLTDIx-0R7mg6C2_7kIbtKbgmY";
+const FN=SB+"/functions/v1/wa-reto";
+const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const toast=t=>{const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2600)};
+let COD=null;try{COD=localStorage.getItem("retoc_codigo")}catch(e){}
+const S={contactos:[],mensajes:[],prueba:true,botGlobal:true,huesp:{},flujos:[],etiq:[],sel:null,modo:"todos",busca:"",ver:"inbox",admin:null,cfg:null,plantillas:null,firma:""};
+async function rpc(f,b){const r=await fetch(SB+"/rest/v1/rpc/"+f,{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"},body:JSON.stringify(b)});const j=await r.json().catch(()=>null);if(!r.ok)throw Object.assign(new Error((j&&j.message)||("Error "+r.status)),{status:r.status});return j}
+async function fn(ruta,b){const r=await fetch(FN+"/"+ruta,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({codigo:COD,...b})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||("Error "+r.status));return j}
+
+const MENU=[["reportes","fa-chart-pie","Reportes"],["inbox","fa-inbox","Inbox"],["flujos","fa-diagram-project","Flujos de trabajo"],["contactos","fa-address-book","Contactos"],["disparadores","fa-bolt","Disparadores IA"],["centro","fa-microchip","Centro de IA"],["campos","fa-clipboard","Campos Personalizados"],["masivos","fa-bullhorn","Mensajes masivos"],["crm","fa-table-columns","CRM"],["ajustes","fa-gear","Ajustes"]];
+function pintarMenu(){const n=S.contactos.reduce((a,c)=>a+(c.no_leidos||0),0);$("menu").innerHTML=MENU.map(([id,ic,t])=>`<button data-ver="${id}" class="${S.ver===id?"on":""}"><i class="fa-solid ${ic}"></i>${t}${id==="inbox"?`<span class="cuenta" ${n?"":"hidden"}>${n}</span>`:""}</button>`).join("");$("sello").hidden=!S.prueba}
+
+// ---------- utilidades ----------
+const nombre=c=>c.nombre||(S.huesp[c.tel]&&S.huesp[c.tel].completo)||("+"+c.tel);
+const ini=c=>(nombre(c).replace(/[^A-Za-zÁÉÍÓÚÑáéíóúñ]/g,"")[0]||"#").toUpperCase();
+const msgsDe=t=>S.mensajes.filter(m=>m.tel===t);
+const abierta=c=>c&&c.ultimo_entrante&&Date.now()-new Date(c.ultimo_entrante).getTime()<864e5;
+const hora=f=>{const d=new Date(f),h=new Date();return d.toDateString()===h.toDateString()?d.toLocaleTimeString("es-CO",{hour:"numeric",minute:"2-digit"}):d.toLocaleDateString("es-CO",{day:"numeric",month:"short"})};
+const hace=f=>{if(!f)return"—";const m=Math.max(1,Math.round((Date.now()-new Date(f))/6e4));return m<60?`hace ${m} min`:m<1440?`hace ${Math.round(m/60)} h`:`hace ${Math.round(m/1440)} días`};
+
+// ---------- carga ----------
+async function cargar(){
+  const d=await rpc("wa_leer",{p_codigo:COD});
+  S.contactos=d.contactos||[];S.mensajes=d.mensajes||[];S.prueba=d.modo_prueba!==false;S.botGlobal=d.bot_activo!==false;
+}
+async function iniciar(){
+  try{await cargar()}catch(e){if(e.status===400||e.status===403||/codigo/.test(e.message)){try{localStorage.removeItem("retoc_codigo")}catch(_){}return pedir("Código incorrecto. Intenta de nuevo.")}return pedir("No se pudo conectar. Revisa el internet.")}
+  $("puerta").style.display="none";
+  rpc("retoc_leer",{p_codigo:COD}).then(D=>{(D.H||[]).forEach(h=>{if(h.tel)S.huesp[h.tel]=h});pintar()}).catch(()=>{});
+  fetch("flujos.json").then(r=>r.json()).then(j=>{S.flujos=j.flujos||[];S.etiq=j.etiquetas||[];if(S.ver==="flujos")pintar()}).catch(()=>{});
+  ir(location.hash.slice(1)||"inbox");
+  setInterval(async()=>{if(document.hidden)return;try{await cargar();const f=JSON.stringify([S.contactos.map(c=>[c.tel,c.no_leidos,c.bot_activo,c.etiquetas]),S.mensajes.length,S.mensajes.at(-1)?.estado]);if(f!==S.firma){S.firma=f;pintar(true)}}catch(e){}},5000);
+}
+function pedir(t){$("puerta").style.display="flex";$("pMsg").textContent=t||"Escribe el código de acceso";$("pCod").focus()}
+$("pBtn").onclick=()=>{const c=$("pCod").value.trim();if(!c)return;COD=c;try{localStorage.setItem("retoc_codigo",c)}catch(e){}$("pMsg").textContent="Cargando…";iniciar()};
+$("pCod").addEventListener("keydown",e=>{if(e.key==="Enter")$("pBtn").click()});
+
+function ir(v){if(!MENU.some(m=>m[0]===v))v="inbox";S.ver=v;if(location.hash!=="#"+v)history.replaceState(null,"","#"+v);document.body.classList.remove("abierto");pintar()}
+function pintar(silencioso){pintarMenu();const f=V[S.ver];if(!silencioso||S.ver==="inbox"||S.ver==="reportes"||S.ver==="contactos"||S.ver==="crm")f()}
+
+// ---------- pantallas ----------
+const V={};
+V.reportes=()=>{
+  const ins=S.mensajes.filter(m=>m.dir==="in"),bot=S.mensajes.filter(m=>m.origen==="bot"),eq=S.mensajes.filter(m=>m.origen==="equipo"),pl=S.mensajes.filter(m=>m.origen==="plantilla");
+  const dias=[...Array(14)].map((_,i)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-13+i);return d});
+  const cuenta=(arr,d)=>arr.filter(m=>{const x=new Date(m.creado);return x>=d&&x<new Date(d.getTime()+864e5)}).length;
+  const datos=dias.map(d=>({d,i:cuenta(ins,d),o:cuenta(S.mensajes.filter(m=>m.dir==="out"),d)}));const max=Math.max(1,...datos.map(x=>x.i+x.o));
+  $("main").innerHTML=`<h1>Reportes</h1><p class="sub">Últimos 14 días · WhatsApp de RETO</p>
+  <div class="kpis"><div class="card kpi"><span>Conversaciones</span><b>${S.contactos.length}</b><small>${S.contactos.filter(abierta).length} abiertas hoy</small></div>
+  <div class="card kpi"><span>Mensajes recibidos</span><b>${ins.length}</b></div>
+  <div class="card kpi"><span>Respondidos por Sara</span><b>${bot.length}</b><small>${ins.length?Math.round(bot.length/ins.length*100):0}% de lo recibido</small></div>
+  <div class="card kpi"><span>Respondidos por el equipo</span><b>${eq.length}</b><small>${pl.length} plantillas enviadas</small></div></div>
+  <div class="card"><b>Mensajes por día</b><div class="graf">${datos.map(x=>`<div title="${x.i} recibidos · ${x.o} enviados"><i class="b" style="height:${x.o/max*100}%"></i><i style="height:${x.i/max*100}%"></i><small>${x.d.getDate()}</small></div>`).join("")}</div>
+  <div class="leyenda"><span><b style="background:var(--n)"></b>Recibidos</span><span><b style="background:#2b2540"></b>Enviados</span></div></div>`;
+};
+V.inbox=()=>{
+  const q=S.busca.toLowerCase().replace(/\s/g,"");
+  const base=S.contactos.filter(c=>!q||nombre(c).toLowerCase().replace(/\s/g,"").includes(q)||c.tel.includes(q));
+  const lista=base.filter(c=>S.modo==="todos"||(S.modo==="bot"?c.bot_activo:!c.bot_activo));
+  const c=S.contactos.find(x=>x.tel===S.sel);
+  if(c&&c.no_leidos){c.no_leidos=0;rpc("wa_marcar_leido",{p_codigo:COD,p_tel:c.tel}).catch(()=>{});pintarMenu()}
+  const borr=$("txt")?.value||"",foco=document.activeElement&&document.activeElement.id;
+  const ms=c?msgsDe(c.tel):[];let dia="";
+  $("main").innerHTML=`${S.prueba?'<div class="aviso"><b>Modo prueba:</b> Sara y los envíos solo funcionan con los números de prueba (Ajustes).</div>':""}
+  <div class="inbox ${c?"abierto":""}">
+   <section class="c1"><div class="fila1"><div class="seg">${[["todos","Todos"],["bot","Bot"],["humano","Humano"]].map(([k,t])=>`<button data-modo="${k}" class="${S.modo===k?"on":""}">${t}</button>`).join("")}</div><i class="fa-solid fa-filter"></i></div>
+    <div class="buscar"><input id="busca" placeholder="Buscar" value="${esc(S.busca)}"></div>
+    <div class="chats">${lista.length?lista.map(x=>{const u=msgsDe(x.tel).at(-1);return `<button data-tel="${esc(x.tel)}" class="${S.sel===x.tel?"on":""}"><span class="av">${esc(ini(x))}<em><i class="fa-brands fa-whatsapp"></i></em></span><div><b>${esc(nombre(x))}</b><small>${u?(u.dir==="out"?(u.origen==="bot"?"🤖 ":"Tú: "):"")+esc(u.texto||""):""}</small></div><time>${u?hora(u.creado):""}${x.no_leidos?`<i>${x.no_leidos}</i>`:""}</time></button>`}).join(""):'<div class="vacio">Sin conversaciones aquí.</div>'}</div></section>
+   <section class="c2">${!c?'<div class="vacio" style="margin:auto">Elige una conversación.</div>':`
+    <div class="cab"><button class="volver" data-acc="volver"><i class="fa-solid fa-arrow-left"></i></button><span class="av">${esc(ini(c))}<em><i class="fa-brands fa-whatsapp"></i></em></span><div><b>${esc(nombre(c))}</b><small>Asignar conversación <i class="fa-solid fa-chevron-down"></i></small></div><div class="esp"><i class="fa-regular fa-star"></i><i class="fa-solid fa-ellipsis-vertical"></i></div></div>
+    <div class="botbar ${c.bot_activo?"":"humano"}" data-acc="bot"><span style="color:inherit;font-weight:700"><i class="fa-solid fa-robot"></i> ${c.bot_activo?"El bot está activo":"Atiende un humano · bot en pausa"}</span><span>Clic para cambiar</span></div>
+    <div class="msgs" id="msgs">${ms.map(m=>{const d=new Date(m.creado).toLocaleDateString("es-CO",{weekday:"long",day:"numeric",month:"long"});const sep=d!==dia?(dia=d,`<div class="dia">${esc(d)}</div>`):"";const est=m.dir==="out"?({read:'<i class="fa-solid fa-check-double" style="color:#53bdeb"></i>',delivered:'<i class="fa-solid fa-check-double"></i>',sent:'<i class="fa-solid fa-check"></i>',failed:'<i class="fa-solid fa-circle-exclamation" style="color:#ef4444"></i>'}[m.estado]||""):"";return sep+`<div class="m ${m.dir} ${m.origen==="bot"?"bot":""} ${m.estado==="failed"?"falla":""}">${esc(m.texto||"")}<small>${m.origen==="bot"?"Sara · ":m.origen==="equipo"?"Equipo · ":m.origen==="plantilla"?"Plantilla · ":""}${new Date(m.creado).toLocaleTimeString("es-CO",{hour:"numeric",minute:"2-digit"})} ${est}${m.error?" · "+esc(m.error):""}</small></div>`}).join("")||'<div class="vacio">Sin mensajes.</div>'}</div>
+    ${abierta(c)?`<div class="escribir"><textarea id="txt" rows="2" placeholder="Mensaje...">${esc(borr)}</textarea><div class="ico"><i class="fa-brands fa-whatsapp" style="color:var(--wa)"></i><i class="fa-regular fa-face-smile"></i><i class="fa-solid fa-bolt"></i><button class="btn" data-acc="enviar">Enviar</button></div></div>`:`<div class="cerrada"><i class="fa-solid fa-lock"></i> Pasaron más de 24 h desde su último mensaje. WhatsApp solo deja escribirle con una <b>plantilla aprobada</b> (Mensajes masivos).</div>`}`}
+   </section>
+   <section class="c3">${c?perfil(c):""}</section>
+  </div>`;
+  const b=$("msgs");if(b)b.scrollTop=b.scrollHeight;
+  if(foco==="txt"&&$("txt")){const t=$("txt");t.focus();t.setSelectionRange(t.value.length,t.value.length)}
+  if(foco==="busca"&&$("busca")){const t=$("busca");t.focus();t.setSelectionRange(t.value.length,t.value.length)}
+};
+function perfil(c){const h=S.huesp[c.tel];return `<div class="perfil"><span class="av grande">${esc(ini(c))}</span><h3>${esc(nombre(c))}</h3><p class="tel">+${esc(c.tel)}</p>
+  <dl><dt>Huésped</dt><dd>${h?"Bahía 79":"No"}</dd>${h?`<dt>Habitación</dt><dd>${esc(h.hab||"—")}</dd><dt>Llega</dt><dd>${esc(h.ing||"—")}</dd><dt>Sale</dt><dd>${esc(h.sale||"—")}</dd>`:""}
+  <dt>Bot</dt><dd>${c.bot_activo?"Activo":"En pausa"}</dd><dt>Ventana 24 h</dt><dd>${abierta(c)?"Abierta":"Cerrada"}</dd><dt>Último mensaje</dt><dd>${hace(c.ultimo_entrante)}</dd></dl>
+  <h4>Etiquetas (${(c.etiquetas||[]).length}) <a data-acc="etq">Añadir nuevo</a></h4><div class="chips">${(c.etiquetas||[]).map(e=>`<span>${esc(e)}<button data-quitar="${esc(e)}">×</button></span>`).join("")}</div>
+  <h4>Notas</h4><textarea id="notas" placeholder="Notas internas del equipo">${esc(c.notas||"")}</textarea><button class="btn sec" data-acc="notas" style="margin-top:8px;width:100%">Guardar notas</button></div>`}
+V.flujos=()=>{$("main").innerHTML=`<h1>Flujos de trabajo</h1><p class="sub">Lo que hace Sara en cada momento. Los textos salen del guion de Sara (Centro de IA).</p>
+  <div class="flujos">${S.flujos.map(f=>`<div class="card flujo"><div style="display:flex;justify-content:space-between;gap:8px"><h3>${esc(f.nombre)}</h3><span class="est ${f.estado==="listo"?"":"pend"}">${f.estado==="listo"?"Activo":esc(f.estado||"")}</span></div><p><i class="fa-solid fa-bolt" style="color:var(--n)"></i> ${esc(f.cuando)}</p>${(f.mensajes||[]).slice(0,2).map(m=>`<div class="burbuja">${esc(m.replace(/{{asesor}}/g,"Sara"))}</div>`).join("")}${f.equipo?`<p style="margin-top:10px"><i class="fa-solid fa-user-group"></i> Aviso al equipo: ${esc(f.equipo)}</p>`:""}</div>`).join("")||'<div class="vacio">Cargando…</div>'}</div>`};
+V.contactos=()=>{const q=S.busca.toLowerCase();const filas=S.contactos.filter(c=>!q||nombre(c).toLowerCase().includes(q)||c.tel.includes(q)||(c.etiquetas||[]).join(" ").toLowerCase().includes(q));
+  $("main").innerHTML=`<h1>Contactos</h1><p class="sub">${S.contactos.length} contactos que le han escrito al WhatsApp de RETO</p>
+  <div class="barra"><input id="busca" placeholder="Buscar nombre, número o etiqueta" value="${esc(S.busca)}" style="flex:1;min-width:200px"></div>
+  <div class="card" style="padding:0;overflow:auto"><table class="tabla"><thead><tr><th>Nombre</th><th>Teléfono</th><th class="ocultar">Huésped</th><th>Bot</th><th class="ocultar">Etiquetas</th><th class="ocultar">Último mensaje</th></tr></thead><tbody>
+  ${filas.map(c=>{const h=S.huesp[c.tel];return `<tr data-abrir="${esc(c.tel)}" style="cursor:pointer"><td><b>${esc(nombre(c))}</b></td><td>+${esc(c.tel)}</td><td class="ocultar">${h?"Hab. "+esc(h.hab||"—"):"—"}</td><td><span class="est ${c.bot_activo?"":"off"}">${c.bot_activo?"Activo":"Pausa"}</span></td><td class="ocultar">${(c.etiquetas||[]).map(e=>`<span class="est pend" style="margin-right:4px">${esc(e)}</span>`).join("")}</td><td class="ocultar">${hace(c.ultimo_entrante)}</td></tr>`}).join("")||'<tr><td colspan="6" class="vacio">Aún no hay contactos.</td></tr>'}</tbody></table></div>`;
+  const f=$("busca");if(document.activeElement===document.body&&S.busca){f.focus();f.setSelectionRange(f.value.length,f.value.length)}};
+V.disparadores=()=>{$("main").innerHTML=`<h1>Disparadores IA</h1><p class="sub">Qué hace Sara cuando detecta algo en la conversación.</p><div class="card"><table class="tabla"><thead><tr><th>Cuando el cliente…</th><th>Sara…</th><th>Estado</th></tr></thead><tbody>
+  ${[["Escribe 'asesor', 'humano' o 'persona'","Avisa que lo atiende el equipo y se pausa","Activo"],["Escribe por primera vez","Saluda y ofrece recoger, habitación o mesa","Activo"],["Pide la carta o el menú","Envía el link de la carta","Activo"],["Hace un pedido","Arma el resumen con total y pide confirmación","Activo"],["Se queja","Pide disculpas y lo pasa al equipo","Activo"],["Escribe en inglés","Responde en inglés","Activo"]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td><span class="est">${r[2]}</span></td></tr>`).join("")}</tbody></table></div>`};
+V.campos=()=>{$("main").innerHTML=`<h1>Campos personalizados</h1><p class="sub">Datos que se guardan de cada contacto.</p><div class="card"><table class="tabla"><thead><tr><th>Campo</th><th>De dónde sale</th></tr></thead><tbody>
+  ${[["Nombre","Perfil de WhatsApp o reserva de Bahía 79"],["Teléfono","WhatsApp"],["Habitación","LobbyPMS (si es huésped)"],["Fecha de llegada y salida","LobbyPMS"],["Etiquetas","El equipo, desde el Inbox"],["Notas","El equipo, desde el Inbox"],["Bot activo","Se apaga cuando responde una persona"]].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join("")}</tbody></table></div>`};
+V.crm=()=>{const etapas=[["Nuevo",c=>!(c.etiquetas||[]).some(e=>/pedido|recoger|mesa|entregado/i.test(e))],["Pidió",c=>(c.etiquetas||[]).some(e=>/pidi|pedido|recoger/i.test(e))],["Reservó mesa",c=>(c.etiquetas||[]).some(e=>/mesa/i.test(e))],["Entregado",c=>(c.etiquetas||[]).some(e=>/entregado/i.test(e))]];
+  $("main").innerHTML=`<h1>CRM</h1><p class="sub">Se mueve con las etiquetas del contacto (ej. "pidió para recoger", "reservó mesa", "entregado").</p><div class="kanban">${etapas.map(([t,f])=>{const cs=S.contactos.filter(f);return `<div class="col"><h3>${t}<span>${cs.length}</span></h3>${cs.map(c=>`<div class="tarjeta" data-abrir="${esc(c.tel)}" style="cursor:pointer"><b>${esc(nombre(c))}</b><small>${hace(c.ultimo_entrante)}</small></div>`).join("")}</div>`}).join("")}</div>`};
+V.centro=async()=>{$("main").innerHTML=`<h1>Centro de IA</h1><p class="sub">El guion de Sara: personalidad, carta, precios y reglas. Modelo: Claude Haiku 5.5.</p>${adminPuerta()}`;
+  if(!S.admin)return;await cargarCfg();if(S.ver!=="centro")return;
+  $("main").innerHTML=`<h1>Centro de IA</h1><p class="sub">El guion de Sara: personalidad, carta, precios y reglas. Modelo: Claude Haiku 5.5.</p><div class="card"><textarea id="prompt" style="width:100%;min-height:60vh;border:1px solid var(--l);border-radius:8px;padding:12px;font-family:ui-monospace,monospace;font-size:13px">${esc(S.cfg.prompt_sara||"")}</textarea><div style="display:flex;gap:10px;margin-top:10px"><button class="btn" data-acc="guardarPrompt">Guardar guion</button><span class="sub" style="margin:auto 0">${(S.cfg.prompt_sara||"").length.toLocaleString("es-CO")} caracteres</span></div></div>`};
+V.masivos=async()=>{$("main").innerHTML=`<h1>Mensajes masivos</h1><p class="sub">Para escribirle a quien no ha escrito en 24 h, WhatsApp exige una <b>plantilla aprobada</b> por Meta. Cada envío tiene costo.</p><div class="card" id="pl"><div class="vacio">Cargando plantillas…</div></div>`;
+  try{if(!S.plantillas)S.plantillas=(await fn("plantillas",{})).plantillas||[]}catch(e){$("pl").innerHTML=`<div class="vacio">No se pudieron leer las plantillas: ${esc(e.message)}</div>`;return}
+  if(S.ver!=="masivos")return;const ap=S.plantillas.filter(p=>p.status==="APPROVED");
+  $("pl").innerHTML=!S.plantillas.length?'<div class="vacio">Aún no hay plantillas. Se crean en WhatsApp Manager y Meta las revisa (minutos a 1 día).</div>':`<table class="tabla"><thead><tr><th>Plantilla</th><th>Categoría</th><th>Idioma</th><th>Estado</th></tr></thead><tbody>${S.plantillas.map(p=>`<tr><td><b>${esc(p.name)}</b><br><small style="color:var(--m)">${esc((p.components||[]).find(x=>x.type==="BODY")?.text||"").slice(0,120)}</small></td><td>${esc(p.category)}</td><td>${esc(p.language)}</td><td><span class="est ${p.status==="APPROVED"?"":"pend"}">${esc(p.status)}</span></td></tr>`).join("")}</tbody></table>
+  ${ap.length?`<div style="margin-top:16px" class="barra"><select id="plSel">${ap.map(p=>`<option value="${esc(p.name)}|${esc(p.language)}">${esc(p.name)}</option>`).join("")}</select><select id="plAud"><option value="prueba">Solo números de prueba</option>${S.prueba?"":'<option value="etq">Contactos con una etiqueta…</option>'}</select><input id="plEtq" placeholder="Etiqueta" hidden><button class="btn" data-acc="masivo">Enviar</button></div><p class="sub">Antes de enviar te muestro a cuántas personas les llegará.</p>`:""}`};
+V.ajustes=async()=>{$("main").innerHTML=`<h1>Ajustes</h1><p class="sub">Canales y funcionamiento del bot.</p>
+  <div class="dos"><div class="card"><b>Canales</b><div class="ajuste"><div><i class="fa-brands fa-whatsapp" style="color:var(--wa)"></i> <b>WhatsApp</b><p>+57 300 635 0364 · API oficial de Meta · Conectado</p></div><span class="est">Conectado</span></div><div class="ajuste"><div><i class="fa-brands fa-instagram" style="color:#E1306C"></i> <b>Instagram</b><p>Pendiente</p></div><span class="est off">No conectado</span></div><div class="ajuste" style="border:0"><div><i class="fa-brands fa-facebook-messenger" style="color:#0084FF"></i> <b>Messenger</b><p>Pendiente</p></div><span class="est off">No conectado</span></div></div>
+  <div class="card" id="adm">${adminPuerta()}</div></div>`;
+  if(!S.admin)return;await cargarCfg();if(S.ver!=="ajustes")return;
+  $("adm").innerHTML=`<b>Bot</b><div class="ajuste"><div><b>Sara responde</b><p>Apágalo para que solo responda el equipo.</p></div><button class="tog ${S.cfg.bot_activo!==false?"on":""}" data-cfg="bot_activo"><i></i></button></div>
+  <div class="ajuste"><div><b>Modo prueba</b><p>Solo se le escribe a los números de prueba. Apágalo para atender a todos.</p></div><button class="tog ${S.cfg.modo_prueba!==false?"on":""}" data-cfg="modo_prueba"><i></i></button></div>
+  <div class="ajuste" style="border:0;display:block"><b>Números de prueba</b><p>Con indicativo, sin +, separados por coma.</p><input id="tels" value="${esc((S.cfg.tels_prueba||[]).join(", "))}" style="width:100%;padding:9px 12px;border:1px solid var(--l);border-radius:8px;margin:8px 0"><button class="btn sec" data-acc="tels">Guardar números</button></div>`};
+function adminPuerta(){return S.admin?"":`<b>Clave de administrador</b><p class="sub" style="margin:6px 0 10px">Para cambiar el bot hace falta la clave de administrador (no es el código del equipo).</p><div class="barra"><input id="adm1" type="password" placeholder="Clave" autocomplete="off"><button class="btn" data-acc="admin">Entrar</button></div>`}
+async function cargarCfg(){try{S.cfg=await rpc("wa_admin_leer",{p_clave:S.admin})}catch(e){S.admin=null;toast("Clave incorrecta");pintar()}}
+
+// ---------- acciones ----------
+document.addEventListener("click",async e=>{
+  const t=e.target;
+  if(t.closest("#burger")){innerWidth<=900?document.body.classList.toggle("abierto"):document.body.classList.toggle("cerrado");return}
+  const v=t.closest("[data-ver]");if(v)return ir(v.dataset.ver);
+  const md=t.closest("[data-modo]");if(md){S.modo=md.dataset.modo;return V.inbox()}
+  const ch=t.closest("[data-tel]");if(ch){S.sel=ch.dataset.tel;return V.inbox()}
+  const ab=t.closest("[data-abrir]");if(ab){S.sel=ab.dataset.abrir;S.busca="";return ir("inbox")}
+  const qt=t.closest("[data-quitar]");if(qt){const c=S.contactos.find(x=>x.tel===S.sel);c.etiquetas=(c.etiquetas||[]).filter(x=>x!==qt.dataset.quitar);await guardarContacto(c);return V.inbox()}
+  const cf=t.closest("[data-cfg]");if(cf){const k=cf.dataset.cfg,nuevo=!(S.cfg[k]!==false);if(k==="modo_prueba"&&!nuevo&&!confirm("¿Apagar el modo prueba? Sara empezará a responder a TODOS los que escriban al 300 635 0364."))return;await guardarCfg(k,nuevo);return V.ajustes()}
+  const a=t.closest("[data-acc]");if(!a)return;const acc=a.dataset.acc,c=S.contactos.find(x=>x.tel===S.sel);
+  try{
+    if(acc==="volver"){S.sel=null;V.inbox()}
+    else if(acc==="bot"){await fn("bot",{tel:c.tel,activo:!c.bot_activo});c.bot_activo=!c.bot_activo;toast(c.bot_activo?"Sara vuelve a responder":"Bot en pausa: respondes tú");V.inbox()}
+    else if(acc==="enviar"){const txt=$("txt").value.trim();if(!txt)return;a.disabled=true;const r=await fn("enviar",{tel:c.tel,texto:txt});$("txt").value="";if(!r.ok)toast("No salió: "+(r.error||""));c.bot_activo=false;await cargar();V.inbox()}
+    else if(acc==="etq"){const n=prompt("Etiqueta (ej. "+(S.etiq.slice(0,3).join(", ")||"cliente frecuente")+")");if(n&&n.trim()){c.etiquetas=[...(c.etiquetas||[]),n.trim()];await guardarContacto(c);V.inbox()}}
+    else if(acc==="notas"){c.notas=$("notas").value;await guardarContacto(c);toast("Notas guardadas")}
+    else if(acc==="admin"){S.admin=$("adm1").value;pintar()}
+    else if(acc==="guardarPrompt"){const p=$("prompt").value;if(p.trim().length<200)return toast("El guion quedó muy corto; no lo guardé");await guardarCfg("prompt_sara",p);toast("Guion de Sara guardado")}
+    else if(acc==="tels"){const l=$("tels").value.split(",").map(x=>x.replace(/\D/g,"")).filter(x=>x.length>=10);await guardarCfg("tels_prueba",l);toast(l.length+" números de prueba guardados")}
+    else if(acc==="masivo"){const [name,lang]=$("plSel").value.split("|");const aud=$("plAud").value;let tels=aud==="prueba"?[]:S.contactos.filter(x=>(x.etiquetas||[]).includes($("plEtq").value.trim())).map(x=>x.tel);
+      if(aud==="prueba"){if(!S.admin)return toast("Entra con la clave de administrador en Ajustes para ver los números de prueba");await cargarCfg();tels=S.cfg.tels_prueba||[]}
+      if(!tels.length)return toast("No hay a quién enviar");if(!confirm(`Enviar la plantilla "${name}" a ${tels.length} persona${tels.length>1?"s":""}?`))return;
+      let ok=0,mal=0;for(const tel of tels){try{const r=await fn("enviar",{tel,plantilla:{nombre:name,idioma:lang}});r.ok?ok++:mal++}catch(_){mal++}}toast(`${ok} enviados${mal?` · ${mal} con error`:""}`);await cargar()}
+  }catch(err){toast(err.message)}finally{a.disabled=false}
+});
+document.addEventListener("change",e=>{if(e.target.id==="plAud")$("plEtq").hidden=e.target.value!=="etq"});
+document.addEventListener("input",e=>{if(e.target.id==="busca"){S.busca=e.target.value;S.ver==="contactos"?V.contactos():V.inbox()}});
+document.addEventListener("keydown",e=>{if(e.target.id==="txt"&&e.key==="Enter"&&!e.shiftKey&&innerWidth>900){e.preventDefault();document.querySelector('[data-acc="enviar"]')?.click()}if(e.target.id==="adm1"&&e.key==="Enter")document.querySelector('[data-acc="admin"]')?.click()});
+async function guardarContacto(c){await rpc("wa_contacto_editar",{p_codigo:COD,p_tel:c.tel,p_etiquetas:c.etiquetas||[],p_notas:c.notas||""})}
+async function guardarCfg(k,v){await rpc("wa_admin_guardar",{p_clave:S.admin,p_cfg:k,p_valor:v});S.cfg[k]=v;if(k==="modo_prueba")S.prueba=v;pintarMenu()}
+addEventListener("hashchange",()=>ir(location.hash.slice(1)));
+COD?iniciar():pedir();
+</script>
+</body>
+</html>
