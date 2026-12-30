@@ -120,7 +120,10 @@ h1{font-size:22px;margin:0 0 4px}.sub{color:var(--m);margin:0 0 18px;font-size:1
 .ajuste{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--l)}
 .ajuste p{margin:2px 0 0;color:var(--m);font-size:13.5px}
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.kanban{display:grid;grid-template-columns:repeat(5,minmax(210px,1fr));gap:12px;overflow:auto}
+.kanban{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.kanban .col{min-width:0}.kanban .tarjeta{overflow-wrap:anywhere}
+@media(max-width:1150px){.kanban{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.kanban .col{min-height:0}}
+@media(max-width:560px){.kanban{grid-template-columns:1fr}}
+.vivo{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.vivo::before{content:"";width:8px;height:8px;border-radius:50%;background:#22a35a}.vivo.mal{color:#c0392b}.vivo.mal::before{background:#c0392b}
 .col{background:#fff;border:1px solid var(--l);border-radius:12px;padding:12px;min-height:300px}
 .col h3{font-size:14px;margin:0 0 10px;display:flex;justify-content:space-between}.tarjeta{border:1px solid var(--l);border-radius:10px;padding:10px;margin-bottom:8px;font-size:13.5px}
 .tarjeta small{color:var(--m);display:block}
@@ -185,13 +188,15 @@ async function iniciar(){
   rpc("retoc_leer",{p_codigo:COD}).then(D=>{S.H=D.H||[];S.hoyLobby=D.hoy;(D.H||[]).forEach(h=>{if(h.tel)S.huesp[h.tel]=h});pintar()}).catch(()=>{S.H=null;pintar()});
   fetch("flujos.json").then(r=>r.json()).then(j=>{S.flujos=j.flujos||[];S.etiq=j.etiquetas||[];if(S.ver==="flujos")pintar()}).catch(()=>{});
   ir(location.hash.slice(1)||"inbox");
-  setInterval(async()=>{if(document.hidden)return;try{await cargar();const f=JSON.stringify([S.pedidos.map(p=>[p.id,p.estado]),S.contactos.map(c=>[c.tel,c.no_leidos,c.bot_activo,c.etiquetas,c.atencion]),S.mensajes.length,S.mensajes.at(-1)?.estado]);if(f!==S.firma){S.firma=f;pintar(true)}}catch(e){}},5000);
+  setInterval(async()=>{if(document.hidden)return;try{await cargar();S.falla=false;S.ult=Date.now();const f=JSON.stringify([S.pedidos,S.contactos.map(c=>[c.tel,c.no_leidos,c.bot_activo,c.etiquetas,c.atencion]),S.mensajes.length,S.mensajes.at(-1)?.estado]);if(f!==S.firma){S.firma=f;pintar(true)}}catch(e){S.falla=true}vivo()},5000);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)cargar().then(()=>{S.falla=false;S.ult=Date.now();pintar(true);vivo()}).catch(()=>{S.falla=true;vivo()})});
 }
 function pedir(t){$("puerta").style.display="flex";$("pMsg").textContent=t||"Escribe el código de acceso";$("pCod").focus()}
 $("pBtn").onclick=()=>{const c=$("pCod").value.trim();if(!c)return;COD=c;try{localStorage.setItem("retoc_codigo",c)}catch(e){}$("pMsg").textContent="Cargando…";iniciar()};
 $("pCod").addEventListener("keydown",e=>{if(e.key==="Enter")$("pBtn").click()});
 
 function ir(v){if(!MENU.some(m=>m[0]===v))v="inbox";S.ver=v;if(location.hash!=="#"+v)history.replaceState(null,"","#"+v);document.body.classList.remove("abierto");pintar()}
+function vivo(){const e=$("vivo");if(!e)return;e.classList.toggle("mal",!!S.falla);const h=new Date(S.ult||Date.now()).toLocaleTimeString("es-CO",{hour:"numeric",minute:"2-digit"});e.textContent=S.falla?`Sin conexión: lo último es de las ${h}`:`Actualizado ${h}`}
 function pintar(silencioso){pintarMenu();const f=V[S.ver];if(!silencioso||S.ver==="inbox"||S.ver==="pedidos"||S.ver==="reportes"||S.ver==="contactos"||S.ver==="crm")f()}
 
 // ---------- pantallas ----------
@@ -258,7 +263,7 @@ V.crm=()=>{const act=p=>["nuevo","preparando","listo"].includes(p.estado),conPed
   const cols=[["Conversando",charla.map(c=>`<div class="tarjeta" data-abrir="${esc(c.tel)}" style="cursor:pointer"><b>${esc(nombre(c))}</b><small>${esc((msgsDe(c.tel).at(-1)?.texto||"").slice(0,70))}</small><small>${hace(c.ultimo_entrante)}</small></div>`)],
     ...[["Pedido nuevo","nuevo"],["Preparando","preparando"],["Listo","listo"],["Entregado","entregado"]].map(([t,e])=>[t,S.pedidos.filter(p=>p.estado===e).map(tarjeta)])];
   const v=S.pedidos.filter(p=>p.tipo==="pedido"&&p.estado!=="cancelado");
-  $("main").innerHTML=`<h1>CRM</h1><p class="sub">Cada pedido entra solo en «Pedido nuevo» y avanza cuando tocas su botón. Últimos 30 días: <b>${v.length} pedido${v.length===1?"":"s"} · ${plata(v.reduce((a,p)=>a+(+p.datos.total||0),0))}</b></p><div class="kanban">${cols.map(([t,x])=>`<div class="col"><h3>${t}<span>${x.length}</span></h3>${x.join("")}</div>`).join("")}</div>`};
+  $("main").innerHTML=`<h1>CRM</h1><p class="sub">Cada pedido entra solo en «Pedido nuevo» y avanza cuando tocas su botón. Últimos 30 días: <b>${v.length} pedido${v.length===1?"":"s"} · ${plata(v.reduce((a,p)=>a+(+p.datos.total||0),0))}</b> · <span class="vivo" id="vivo"></span></p><div class="kanban">${cols.map(([t,x])=>`<div class="col"><h3>${t}<span>${x.length}</span></h3>${x.join("")}</div>`).join("")}</div>`;vivo()};
 V.centro=async()=>{$("main").innerHTML=`<h1>Centro de IA</h1><p class="sub">El guion de Sara: personalidad, carta, precios y reglas. Modelo: Claude Haiku 5.5.</p>${adminPuerta()}`;
   if(!S.admin)return;await cargarCfg();if(S.ver!=="centro")return;
   $("main").innerHTML=`<h1>Centro de IA</h1><p class="sub">El guion de Sara: personalidad, carta, precios y reglas. Modelo: Claude Haiku 5.5.</p><div class="card"><textarea id="prompt" style="width:100%;min-height:60vh;border:1px solid var(--l);border-radius:8px;padding:12px;font-family:ui-monospace,monospace;font-size:13px">${esc(S.cfg.prompt_sara||"")}</textarea><div style="display:flex;gap:10px;margin-top:10px"><button class="btn" data-acc="guardarPrompt">Guardar guion</button><span class="sub" style="margin:auto 0">${(S.cfg.prompt_sara||"").length.toLocaleString("es-CO")} caracteres</span></div></div>`};

@@ -200,6 +200,9 @@ main{padding:30px 34px 70px;min-width:0}
 .fm .tr{height:10px;border-radius:10px;background:var(--bg2);overflow:hidden}.fm .tr i{display:block;height:100%;border-radius:10px;background:var(--arena)}
 .fm b{text-align:right;font-variant-numeric:tabular-nums}
 .dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.ped-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}.ped-k>div{background:var(--bg2);border-radius:18px;padding:14px;min-width:0}.ped-k b{display:block;font-size:clamp(19px,2.4vw,28px);letter-spacing:-.5px}@media(max-width:560px){.ped-k{grid-template-columns:.8fr 1.4fr 1fr;gap:8px}.ped-k>div{padding:12px}}
+.ped-k small,.ped-l small{color:var(--muted);font-size:13px;display:block}
+.ped-l>div{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid var(--line)}.ped-d{text-align:right;white-space:nowrap}
 .pronto{display:flex;gap:14px;align-items:center;padding:16px;border-radius:18px;background:var(--bg2);color:var(--muted);font-size:14px}
 .pronto b{color:var(--text)}
 /* Bot */
@@ -429,14 +432,13 @@ main{padding:30px 34px 70px;min-width:0}
     <!-- MÉTRICAS -->
     <section class="vista" id="v-metricas">
       <div class="cab"><div><small>Lo que pasa con los huéspedes y los mensajes</small><h1>Métricas</h1></div></div>
+      <div class="tarjeta"><h2>Pedidos y ventas</h2><p>Lo que piden por WhatsApp y por la página, últimos 30 días. <span id="pedAct"></span></p><div id="pedM"><p style="margin:0">Cargando pedidos…</p></div></div>
       <div class="kpis" id="kpisM"></div>
       <div class="tarjeta"><h2>Mensajes enviados · últimos 14 días</h2><p>Cada barra es un día. Sirve para ver si estamos escribiendo con constancia.</p><div class="graf" id="grafM"></div></div>
       <div class="dos">
         <div class="tarjeta"><h2>Idioma de los huéspedes</h2><p>De los que tienen WhatsApp en la lista de mensajes.</p><div class="filas-m" id="idiomasM"></div></div>
         <div class="tarjeta"><h2>Contacto con la semana</h2><p>Reservas de los próximos 8 días.</p><div class="filas-m" id="contactoM"></div></div>
       </div>
-      <div class="tarjeta"><h2>Pedidos y ventas</h2>
-        <div class="pronto"><svg class="ic" style="width:26px;height:26px"><use href="#i-enchufe"/></svg><span><b>Se activa al conectar Loggro.</b> Aquí vamos a ver cuántos huéspedes que recibieron mensaje terminaron pidiendo desayuno, cuánto vendimos y qué platos piden más.</span></div></div>
     </section>
 
     <!-- CHATS (bandeja BE bot) -->
@@ -970,11 +972,20 @@ let CH={contactos:[],mensajes:[],modo:"todos",sel:null,busca:"",cargado:false,er
 async function chRpc(f,body){const r=await fetch(WA.rpc+f,{method:"POST",headers:{apikey:WA.key,Authorization:"Bearer "+WA.key,"Content-Type":"application/json"},body:JSON.stringify(body)});if(!r.ok)throw new Error("rpc "+r.status);return r.json()}
 async function chFn(ruta,body){const r=await fetch(WA.fn+"/"+ruta,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({codigo:WA.cod,...body})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||("Error "+r.status));return j}
 async function chCargar(){
-  try{const d=await chRpc("wa_leer",{p_codigo:WA.cod});CH.contactos=d.contactos||[];CH.mensajes=d.mensajes||[];CH.prueba=d.modo_prueba!==false;CH.error=null;CH.cargado=true}
+  try{const d=await chRpc("wa_leer",{p_codigo:WA.cod});CH.contactos=d.contactos||[];CH.mensajes=d.mensajes||[];CH.pedidos=d.pedidos||[];CH.ult=Date.now();CH.prueba=d.modo_prueba!==false;CH.error=null;CH.cargado=true}
   catch(e){CH.error="No se pudieron leer los chats. Revisa el internet.";}
-  chCuenta();
+  chCuenta();pintarPedidos();
   if($("v-chats").classList.contains("on")){const firma=JSON.stringify([CH.contactos.length,CH.mensajes.length,CH.mensajes.at(-1)?.id,CH.mensajes.at(-1)?.estado,CH.sel,CH.modo,CH.busca,CH.error]);if(firma!==CH.ultimoPintado){CH.ultimoPintado=firma;chPintar()}}
 }
+function pintarPedidos(){
+  const P=(CH.pedidos||[]).filter(p=>p.tipo==="pedido"),h=CH.ult?new Date(CH.ult).toLocaleTimeString("es-CO",{hour:"numeric",minute:"2-digit"}):"";
+  $("pedAct").textContent=CH.error?(h?"Sin conexión: lo último es de las "+h:"Sin conexión."):"Actualizado "+h;
+  if(!CH.ult)return;
+  const plata=n=>"$"+Number(n||0).toLocaleString("es-CO"),v=P.filter(p=>p.estado!=="cancelado"),tot=v.reduce((a,p)=>a+(+(p.datos||{}).total||0),0),ab=v.filter(p=>p.estado!=="entregado").length;
+  const EST={nuevo:"Pedido nuevo",preparando:"Preparando",listo:"Listo",entregado:"Entregado",cancelado:"Cancelado"},cu={};
+  v.forEach(p=>((p.datos||{}).items||[]).forEach(i=>cu[i.producto]=(cu[i.producto]||0)+(+i.cantidad||1)));
+  const top=Object.entries(cu).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([n,c])=>`${esc(n)} (${c})`).join(", ");
+  $("pedM").innerHTML=`<div class="ped-k"><div><b>${v.length}</b><small>Pedidos</small></div><div><b>${plata(tot)}</b><small>Total</small></div><div><b>${ab}</b><small>Por entregar</small></div></div>${top?`<p>Lo que más piden: ${top}</p>`:""}<div class="ped-l">${[...P].sort((a,b)=>b.id-a.id).slice(0,10).map(p=>{const d=p.datos||{};return `<div><span><b>${esc(d.nombre||chNombre({tel:p.tel}))}</b><small>${esc((d.items||[]).map(i=>i.cantidad+" × "+i.producto).join(", "))}</small></span><span class="ped-d"><b>${plata(d.total)}</b><small>${EST[p.estado]||esc(p.estado)}</small></span></div>`}).join("")||"<p>Todavía no hay pedidos.</p>"}</div><p style="margin:14px 0 0"><a class="cap chica" href="bot/#crm" style="text-decoration:none">Abrir el CRM →</a></p><p style="margin:12px 0 0">Las ventas del local que se registran en Loggro todavía no salen aquí.</p>`}
 function chCuenta(){const n=CH.contactos.reduce((a,c)=>a+(c.no_leidos||0),0);document.querySelectorAll('[data-c="chats"]').forEach(e=>{e.textContent=n;e.hidden=!n})}
 function chNombre(c){const h=porTel[c.tel];return c.nombre||(h&&h.completo)||("+"+c.tel)}
 function chIni(c){return (chNombre(c).replace(/[^A-Za-zÁÉÍÓÚÑáéíóúñ ]/g,"").trim()[0]||"#").toUpperCase()}
@@ -1029,6 +1040,7 @@ document.addEventListener("click",async e=>{
 });
 document.addEventListener("input",e=>{if(e.target.id==="chBuscar"){CH.busca=e.target.value;chPintar()}});
 document.addEventListener("keydown",e=>{if(e.target.id==="chTxt"&&e.key==="Enter"&&!e.shiftKey&&!matchMedia("(max-width:860px)").matches){e.preventDefault();$("chEnviar")?.click()}});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)chCargar()});
 chCargar();setInterval(()=>{if(!document.hidden&&!$("v-chats").classList.contains("on"))chCargar()},30000);
 
 refrescar();
