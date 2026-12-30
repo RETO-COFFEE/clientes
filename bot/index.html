@@ -319,10 +319,9 @@ const hab=(h,l)=>h.hab?` (${h.hab})`:"";
 const FRANJAS=[
  {k:"desayuno",d:5,h:11,ic:"☀️",t:"Hora del desayuno",r:"5:00 a. m. – 10:59 a. m."},
  {k:"almuerzo",d:11,h:14,ic:"🥪",t:"Hora del almuerzo",r:"11:00 a. m. – 1:59 p. m."},
- {k:"tarde",d:14,h:19,ic:"🍰",t:"Hora de la merienda",r:"2:00 p. m. – 6:59 p. m."},
- {k:"cena",d:19,h:22,ic:"🌆",t:"Hora de la cena",r:"7:00 p. m. – 9:59 p. m."},
- {k:"noche",d:22,h:29,ic:"🌙",t:"Ya cerramos · desayuno de mañana",r:"10:00 p. m. – 4:59 a. m."}];
-function franja(dt=new Date()){let x=dt.getHours();if(x<5)x+=24;return FRANJAS.find(f=>x>=f.d&&x<f.h)||FRANJAS[4]}
+ // Preapertura (30-dic-2026): abierto de 7:00 a. m. a 2:00 p. m. Al ampliar el horario, volver a poner las franjas "tarde" (14–19) y "cena" (19–22) y que "noche" empiece a las 22.
+ {k:"noche",d:14,h:29,ic:"🌙",t:"Ya cerramos · desayuno de mañana",r:"2:00 p. m. – 4:59 a. m."}];
+function franja(dt=new Date()){let x=dt.getHours();if(x<5)x+=24;return FRANJAS.find(f=>x>=f.d&&x<f.h)||FRANJAS[FRANJAS.length-1]}
 const GANCHO={
  desayuno:{es:["¡buenos días! ☀️ ¿Ya desayunaste?","¡buen día! ☕ El café ya está recién hecho.","¡feliz mañana! 🍳 Hoy deja el desayuno en nuestras manos."],
   en:["good morning! ☀️ Had breakfast yet?","good morning! ☕ The coffee is freshly brewed.","happy morning! 🍳 Leave breakfast in our hands today."],
@@ -358,9 +357,9 @@ const OFERTA={
  cierre:{es:h=>`Hasta las 2:00 p. m. te llevamos tu pedido a la habitación${hab(h)} o te esperamos en nuestro punto físico. Y si prefieres, deja agendado el desayuno de mañana.`,
   en:h=>`Until 2:00 p.m. we bring your order to your room${hab(h)} or welcome you at our coffee shop. You can also book tomorrow's breakfast now.`,
   pt:h=>`Até as 14h levamos o seu pedido até o quarto${hab(h)} ou te esperamos no nosso espaço físico. Se preferir, já deixe agendado o café da manhã de amanhã.`},
- noche:{es:h=>`Agenda hoy el desayuno de mañana y te lo llevamos a tu habitación${hab(h)} a la hora que elijas, o te esperamos en nuestro punto físico desde las 6:00 a. m.`,
-  en:h=>`Book tomorrow's breakfast today and we'll bring it to your room${hab(h)} at the time you choose, or welcome you at our coffee shop from 6:00 a.m.`,
-  pt:h=>`Agende hoje o café da manhã de amanhã e levamos até o seu quarto${hab(h)} no horário que você escolher, ou te esperamos no nosso espaço físico a partir das 6h.`}};
+ noche:{es:h=>`Agenda hoy el desayuno de mañana y te lo llevamos a tu habitación${hab(h)} a la hora que elijas, o te esperamos en nuestro punto físico desde las 7:00 a. m.`,
+  en:h=>`Book tomorrow's breakfast today and we'll bring it to your room${hab(h)} at the time you choose, or welcome you at our coffee shop from 7:00 a.m.`,
+  pt:h=>`Agende hoje o café da manhã de amanhã e levamos até o seu quarto${hab(h)} no horário que você escolher, ou te esperamos no nosso espaço físico a partir das 7h.`}};
 
 const IDIOMA={es:"es",en:"en",pt:"pt_BR"};
 function lengua(h){return IDIOMA[h.lang]?h.lang:"es"}
