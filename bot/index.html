@@ -120,7 +120,7 @@ h1{font-size:22px;margin:0 0 4px}.sub{color:var(--m);margin:0 0 18px;font-size:1
 .ajuste{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--l)}
 .ajuste p{margin:2px 0 0;color:var(--m);font-size:13.5px}
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.kanban{display:grid;grid-template-columns:repeat(4,minmax(220px,1fr));gap:12px;overflow:auto}
+.kanban{display:grid;grid-template-columns:repeat(5,minmax(210px,1fr));gap:12px;overflow:auto}
 .col{background:#fff;border:1px solid var(--l);border-radius:12px;padding:12px;min-height:300px}
 .col h3{font-size:14px;margin:0 0 10px;display:flex;justify-content:space-between}.tarjeta{border:1px solid var(--l);border-radius:10px;padding:10px;margin-bottom:8px;font-size:13.5px}
 .tarjeta small{color:var(--m);display:block}
@@ -251,8 +251,14 @@ V.disparadores=()=>{$("main").innerHTML=`<h1>Disparadores IA</h1><p class="sub">
   ${[["Escribe 'asesor', 'humano' o 'persona'","Avisa que lo atiende el equipo y se pausa","Activo"],["Escribe por primera vez","Saluda y ofrece recoger, habitación o mesa","Activo"],["Pide la carta o el menú","Envía el link de la carta","Activo"],["Hace un pedido","Arma el resumen con total y pide confirmación","Activo"],["Se queja","Pide disculpas y lo pasa al equipo","Activo"],["Escribe en inglés","Responde en inglés","Activo"]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td><span class="est">${r[2]}</span></td></tr>`).join("")}</tbody></table></div>`};
 V.campos=()=>{$("main").innerHTML=`<h1>Campos personalizados</h1><p class="sub">Datos que se guardan de cada contacto.</p><div class="card"><table class="tabla"><thead><tr><th>Campo</th><th>De dónde sale</th></tr></thead><tbody>
   ${[["Nombre","Perfil de WhatsApp o reserva de Bahía 79"],["Teléfono","WhatsApp"],["Habitación","LobbyPMS (si es huésped)"],["Fecha de llegada y salida","LobbyPMS"],["Etiquetas","El equipo, desde el Inbox"],["Notas","El equipo, desde el Inbox"],["Bot activo","Se apaga cuando responde una persona"]].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join("")}</tbody></table></div>`};
-V.crm=()=>{const etapas=[["Nuevo",c=>!(c.etiquetas||[]).some(e=>/pedido|recoger|mesa|entregado/i.test(e))],["Pidió",c=>(c.etiquetas||[]).some(e=>/pidi|pedido|recoger/i.test(e))],["Reservó mesa",c=>(c.etiquetas||[]).some(e=>/mesa/i.test(e))],["Entregado",c=>(c.etiquetas||[]).some(e=>/entregado/i.test(e))]];
-  $("main").innerHTML=`<h1>CRM</h1><p class="sub">Se mueve con las etiquetas del contacto (ej. "pidió para recoger", "reservó mesa", "entregado").</p><div class="kanban">${etapas.map(([t,f])=>{const cs=S.contactos.filter(f);return `<div class="col"><h3>${t}<span>${cs.length}</span></h3>${cs.map(c=>`<div class="tarjeta" data-abrir="${esc(c.tel)}" style="cursor:pointer"><b>${esc(nombre(c))}</b><small>${hace(c.ultimo_entrante)}</small></div>`).join("")}</div>`}).join("")}</div>`};
+V.crm=()=>{const act=p=>["nuevo","preparando","listo"].includes(p.estado),conPed=new Set(S.pedidos.filter(act).map(p=>p.tel));
+  const resumen=p=>{const d=p.datos||{};return p.tipo==="pedido"?(d.items||[]).map(i=>`${i.cantidad} × ${i.producto}`).join(", "):p.tipo==="reserva"?`${d.personas} personas · ${d.fecha} · ${d.hora}`:d.cambio||d.detalle||""};
+  const tarjeta=p=>{const d=p.datos||{},c=S.contactos.find(x=>x.tel===p.tel)||{tel:p.tel},sg=SIG[p.estado];return `<div class="tarjeta"><b>${esc(d.nombre||nombre(c))}</b>${p.tipo!=="pedido"?`<small>${TIPO[p.tipo]||esc(p.tipo)}</small>`:""}<small>${esc(resumen(p))}</small>${p.tipo==="pedido"?`<small><b>${plata(d.total)}</b> · ${MODO[d.modo]||esc(d.modo||"")}${d.habitacion?" · Hab. "+esc(d.habitacion):""}</small>`:""}${p.tipo==="pedido"&&d.hora?`<small>${esc(d.hora)}</small>`:""}<div class="pacc" style="margin-top:8px"><button class="btn sec chica" data-abrir="${esc(p.tel)}"><i class="fa-brands fa-whatsapp"></i> Chat</button>${sg?`<button class="btn chica" data-pest="${p.id}|${sg[0]}">${sg[1]}</button>`:""}</div></div>`};
+  const charla=S.contactos.filter(c=>c.ultimo_entrante&&!conPed.has(c.tel)&&!S.pedidos.some(p=>p.tel===c.tel));
+  const cols=[["Conversando",charla.map(c=>`<div class="tarjeta" data-abrir="${esc(c.tel)}" style="cursor:pointer"><b>${esc(nombre(c))}</b><small>${esc((msgsDe(c.tel).at(-1)?.texto||"").slice(0,70))}</small><small>${hace(c.ultimo_entrante)}</small></div>`)],
+    ...[["Pedido nuevo","nuevo"],["Preparando","preparando"],["Listo","listo"],["Entregado","entregado"]].map(([t,e])=>[t,S.pedidos.filter(p=>p.estado===e).map(tarjeta)])];
+  const v=S.pedidos.filter(p=>p.tipo==="pedido"&&p.estado!=="cancelado");
+  $("main").innerHTML=`<h1>CRM</h1><p class="sub">Cada pedido entra solo en «Pedido nuevo» y avanza cuando tocas su botón. Últimos 30 días: <b>${v.length} pedido${v.length===1?"":"s"} · ${plata(v.reduce((a,p)=>a+(+p.datos.total||0),0))}</b></p><div class="kanban">${cols.map(([t,x])=>`<div class="col"><h3>${t}<span>${x.length}</span></h3>${x.join("")}</div>`).join("")}</div>`};
 V.centro=async()=>{$("main").innerHTML=`<h1>Centro de IA</h1><p class="sub">El guion de Sara: personalidad, carta, precios y reglas. Modelo: Claude Haiku 5.5.</p>${adminPuerta()}`;
   if(!S.admin)return;await cargarCfg();if(S.ver!=="centro")return;
   $("main").innerHTML=`<h1>Centro de IA</h1><p class="sub">El guion de Sara: personalidad, carta, precios y reglas. Modelo: Claude Haiku 5.5.</p><div class="card"><textarea id="prompt" style="width:100%;min-height:60vh;border:1px solid var(--l);border-radius:8px;padding:12px;font-family:ui-monospace,monospace;font-size:13px">${esc(S.cfg.prompt_sara||"")}</textarea><div style="display:flex;gap:10px;margin-top:10px"><button class="btn" data-acc="guardarPrompt">Guardar guion</button><span class="sub" style="margin:auto 0">${(S.cfg.prompt_sara||"").length.toLocaleString("es-CO")} caracteres</span></div></div>`};
@@ -282,7 +288,7 @@ function avisar(){const ids=S.pedidos.filter(p=>p.estado==="nuevo").map(p=>p.id)
   const nuevos=ids.filter(i=>!S.vistos.has(i));ids.forEach(i=>S.vistos.add(i));if(!nuevos.length)return;
   try{const a=new (window.AudioContext||window.webkitAudioContext)();[0,.18,.36].forEach((t,i)=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=[880,1175,1568][i];g.gain.setValueAtTime(.25,a.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+t+.16);o.connect(g).connect(a.destination);o.start(a.currentTime+t);o.stop(a.currentTime+t+.17)})}catch(_){}
   toast(nuevos.length>1?`${nuevos.length} pedidos nuevos`:"🔔 Pedido nuevo de WhatsApp");document.title="🔔 Pedido nuevo · BE bot";setTimeout(()=>document.title="BE bot · RETO Coffee",8000)}
-const MODO={recoger:"Para recoger",habitacion:"A la habitación",mesa:"En mesa",domicilio:"Domicilio"},TIPO={pedido:"Pedido",reserva:"Reserva de mesa",modificar:"Cambio de pedido",queja:"Queja"};
+const MODO={recoger:"Para recoger",habitacion:"A la habitación",mesa:"En mesa",domicilio:"Domicilio",local:"En RETO Coffee"},TIPO={pedido:"Pedido",reserva:"Reserva de mesa",modificar:"Cambio de pedido",queja:"Queja"};
 const SIG={nuevo:["preparando","Empezar"],preparando:["listo","Listo"],listo:["entregado","Entregado"]};
 function abrirNuevo(){if($("nuevo"))return;const d=document.createElement("div");d.id="nuevo";d.className="modal";
   d.innerHTML=`<div class="card caja"><div class="pcab"><b>Escribir a un número</b><button class="btn sec chica" data-acc="nuevoCerrar"><i class="fa-solid fa-xmark"></i></button></div>
@@ -405,7 +411,7 @@ function plata(n){return "$"+Number(n||0).toLocaleString("es-CO")}
 V.pedidos=()=>{const f=S.pedFiltro,act=p=>["nuevo","preparando","listo"].includes(p.estado);
   const lista=S.pedidos.filter(p=>f==="activos"?act(p):f==="hoy"?new Date(p.creado).toDateString()===new Date().toDateString():true);
   const hoy=S.pedidos.filter(p=>p.tipo==="pedido"&&p.estado!=="cancelado"&&new Date(p.creado).toDateString()===new Date().toDateString());
-  $("main").innerHTML=`<h1>Pedidos</h1><p class="sub">Lo que Sara registra en WhatsApp: pedidos, reservas, cambios y quejas. Suena una alerta cuando llega uno nuevo.</p>
+  $("main").innerHTML=`<h1>Pedidos</h1><p class="sub">Lo que llega por WhatsApp, de la página o de Sara: pedidos, reservas, cambios y quejas. Suena una alerta cuando llega uno nuevo.</p>
   <div class="kpis"><div class="card kpi"><small>Pedidos hoy</small><b>${hoy.length}</b></div><div class="card kpi"><small>Vendido hoy (sin domicilio)</small><b>${plata(hoy.reduce((a,p)=>a+(+p.datos.total||0),0))}</b></div><div class="card kpi"><small>Por atender</small><b>${S.pedidos.filter(act).length}</b></div></div>
   <div class="seg" style="margin:14px 0">${[["activos","Por atender"],["hoy","Hoy"],["todos","Últimos 30 días"]].map(([k,t])=>`<button data-ped="${k}" class="${f===k?"on":""}">${t}</button>`).join("")}</div>
   <div class="peds">${lista.map(p=>{const d=p.datos||{},c=S.contactos.find(x=>x.tel===p.tel)||{tel:p.tel},sg=SIG[p.estado];
@@ -425,7 +431,7 @@ document.addEventListener("click",async e=>{
   const sh=t.closest("[data-selh]");if(sh){S.selH=S.selH||new Set();sh.checked?S.selH.add(sh.dataset.selh):S.selH.delete(sh.dataset.selh);return V.huespedes()}
   const sg=t.closest("[data-selg]");if(sg){const [k,modo]=sg.dataset.selg.split("|"),hoy=hoyCO();S.selH=S.selH||new Set();S.H.filter(h=>h.tel&&grupoH(h,hoy)===k&&(modo==="todos"||!S.contactos.some(c=>c.tel===h.tel))).forEach(h=>S.selH.add(h.tel));return V.huespedes()}
   const pf=t.closest("[data-ped]");if(pf){S.pedFiltro=pf.dataset.ped;return V.pedidos()}
-  const pe=t.closest("[data-pest]");if(pe){const [id,es]=pe.dataset.pest.split("|");if(es==="cancelado"&&!confirm("¿Cancelar este pedido?"))return;try{await rpc("wa_pedido_estado",{p_codigo:COD,p_id:+id,p_estado:es});const p=S.pedidos.find(x=>x.id==id);if(p)p.estado=es;V.pedidos();pintarMenu()}catch(err){toast(err.message)}return}
+  const pe=t.closest("[data-pest]");if(pe){const [id,es]=pe.dataset.pest.split("|");if(es==="cancelado"&&!confirm("¿Cancelar este pedido?"))return;try{await rpc("wa_pedido_estado",{p_codigo:COD,p_id:+id,p_estado:es});const p=S.pedidos.find(x=>x.id==id);if(p)p.estado=es;(S.ver==="crm"?V.crm:V.pedidos)();pintarMenu()}catch(err){toast(err.message)}return}
   const md=t.closest("[data-modo]");if(md){S.modo=md.dataset.modo;return V.inbox()}
   const ch=t.closest("[data-tel]");if(ch){S.sel=ch.dataset.tel;return V.inbox()}
   const ab=t.closest("[data-abrir]");if(ab){S.sel=ab.dataset.abrir;S.busca="";return ir("inbox")}
