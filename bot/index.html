@@ -81,7 +81,7 @@ h1{font-size:22px;margin:0 0 4px}.sub{color:var(--m);margin:0 0 18px;font-size:1
 .dia{align-self:center;background:#fff;color:#666;font-size:12px;padding:4px 10px;border-radius:8px;box-shadow:0 1px 1px rgba(0,0,0,.06)}
 .escribir{border-top:1px solid var(--l);padding:10px 12px}
 .escribir textarea{width:100%;resize:none;border:1px solid var(--l);border-radius:8px;padding:10px 12px;min-height:44px;max-height:140px;outline:0}
-.ico{display:flex;align-items:center;gap:14px;margin-top:8px;color:#888}.ico .btn{margin-left:auto}
+.ico{display:flex;align-items:center;gap:14px;margin-top:8px;color:#888}.ico .gen{margin-left:auto}@media(max-width:480px){.ico{gap:10px}.ico .btn{padding-left:12px;padding-right:12px;white-space:nowrap}}
 .cerrada{border-top:1px solid var(--l);padding:12px 16px;font-size:13.5px;color:var(--m);background:#fafafa}
 .perfil{padding:20px;overflow:auto}
 .perfil h3{text-align:center;margin:0}.perfil .tel{text-align:center;color:var(--m);font-size:13px;margin:2px 0 16px}
@@ -215,7 +215,7 @@ V.inbox=()=>{
   const lista=base.filter(c=>S.modo==="todos"||(S.modo==="bot"?c.bot_activo:!c.bot_activo));
   const c=S.contactos.find(x=>x.tel===S.sel);
   if(c&&c.no_leidos){c.no_leidos=0;rpc("wa_marcar_leido",{p_codigo:COD,p_tel:c.tel}).catch(()=>{});pintarMenu()}
-  const borr=$("txt")?.value||"",foco=document.activeElement&&document.activeElement.id;
+  const borr=$("txt")?.dataset.para===S.sel?$("txt").value:"",foco=document.activeElement&&document.activeElement.id;
   const ms=c?msgsDe(c.tel):[];let dia="";
   $("main").innerHTML=`${S.prueba?'<div class="aviso"><b>Modo prueba:</b> Sara y los envíos solo funcionan con los números de prueba (Ajustes).</div>':""}
   <div class="inbox ${c?"abierto":""}">
@@ -226,7 +226,7 @@ V.inbox=()=>{
     <div class="cab"><button class="volver" data-acc="volver"><i class="fa-solid fa-arrow-left"></i></button><span class="av">${esc(ini(c))}<em><i class="fa-brands fa-whatsapp"></i></em></span><div><b>${esc(nombre(c))}</b><small>Asignar conversación <i class="fa-solid fa-chevron-down"></i></small></div><div class="esp"><i class="fa-regular fa-star"></i><i class="fa-solid fa-ellipsis-vertical"></i></div></div>
     ${c.atencion?`<div class="alerta"><span><i class="fa-solid fa-bell"></i> ${esc(c.atencion)}</span><button class="btn chica" data-acc="atendido">Ya lo atendí</button></div>`:""}<div class="botbar ${c.bot_activo?"":"humano"}" data-acc="bot"><span style="color:inherit;font-weight:700"><i class="fa-solid fa-robot"></i> ${c.bot_activo?"El bot está activo":"Atiende un humano · bot en pausa"}</span><span>Clic para cambiar</span></div>
     <div class="msgs" id="msgs">${ms.map(m=>{const d=new Date(m.creado).toLocaleDateString("es-CO",{weekday:"long",day:"numeric",month:"long"});const sep=d!==dia?(dia=d,`<div class="dia">${esc(d)}</div>`):"";const est=m.dir==="out"?({read:'<i class="fa-solid fa-check-double" style="color:#53bdeb"></i>',delivered:'<i class="fa-solid fa-check-double"></i>',sent:'<i class="fa-solid fa-check"></i>',failed:'<i class="fa-solid fa-circle-exclamation" style="color:#ef4444"></i>'}[m.estado]||""):"";return sep+`<div class="m ${m.dir} ${m.origen==="bot"?"bot":""} ${m.estado==="failed"?"falla":""}">${cuerpoMsg(m)}<small>${m.origen==="bot"?"Sara · ":m.origen==="equipo"?"Equipo · ":m.origen==="plantilla"?"Plantilla · ":""}${new Date(m.creado).toLocaleTimeString("es-CO",{hour:"numeric",minute:"2-digit"})} ${est}${m.error?" · "+esc(m.error):""}</small></div>`}).join("")||'<div class="vacio">Sin mensajes.</div>'}</div>
-    ${abierta(c)?`<div class="escribir"><textarea id="txt" rows="2" placeholder="Mensaje...">${esc(borr)}</textarea><div class="ico"><i class="fa-brands fa-whatsapp" style="color:var(--wa)"></i><i class="fa-regular fa-face-smile"></i><i class="fa-solid fa-bolt"></i><button class="btn" data-acc="enviar">Enviar</button></div></div>`:`<div class="cerrada"><i class="fa-solid fa-lock"></i> Pasaron más de 24 h desde su último mensaje. WhatsApp solo deja escribirle con una <b>plantilla aprobada</b> (Mensajes masivos).</div>`}`}
+    ${abierta(c)?`<div class="escribir"><textarea id="txt" data-para="${esc(c.tel)}" rows="${borr.length>90?4:2}" placeholder="Mensaje..." ${S.gen?.tel===c.tel&&S.gen.cargando?"readonly":""}>${esc(borr)}</textarea><div class="ico"><i class="fa-brands fa-whatsapp" style="color:var(--wa)"></i><i class="fa-regular fa-face-smile"></i><i class="fa-solid fa-bolt"></i><button class="btn sec gen" data-acc="generar" title="La IA escribe la respuesta; tú la revisas y la envías" ${S.gen?.cargando?"disabled":""}><i class="fa-solid ${S.gen?.tel===c.tel&&S.gen.cargando?"fa-spinner fa-spin":"fa-wand-magic-sparkles"}"></i> ${S.gen?.tel===c.tel&&S.gen.cargando?"Escribiendo…":S.gen?.tel===c.tel&&S.gen.texto&&S.gen.texto===borr?"Otra respuesta":"Generar respuesta"}</button><button class="btn" data-acc="enviar">Enviar</button></div></div>`:`<div class="cerrada"><i class="fa-solid fa-lock"></i> Pasaron más de 24 h desde su último mensaje. WhatsApp solo deja escribirle con una <b>plantilla aprobada</b> (Mensajes masivos).</div>`}`}
    </section>
    <section class="c3">${c?perfil(c):""}</section>
   </div>`;
@@ -447,6 +447,10 @@ document.addEventListener("click",async e=>{
       $("nuevo").remove();toast(conBot?"Enviado · Sara atiende este chat":"Enviado");await cargar();S.sel=n;S.modo="todos";V.inbox()}
     else if(acc==="atendido"){await rpc("wa_atendido",{p_codigo:COD,p_tel:c.tel});c.atencion=null;V.inbox()}
     else if(acc==="bot"){await fn("bot",{tel:c.tel,activo:!c.bot_activo});c.bot_activo=!c.bot_activo;toast(c.bot_activo?"Sara vuelve a responder":"Bot en pausa: respondes tú");V.inbox()}
+    else if(acc==="generar"){const act=$("txt").value.trim(),previo=S.gen?.tel===c.tel&&S.gen.texto===$("txt").value?S.gen.texto:"";
+      S.gen={tel:c.tel,cargando:true};V.inbox();let txt="";
+      try{const r=await fn("sugerir",{tel:c.tel,idea:previo?"":act,anterior:previo});txt=r.texto||""}
+      finally{S.gen={tel:c.tel,texto:txt};if(S.ver==="inbox"&&S.sel===c.tel){if(txt&&$("txt"))$("txt").value=txt;V.inbox();const t=$("txt");if(t&&txt&&innerWidth>900){t.focus()}}}}
     else if(acc==="enviar"){const txt=$("txt").value.trim();if(!txt)return;a.disabled=true;const r=await fn("enviar",{tel:c.tel,texto:txt});$("txt").value="";if(!r.ok)toast("No salió: "+(r.error||""));c.bot_activo=false;await cargar();V.inbox()}
     else if(acc==="etq"){const n=prompt("Etiqueta (ej. "+(S.etiq.slice(0,3).join(", ")||"cliente frecuente")+")");if(n&&n.trim()){c.etiquetas=[...(c.etiquetas||[]),n.trim()];await guardarContacto(c);V.inbox()}}
     else if(acc==="notas"){c.notas=$("notas").value;await guardarContacto(c);toast("Notas guardadas")}
