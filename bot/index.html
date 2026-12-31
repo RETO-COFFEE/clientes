@@ -285,10 +285,27 @@ function adminPuerta(){return S.admin?"":`<b>Clave de administrador</b><p class=
 async function cargarCfg(){try{S.cfg=await rpc("wa_admin_leer",{p_clave:S.admin})}catch(e){S.admin=null;toast("Clave incorrecta");pintar()}}
 
 // ---------- acciones ----------
+// Notas de voz y fotos del cliente: se traen al tocarlas y quedan en memoria (el chat se repinta solo y el audio no se corta).
+const MED={};let SUENA=null;
+function medio(id,tipo){const x=MED[id]||{};if(tipo==="image"&&x.url)return `<span data-med="${id}" data-tipo="image"><img class="foto" src="${x.url}" alt="Foto del cliente"></span>`;
+  const on=SUENA===id;return `<button class="btn sec chica" data-med="${id}" data-tipo="${tipo}"><i class="fa-solid ${x.carga?"fa-spinner fa-spin":tipo==="image"?"fa-image":on?"fa-pause":"fa-play"}"></i> ${x.carga?"Cargando…":tipo==="image"?"Ver foto":on?"Pausar":"Escuchar nota de voz"}${tipo==="audio"&&x.dur?" · "+x.dur:""}</button>`}
+function repintaMed(id){document.querySelectorAll(`[data-med="${id}"]`).forEach(e=>{e.outerHTML=medio(id,e.dataset.tipo)})}
+async function tocarMed(id,tipo){const x=MED[id]=MED[id]||{};if(x.carga)return;
+  if(!x.url){x.carga=true;repintaMed(id);
+    try{const r=await fetch(FN+"/media",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({codigo:COD,id})});
+      if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||("Error "+r.status));x.url=URL.createObjectURL(await r.blob())}
+    catch(err){x.carga=false;repintaMed(id);return toast(err.message)}
+    x.carga=false}
+  if(tipo==="image")return repintaMed(id);
+  if(!x.au){const a=x.au=new Audio(x.url),fin=()=>{if(SUENA===id)SUENA=null;repintaMed(id)};a.onended=a.onpause=fin;a.onplay=()=>{SUENA=id;repintaMed(id)};
+    a.onloadedmetadata=()=>{const s=Math.round(a.duration);if(isFinite(s)){x.dur=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");repintaMed(id)}}}
+  if(!x.au.paused)return x.au.pause();
+  for(const k in MED)if(MED[k].au&&!MED[k].au.paused)MED[k].au.pause();
+  try{await x.au.play()}catch(err){repintaMed(id);toast(err.name==="NotAllowedError"?"Ya cargó: toca otra vez para escucharla":"Este navegador no puede reproducirla: ábrela en Chrome")}}
 function cuerpoMsg(m){const t=m.texto||"";let f=t.match(/^\[Foto: ([a-z-]+)\]$/);if(f&&FOTO[f[1]])return `<img class="foto" src="../fotos/${FOTO[f[1]]}.jpg" alt="">`;
   f=t.match(/^\[Carta (\d)\]\s*(.*)$/);if(f)return `<img class="foto" src="../fotos/carta-${f[1]}.jpg" alt="">${f[2]?"<br>"+esc(f[2]):""}`;
-  if(m.tipo==="image")return `<i class="fa-solid fa-image"></i> Foto del cliente${t.replace(/^\[image\]\s*/,"")?": "+esc(t.replace(/^\[image\]\s*/,"")):""} <small style="display:inline">(ábrela en WhatsApp)</small>`;
-  if(m.tipo==="audio")return '<i class="fa-solid fa-microphone"></i> Nota de voz (escúchala en WhatsApp)';
+  if(m.tipo==="image"){const pie=t.replace(/^\[image\]\s*/,"");return (m.dir==="in"?medio(m.id,"image"):'<i class="fa-solid fa-image"></i> Foto')+(pie?"<br>"+esc(pie):"")}
+  if(m.tipo==="audio")return m.dir==="in"?medio(m.id,"audio"):'<i class="fa-solid fa-microphone"></i> Nota de voz';
   return esc(t)}
 const FOTO={omelette:"omelette",revueltos:"revueltos","revuelto-sencillo":"revuelto-sencillo",fritos:"fritos",hervidos:"hervidos","waffle-bono":"waffle-bono","jamon-queso":"jamon-queso","pollo-trufa":"pollo-trufa",hamburguesa:"hamburguesa","pollo-teriyaki":"pollo-teriyaki",canasta:"canasta",frutas:"frutas",jugos:"jugos",limonadas:"limonadas",cafes:"cafes"};
 function avisar(){const ids=S.pedidos.filter(p=>p.estado==="nuevo").map(p=>p.id);if(S.vistos===null){S.vistos=new Set(ids);return}
@@ -432,6 +449,7 @@ V.pedidos=()=>{const f=S.pedFiltro,act=p=>["nuevo","preparando","listo"].include
 document.addEventListener("click",async e=>{
   const t=e.target;
   if(t.closest("#burger")){innerWidth<=900?document.body.classList.toggle("abierto"):document.body.classList.toggle("cerrado");return}
+  const nv=t.closest("button[data-med]");if(nv)return tocarMed(+nv.dataset.med,nv.dataset.tipo);
   const v=t.closest("[data-ver]");if(v)return ir(v.dataset.ver);
   const eg=t.closest("[data-envg]");if(eg){const k=eg.dataset.envg,hoy=hoyCO(),todos=S.H.filter(h=>h.tel&&grupoH(h,hoy));const lista=k==="nuevos"?todos.filter(h=>!yaEscrito(h)):k==="escritos"?todos.filter(yaEscrito):todos.filter(h=>grupoH(h,hoy)==="ahora");return abrirEnvio(lista,k==="nuevos"?"bienvenida":k==="escritos"?"remarketing":"")}
   const sh=t.closest("[data-selh]");if(sh){S.selH=S.selH||new Set();sh.checked?S.selH.add(sh.dataset.selh):S.selH.delete(sh.dataset.selh);return V.huespedes()}
