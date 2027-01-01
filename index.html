@@ -568,8 +568,13 @@ const FRANJAS=[
  {k:"almuerzo",d:11,h:14,ic:"🥪",t:"Hora del almuerzo",r:"11:00 a. m. – 1:59 p. m."},
  // Preapertura (30-dic-2026): abierto de 7:00 a. m. a 2:00 p. m. Al ampliar el horario, volver a poner las franjas "tarde" (14–19) y "cena" (19–22) y que "noche" empiece a las 22.
  {k:"noche",d:14,h:29,ic:"🌙",t:"Ya cerramos · desayuno de mañana",r:"2:00 p. m. – 4:59 a. m."}];
-function franja(dt=new Date()){let x=dt.getHours();if(x<5)x+=24;return FRANJAS.find(f=>x>=f.d&&x<f.h)||FRANJAS[FRANJAS.length-1]}
+// Solo el 31-dic-2026 (pedido de Deibys): abierto hasta las 9:00 p. m. Al pasar la fecha vuelve solo al horario normal.
+const HOY31={k:"hoy31",d:14,h:21,ic:"🎆",t:"Hoy abiertos hasta las 9:00 p. m.",r:"2:00 p. m. – 8:59 p. m."};
+function franja(dt=new Date()){if(dt.getFullYear()===2026&&dt.getMonth()===11&&dt.getDate()===31&&dt.getHours()>=14&&dt.getHours()<21)return HOY31;let x=dt.getHours();if(x<5)x+=24;return FRANJAS.find(f=>x>=f.d&&x<f.h)||FRANJAS[FRANJAS.length-1]}
 const GANCHO={
+ hoy31:{es:["¿ya pensaste qué cenar? 🌆","¡llegó la hora de la cena! 🍔","¿un antojo antes de despedir el año? 🎆"],
+  en:["thinking about dinner yet? 🌆","it's dinner time! 🍔","craving something tasty before the year ends? 🎆"],
+  pt:["já pensou no jantar? 🌆","chegou a hora do jantar! 🍔","vontade de algo gostoso antes da virada? 🎆"]},
  desayuno:{es:["¡buenos días! ☀️ ¿Ya desayunaste?","¡buen día! ☕ El café ya está recién hecho.","¡feliz mañana! 🍳 Hoy deja el desayuno en nuestras manos."],
   en:["good morning! ☀️ Had breakfast yet?","good morning! ☕ The coffee is freshly brewed.","happy morning! 🍳 Leave breakfast in our hands today."],
   pt:["bom dia! ☀️ Já tomou café da manhã?","bom dia! ☕ O café acabou de sair.","que manhã boa! 🍳 Hoje deixa o café da manhã com a gente."]},
@@ -589,6 +594,9 @@ const GANCHO={
   en:["do you know what you're having for breakfast tomorrow? ☀️","don't miss your RETO! ☕ A good breakfast is waiting for you tomorrow.","plan ahead and get tomorrow's breakfast ready 🥐"],
   pt:["já sabe o que vai tomar no café da manhã de amanhã? ☀️","não deixe para depois o seu RETO! ☕ Amanhã te espera um bom café da manhã.","antecipe-se e deixe pronto o café da manhã de amanhã 🥐"]}};
 const OFERTA={
+ hoy31:{es:h=>`HOY estamos abiertos hasta las 9:00 p. m. Tenemos hamburguesa RETO, Steak Philly, sándwich de pollo y trufa, sándwich de jamón y queso, y café. Te lo llevamos a tu habitación${hab(h)} o te esperamos en nuestro punto físico.`,
+  en:h=>`TODAY we are open until 9:00 p.m. We have the RETO Burger, Philly Steak, Chicken & Truffle Sandwich, Ham & Cheese Sandwich and coffee. We bring it to your room${hab(h)} or welcome you at our coffee shop.`,
+  pt:h=>`HOJE estamos abertos até as 21h. Temos Hambúrguer RETO, Steak Philly, sanduíche de frango com trufa, sanduíche de presunto e queijo, e café. Levamos até o seu quarto${hab(h)} ou te esperamos no nosso espaço físico.`},
  desayuno:{es:h=>`Te llevamos el desayuno a tu habitación${hab(h)} o te esperamos en nuestro punto físico para tener el gusto de atenderte.`,
   en:h=>`We bring breakfast to your room${hab(h)} or we look forward to welcoming you at our coffee shop.`,
   pt:h=>`Levamos o café da manhã até o seu quarto${hab(h)} ou te esperamos no nosso espaço físico para ter o prazer de te atender.`},
